@@ -1,0 +1,999 @@
+.rafting-page {
+  width: 100%;
+  color: var(--color-text-primary);
+  background: var(--brand-natural-white);
+}
+
+.rafting-container {
+  width: min(100%, var(--container-width));
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+
+.rafting-section {
+  padding-block: var(--section-space);
+}
+
+.rafting-hero {
+  position: relative;
+  min-height: clamp(600px, 82svh, 830px);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--brand-natural-white);
+  background: var(--brand-deep-blue);
+}
+
+.rafting-hero__image,
+.rafting-hero__shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rafting-hero__image {
+  object-fit: cover;
+  object-position: center 67%;
+}
+
+.rafting-hero__shade {
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgb(9 17 29 / 83%), rgb(9 17 29 / 54%) 45%, rgb(9 17 29 / 12%) 88%),
+    linear-gradient(0deg, rgb(9 17 29 / 72%), transparent 48%, rgb(9 17 29 / 24%));
+}
+
+.rafting-hero__contours {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background-image: url('../../assets/topographic-contours.svg');
+  background-position: right 9% bottom 16%;
+  background-repeat: no-repeat;
+  background-size: min(40vw, 38rem) auto;
+  mix-blend-mode: screen;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.rafting-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: inherit;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(1.5rem, 4vw, 3.25rem) 1.4rem;
+}
+
+.rafting-hero__topline,
+.rafting-hero__foot,
+.rafting-marker {
+  font-family: var(--font-mono);
+  font-size: var(--type-caption);
+  letter-spacing: 0.1em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.rafting-hero__topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgb(245 245 239 / 78%);
+}
+
+.rafting-hero__copy {
+  width: min(100%, 58rem);
+  margin-block: auto;
+  padding-block: clamp(4rem, 7vw, 6.25rem);
+}
+
+.rafting-eyebrow {
+  margin: 0 0 1rem;
+  color: var(--brand-golden-yellow);
+  font-family: var(--font-mono);
+  font-size: var(--type-caption);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.rafting-hero h1 {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--brand-natural-white);
+  font-family: var(--font-condensed);
+  font-size: clamp(5.2rem, 11vw, 9.2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.76;
+}
+
+.rafting-hero h1 span:last-child {
+  color: var(--brand-golden-yellow);
+}
+
+.rafting-hero__subtitle {
+  max-width: 39rem;
+  margin: 1.45rem 0 0;
+  color: var(--brand-natural-white);
+  font-size: clamp(1rem, 1.5vw, 1.22rem);
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.rafting-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.rafting-button {
+  display: inline-flex;
+  min-height: 3.2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition:
+    color var(--transition-standard),
+    background-color var(--transition-standard),
+    border-color var(--transition-standard),
+    transform var(--transition-standard);
+}
+
+.rafting-button:hover {
+  transform: translateY(-2px);
+}
+
+.rafting-button span {
+  font-size: 1rem;
+  transition: transform var(--transition-standard);
+}
+
+.rafting-button:hover span {
+  transform: translate(2px, -2px);
+}
+
+.rafting-button--gold {
+  color: var(--brand-deep-blue);
+  background: var(--brand-golden-yellow);
+}
+
+.rafting-button--gold:hover {
+  background: var(--brand-sage-green);
+}
+
+.rafting-button--outline {
+  border-color: rgb(245 245 239 / 58%);
+  color: var(--brand-natural-white);
+}
+
+.rafting-button--outline:hover {
+  border-color: var(--brand-golden-yellow);
+  color: var(--brand-golden-yellow);
+}
+
+.rafting-hero__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgb(245 245 239 / 76%);
+  font-size: 0.58rem;
+}
+
+.rafting-hero__foot > p {
+  margin: 0;
+  color: var(--brand-golden-yellow);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.rafting-marker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.5rem;
+  color: var(--brand-forest-green);
+  font-size: 0.6rem;
+}
+
+.rafting-marker > span:first-child {
+  color: var(--brand-deep-blue);
+}
+
+.rafting-marker__rule {
+  width: 2rem;
+  height: 1px;
+  background: var(--brand-golden-yellow);
+}
+
+.rafting-marker--light {
+  color: rgb(245 245 239 / 72%);
+}
+
+.rafting-marker--light > span:first-child {
+  color: var(--brand-golden-yellow);
+}
+
+.rafting-intro {
+  background: var(--brand-natural-white);
+}
+
+.rafting-intro__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 7rem);
+}
+
+.rafting-intro h2,
+.rafting-activities h2,
+.rafting-safety h2,
+.rafting-values h2,
+.rafting-gallery h2,
+.rafting-closing h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.rafting-intro h2 {
+  max-width: 43rem;
+  color: var(--brand-deep-blue);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 0.98;
+}
+
+.rafting-intro__copy > p:not(.rafting-marker) {
+  max-width: 39rem;
+  margin: 1.15rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: clamp(0.94rem, 1vw, 1.04rem);
+  line-height: 1.85;
+}
+
+.rafting-intro__visual {
+  position: relative;
+  isolation: isolate;
+  padding: 0 1.1rem 1.1rem 0;
+}
+
+.rafting-photo {
+  position: relative;
+  aspect-ratio: 0.9;
+  overflow: hidden;
+  margin: 0;
+  background: var(--brand-forest-green);
+}
+
+.rafting-photo::after {
+  position: absolute;
+  inset: 38% 0 0;
+  background: linear-gradient(0deg, rgb(8 20 30 / 78%), transparent);
+  content: '';
+}
+
+.rafting-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 67%;
+  transition: transform var(--transition-slow);
+}
+
+.rafting-intro__visual:hover .rafting-photo img {
+  transform: scale(1.035);
+}
+
+.rafting-photo figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--brand-natural-white);
+  font-size: 0.76rem;
+}
+
+.rafting-photo figcaption span:last-child {
+  color: rgb(245 245 239 / 78%);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.rafting-intro__visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1.1rem 0 0 1.1rem;
+  border: 1px solid var(--brand-sage-green);
+  content: '';
+}
+
+.rafting-intro__visual-label {
+  position: absolute;
+  top: 1.8rem;
+  right: 0.15rem;
+  color: var(--brand-forest-green);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  writing-mode: vertical-rl;
+}
+
+.rafting-activities {
+  background: var(--color-surface);
+}
+
+.rafting-activities__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+  align-items: end;
+  gap: 2rem 5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.rafting-activities__heading .rafting-marker {
+  margin-bottom: 1.2rem;
+}
+
+.rafting-activities h2 {
+  max-width: 47rem;
+  color: var(--brand-deep-blue);
+  font-size: clamp(3rem, 5.3vw, 5rem);
+  line-height: 0.94;
+}
+
+.rafting-activities__heading > div:last-child > p {
+  max-width: 31rem;
+  margin: 0 0 0.25rem;
+  color: var(--color-text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.rafting-activities__list {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rafting-activity {
+  min-width: 0;
+  padding: 1.45rem 0 1.7rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.rafting-activity:nth-child(6n + 1),
+.rafting-activity:nth-child(6n + 5) {
+  grid-column: span 5;
+}
+
+.rafting-activity:nth-child(6n + 2),
+.rafting-activity:nth-child(6n + 6) {
+  grid-column: span 4;
+}
+
+.rafting-activity:nth-child(6n + 3),
+.rafting-activity:nth-child(6n + 4) {
+  grid-column: span 3;
+}
+
+.rafting-activity__number {
+  color: var(--brand-forest-green);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+}
+
+.rafting-activity h3 {
+  margin: 0.8rem 0 0;
+  color: var(--brand-deep-blue);
+  font-size: clamp(1.08rem, 1.5vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.rafting-activity p {
+  max-width: 31rem;
+  margin: 0.55rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.rafting-activities__note {
+  max-width: 45rem;
+  margin: 1.2rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+.rafting-safety {
+  color: var(--brand-natural-white);
+  background: var(--brand-forest-green);
+}
+
+.rafting-safety__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(3rem, 8vw, 7rem);
+}
+
+.rafting-safety__heading .rafting-marker {
+  margin-bottom: 1.35rem;
+}
+
+.rafting-safety__eyebrow {
+  margin-bottom: 0.8rem;
+  color: var(--brand-golden-yellow);
+}
+
+.rafting-safety h2 {
+  max-width: 42rem;
+  color: var(--brand-natural-white);
+  font-size: clamp(3rem, 5.2vw, 5.1rem);
+  line-height: 0.94;
+}
+
+.rafting-safety__heading > p:last-child,
+.rafting-safety__heading > p:nth-last-child(2) {
+  max-width: 39rem;
+  margin: 1.1rem 0 0;
+  color: rgb(245 245 239 / 82%);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.rafting-safety__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rafting-safety__list li {
+  display: flex;
+  min-height: 5.5rem;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.25rem 0.9rem 1.25rem 0;
+  border-top: 1px solid rgb(245 245 239 / 25%);
+}
+
+.rafting-safety__list li:nth-child(even) {
+  padding-left: 1rem;
+  border-left: 1px solid rgb(245 245 239 / 25%);
+}
+
+.rafting-safety__list li > span {
+  flex: 0 0 auto;
+  color: var(--brand-golden-yellow);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.rafting-safety__list li p {
+  margin: 0;
+  color: var(--brand-natural-white);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.rafting-safety__disclaimer {
+  margin: 1.1rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--brand-golden-yellow);
+  color: rgb(245 245 239 / 76%);
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.rafting-values {
+  background: rgb(139 183 160 / 18%);
+}
+
+.rafting-values__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 7rem);
+}
+
+.rafting-values h2 {
+  max-width: 40rem;
+  color: var(--brand-deep-blue);
+  font-size: clamp(3rem, 5.4vw, 5.1rem);
+  line-height: 0.94;
+}
+
+.rafting-values__graphic {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 2vw, 1.5rem);
+  margin-bottom: 1.5rem;
+  color: var(--brand-forest-green);
+  font-family: var(--font-condensed);
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1;
+}
+
+.rafting-values__graphic span:last-child {
+  color: var(--brand-deep-blue);
+}
+
+.rafting-values__graphic > span:nth-child(2) {
+  color: var(--brand-golden-yellow);
+  font-family: var(--font-display);
+  font-size: 0.75em;
+  font-weight: 500;
+}
+
+.rafting-values__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rafting-values__list li {
+  display: flex;
+  min-height: 4.8rem;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgb(36 78 60 / 24%);
+}
+
+.rafting-values__list li:nth-child(even) {
+  margin-left: 1.5rem;
+}
+
+.rafting-values__list li:nth-child(odd) {
+  margin-right: 1.5rem;
+}
+
+.rafting-values__list li > span {
+  flex: 0 0 auto;
+  color: var(--brand-forest-green);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.rafting-values__list p {
+  margin: 0;
+  color: var(--brand-deep-blue);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.rafting-gallery {
+  background: var(--brand-natural-white);
+}
+
+.rafting-gallery__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 7rem);
+}
+
+.rafting-gallery h2 {
+  max-width: 37rem;
+  color: var(--brand-deep-blue);
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  line-height: 0.94;
+}
+
+.rafting-gallery__copy > p:not(.rafting-marker) {
+  max-width: 33rem;
+  margin: 1.15rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+
+.rafting-text-link {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.15rem;
+  border-bottom: 1px solid var(--brand-forest-green);
+  color: var(--brand-forest-green);
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition:
+    color var(--transition-standard),
+    border-color var(--transition-standard);
+}
+
+.rafting-text-link:hover {
+  border-color: var(--brand-golden-yellow);
+  color: var(--brand-deep-blue);
+}
+
+.rafting-text-link span {
+  color: var(--brand-golden-yellow);
+}
+
+.rafting-gallery__empty {
+  position: relative;
+  display: flex;
+  min-height: 21rem;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-left: 3px solid var(--brand-golden-yellow);
+  color: var(--brand-natural-white);
+  background: var(--brand-deep-blue);
+  isolation: isolate;
+}
+
+.rafting-gallery__photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  opacity: 0.62;
+}
+
+.rafting-gallery__empty-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--brand-sage-green);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+}
+
+.rafting-gallery__empty-top span:last-child {
+  color: var(--brand-golden-yellow);
+}
+
+.rafting-gallery__empty-mark {
+  position: absolute;
+  top: 50%;
+  right: clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  width: min(38%, 14rem);
+  align-items: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  transform: translateY(-50%);
+  opacity: 0.5;
+}
+
+.rafting-gallery__empty-mark span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--brand-sage-green);
+}
+
+.rafting-gallery__empty-mark span:nth-child(2) {
+  width: 72%;
+}
+
+.rafting-gallery__empty-mark span:nth-child(3) {
+  width: 44%;
+}
+
+.rafting-gallery__empty > div:last-child {
+  position: relative;
+  max-width: 31rem;
+}
+
+.rafting-gallery__status {
+  margin: 0 0 0.7rem;
+  color: var(--brand-golden-yellow);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+
+.rafting-gallery__empty h3 {
+  margin: 0;
+  color: var(--brand-natural-white);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.3vw, 3rem);
+  line-height: 1;
+}
+
+.rafting-gallery__empty > div:last-child > p:last-child {
+  max-width: 27rem;
+  margin: 0.75rem 0 0;
+  color: rgb(245 245 239 / 76%);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.rafting-closing {
+  color: var(--brand-natural-white);
+  background: var(--brand-deep-blue);
+}
+
+.rafting-closing__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(5rem, 8vw, 7.5rem);
+}
+
+.rafting-closing h2 {
+  max-width: 53rem;
+  color: var(--brand-natural-white);
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 0.92;
+}
+
+.rafting-closing__copy > p:last-child {
+  max-width: 41rem;
+  margin: 1.2rem 0 0;
+  color: rgb(245 245 239 / 80%);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.rafting-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.rafting-page :where(a):focus-visible {
+  outline-color: var(--brand-golden-yellow);
+}
+
+@media (max-width: 900px) {
+  .rafting-intro__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.9fr);
+    gap: 2.5rem;
+  }
+
+  .rafting-safety__layout,
+  .rafting-values__layout,
+  .rafting-gallery__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .rafting-safety__heading,
+  .rafting-values__heading,
+  .rafting-gallery__copy {
+    max-width: 43rem;
+  }
+
+  .rafting-closing__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .rafting-hero {
+    min-height: min(760px, max(600px, calc(100svh - 5rem)));
+  }
+
+  .rafting-intro__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .rafting-intro__copy {
+    max-width: 44rem;
+  }
+
+  .rafting-intro__visual {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+
+  .rafting-photo {
+    aspect-ratio: 1.08;
+  }
+
+  .rafting-activities__heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .rafting-activity:nth-child(n) {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 560px) {
+  .rafting-container {
+    padding-inline: 1.25rem;
+  }
+
+  .rafting-hero {
+    min-height: min(760px, max(600px, calc(100svh - 5rem)));
+  }
+
+  .rafting-hero__image {
+    object-position: 56% 68%;
+  }
+
+  .rafting-hero__contours {
+    background-position: right 3% bottom 14%;
+    background-size: min(46vw, 12rem) auto;
+    opacity: 0.065;
+  }
+
+  .rafting-hero__topline {
+    font-size: 0.5rem;
+  }
+
+  .rafting-hero h1 {
+    font-size: clamp(4.5rem, 18vw, 6.5rem);
+  }
+
+  .rafting-hero__subtitle {
+    max-width: 26rem;
+  }
+
+  .rafting-hero__actions {
+    align-items: stretch;
+    flex-direction: column;
+    max-width: 20rem;
+  }
+
+  .rafting-button {
+    min-height: 3.35rem;
+  }
+
+  .rafting-hero__foot {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .rafting-intro h2 {
+    font-size: clamp(2.65rem, 11vw, 4rem);
+  }
+
+  .rafting-photo {
+    aspect-ratio: 0.92;
+  }
+
+  .rafting-photo figcaption {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .rafting-photo figcaption span:last-child {
+    text-align: left;
+  }
+
+  .rafting-activities h2,
+  .rafting-safety h2,
+  .rafting-values h2 {
+    font-size: clamp(2.7rem, 10.5vw, 4rem);
+  }
+
+  .rafting-activity:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
+  .rafting-activity {
+    padding-block: 1.25rem;
+  }
+
+  .rafting-safety__list,
+  .rafting-values__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rafting-safety__list li:nth-child(n),
+  .rafting-values__list li:nth-child(n) {
+    min-height: 4.4rem;
+    margin-inline: 0;
+    padding-inline: 0;
+    border-left: 0;
+  }
+
+  .rafting-values__graphic {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+
+  .rafting-gallery h2 {
+    font-size: clamp(2.8rem, 11vw, 4.2rem);
+  }
+
+  .rafting-gallery__empty {
+    min-height: 19rem;
+  }
+
+  .rafting-gallery__empty-mark {
+    top: 42%;
+    width: 28%;
+  }
+
+  .rafting-closing h2 {
+    font-size: clamp(2.8rem, 11vw, 4.5rem);
+  }
+
+  .rafting-closing__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .rafting-closing__actions .rafting-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .rafting-container {
+    padding-inline: 1rem;
+  }
+
+  .rafting-hero__topline {
+    gap: 0.5rem;
+    font-size: 0.45rem;
+    letter-spacing: 0.05em;
+  }
+
+  .rafting-hero h1 {
+    font-size: clamp(4rem, 16vw, 5rem);
+  }
+
+  .rafting-hero__subtitle {
+    font-size: 0.96rem;
+  }
+
+  .rafting-marker {
+    gap: 0.5rem;
+    font-size: 0.54rem;
+  }
+
+  .rafting-marker__rule {
+    width: 1.4rem;
+  }
+
+  .rafting-gallery__empty {
+    padding: 1.25rem;
+  }
+
+  .rafting-gallery__empty-top {
+    font-size: 0.5rem;
+  }
+}

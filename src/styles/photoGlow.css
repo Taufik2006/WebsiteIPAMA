@@ -1,0 +1,75 @@
+@property --ipama-photo-glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.ipama-photo-glow {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 2.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--ipama-photo-glow-angle),
+    transparent 0deg 308deg,
+    rgb(244 185 35 / 18%) 318deg,
+    rgb(244 185 35 / 76%) 330deg,
+    rgb(245 245 239 / 100%) 340deg,
+    rgb(244 185 35 / 78%) 348deg,
+    rgb(244 185 35 / 18%) 356deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 4px rgb(244 185 35 / 28%));
+  opacity: 0.98;
+  pointer-events: none;
+  animation: ipama-photo-glow-sweep 20s linear infinite;
+  transition: opacity 240ms ease;
+}
+
+.ipama-photo-glow--hero {
+  z-index: 3;
+  inset: clamp(0.75rem, 1.8vw, 1.35rem);
+}
+
+.home-intro__visual:hover .ipama-photo-glow,
+.home-fieldnotes__visual:hover .ipama-photo-glow,
+.home-division__link:is(:hover, :focus-visible) .ipama-photo-glow,
+.mountain-intro__visual:hover .ipama-photo-glow,
+.climb-introduction__visual:hover .ipama-photo-glow,
+.rafting-intro__visual:hover .ipama-photo-glow {
+  opacity: 1;
+}
+
+@keyframes ipama-photo-glow-sweep {
+  to {
+    --ipama-photo-glow-angle: 360deg;
+  }
+}
+
+@media (max-width: 760px) {
+  .ipama-photo-glow {
+    padding: 1.7px;
+    filter: drop-shadow(0 0 2px rgb(244 185 35 / 15%));
+    opacity: 0.76;
+    animation-duration: 24s;
+  }
+
+  .ipama-photo-glow--hero {
+    inset: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ipama-photo-glow {
+    animation: none;
+  }
+}

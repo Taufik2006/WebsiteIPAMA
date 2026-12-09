@@ -1,0 +1,159 @@
+.site-layout .image-loading-frame {
+  border-radius: 18px;
+}
+
+.site-layout :is(
+    .gallery-card,
+    .article-card,
+    .home-division__link,
+    .organization-member-card,
+    .registration-division
+  ) {
+  border-radius: 20px;
+  transition:
+    box-shadow 260ms var(--ease-standard),
+    border-color 260ms var(--ease-standard);
+}
+
+.site-layout :is(
+    .gallery-card__media,
+    .article-card__media,
+    .home-division__media,
+    .home-intro__visual,
+    .home-fieldnotes__visual,
+    .about-photo,
+    .history-photo,
+    .mountain-photo,
+    .climb-photo,
+    .rafting-photo,
+    .articles-hero__visual,
+    .articles-featured__image-wrap,
+    .article-detail__figure,
+    .registration-hero__visual,
+    .registration-benefits__visual,
+    .registration-division__media,
+    .registration-cta__visual,
+    .gallery-video__stage
+  ) {
+  border-radius: 20px;
+}
+
+.site-layout :is(
+    .header-cta,
+    .mobile-navigation__cta,
+    .home-button,
+    .about-button,
+    .history-button,
+    .organization-button,
+    .registration-button,
+    .gallery-button,
+    .gallery-filter,
+    .articles-filter,
+    .rafting-button,
+    .climb-button,
+    .mountain-button
+  ) {
+  border-radius: 12px;
+}
+
+.site-layout :is(
+    .gallery-card__media,
+    .article-card__media,
+    .home-division__media,
+    .home-intro__visual,
+    .home-fieldnotes__visual,
+    .about-photo,
+    .history-photo,
+    .mountain-photo,
+    .climb-photo,
+    .rafting-photo,
+    .articles-hero__visual,
+    .articles-featured__image-wrap,
+    .article-detail__figure,
+    .registration-hero__visual,
+    .registration-benefits__visual,
+    .registration-division__media,
+    .registration-cta__visual
+  ) .image-loading-frame__image {
+  transition:
+    opacity 380ms var(--ease-standard),
+    transform 620ms var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-layout :is(
+      .gallery-card,
+      .article-card,
+      .home-division__link,
+      .organization-member-card,
+      .registration-division
+    ):hover {
+    box-shadow: 0 1rem 2.5rem rgb(25 25 111 / 12%);
+  }
+
+  .site-layout :is(
+      .gallery-card__media,
+      .article-card__media,
+      .home-division__media,
+      .home-intro__visual,
+      .home-fieldnotes__visual,
+      .about-photo,
+      .history-photo,
+      .mountain-photo,
+      .climb-photo,
+      .rafting-photo,
+      .articles-hero__visual,
+      .articles-featured__image-wrap,
+      .article-detail__figure,
+      .registration-hero__visual,
+      .registration-benefits__visual,
+      .registration-division__media,
+      .registration-cta__visual
+    ):hover .image-loading-frame__image,
+  .site-layout :is(
+      .gallery-card__media,
+      .article-card__media,
+      .home-division__media,
+      .home-intro__visual,
+      .home-fieldnotes__visual,
+      .about-photo,
+      .history-photo,
+      .mountain-photo,
+      .climb-photo,
+      .rafting-photo,
+      .articles-hero__visual,
+      .articles-featured__image-wrap,
+      .article-detail__figure,
+      .registration-hero__visual,
+      .registration-benefits__visual,
+      .registration-division__media,
+      .registration-cta__visual
+    ):focus-within .image-loading-frame__image {
+    transform: scale(1.035);
+  }
+
+  .site-layout :is(
+      .home-button,
+      .about-button,
+      .history-button,
+      .organization-button,
+      .registration-button,
+      .gallery-button,
+      .rafting-button,
+      .climb-button,
+      .mountain-button
+    ):hover > span[aria-hidden='true'],
+  .site-layout :is(
+      .home-button,
+      .about-button,
+      .history-button,
+      .organization-button,
+      .registration-button,
+      .gallery-button,
+      .rafting-button,
+      .climb-button,
+      .mountain-button
+    ):focus-visible > span[aria-hidden='true'] {
+    transform: translateX(3px);
+  }
+}

@@ -1,0 +1,126 @@
+.nature-texture {
+  position: relative;
+  isolation: isolate;
+}
+
+.nature-texture::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  opacity: var(--nature-texture-opacity, 0.1);
+  background-repeat: no-repeat;
+}
+
+.nature-texture--contours {
+  --nature-texture-opacity: 0.12;
+}
+
+.nature-texture--contours::before {
+  background-image: var(--topographic-image);
+  background-position: right -7rem center;
+  background-size: min(46rem, 68%) auto;
+}
+
+.nature-texture--contours-left {
+  --nature-texture-opacity: 0.12;
+}
+
+.nature-texture--contours-left::before {
+  background-image: var(--topographic-image);
+  background-position: left -8rem center;
+  background-size: min(42rem, 64%) auto;
+}
+
+.nature-texture--paper-grain {
+  --nature-texture-opacity: 0.3;
+}
+
+.nature-texture--paper-grain::before {
+  background-image:
+    radial-gradient(
+      circle at 1px 1px,
+      rgb(36 78 60 / 18%) 0.9px,
+      transparent 1.2px
+    ),
+    radial-gradient(
+      circle at 7px 7px,
+      rgb(245 245 239 / 18%) 0.9px,
+      transparent 1.2px
+    );
+  background-position: 0 0, 0 0;
+  background-repeat: repeat;
+  background-size: 12px 12px, 12px 12px;
+}
+
+.nature-texture--field-map {
+  --nature-texture-opacity: 0.14;
+}
+
+.nature-texture--field-map::before {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 3.9rem,
+      rgb(139 183 160 / 24%) 3.95rem 4rem
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 3.9rem,
+      rgb(139 183 160 / 24%) 3.95rem 4rem
+    ),
+    var(--topographic-image);
+  background-position:
+    right 2rem top 1rem,
+    right 2rem top 1rem,
+    right -5rem center;
+  background-size:
+    16rem 16rem,
+    16rem 16rem,
+    min(40rem, 65%) auto;
+}
+
+@media (max-width: 900px) {
+  .nature-texture--contours {
+    --nature-texture-opacity: 0.09;
+  }
+
+  .nature-texture--contours::before {
+    background-size: min(32rem, 76%) auto;
+  }
+
+  .nature-texture--contours-left::before {
+    background-size: min(30rem, 72%) auto;
+  }
+
+  .nature-texture--field-map {
+    --nature-texture-opacity: 0.1;
+  }
+}
+
+@media (max-width: 600px) {
+  .nature-texture--contours {
+    --nature-texture-opacity: 0.07;
+  }
+
+  .nature-texture--contours::before,
+  .nature-texture--contours-left::before {
+    background-size: min(22rem, 84%) auto;
+  }
+
+  .nature-texture--field-map::before {
+    background-position:
+      right 0.5rem top 0.5rem,
+      right 0.5rem top 0.5rem,
+      right -5rem center;
+    background-size:
+      11rem 11rem,
+      11rem 11rem,
+      min(24rem, 80%) auto;
+  }
+
+  .nature-texture--paper-grain {
+    --nature-texture-opacity: 0.25;
+  }
+}

@@ -1,0 +1,46 @@
+.site-main--contained {
+  width: min(100% - 88px, var(--container-width));
+  margin: 0 auto;
+  overflow: clip;
+}
+
+.site-main--full-width {
+  width: 100%;
+  margin: 0;
+  overflow: clip;
+}
+
+.site-route {
+  min-width: 0;
+  animation: site-route-enter 260ms var(--ease-standard) both;
+}
+
+@keyframes site-route-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-route {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-main--contained {
+    width: min(100% - 48px, 760px);
+  }
+}
+
+@media (max-width: 600px) {
+  .site-main--contained {
+    width: calc(100% - 32px);
+  }
+}

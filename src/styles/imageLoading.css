@@ -1,0 +1,62 @@
+.image-loading-frame {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-border);
+}
+
+.image-loading-frame--fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.image-loading-frame__image {
+  display: block;
+  transition: opacity 380ms var(--ease-standard);
+}
+
+.image-loading-frame__skeleton,
+.image-loading-frame__fallback {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.image-loading-frame__skeleton {
+  background-color: rgb(25 25 111 / 10%);
+}
+
+.image-loading-frame__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  color: rgb(245 245 239 / 85%);
+  background:
+    linear-gradient(135deg, rgb(36 78 60 / 95%), rgb(25 25 111 / 92%));
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.image-loading-frame__fallback svg {
+  width: 2.5rem;
+  color: var(--brand-golden-yellow);
+}
+
+.image-loading-frame--contain {
+  position: relative;
+  width: 100%;
+  height: min(69dvh, 52rem);
+  min-height: 12rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-loading-frame__image {
+    transition: none;
+  }
+}

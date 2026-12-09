@@ -1,0 +1,1035 @@
+.rock-climbing {
+  width: 100%;
+  color: var(--color-text-primary);
+  background: var(--brand-natural-white);
+}
+
+.climb-container {
+  width: min(100%, var(--container-width));
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+
+.climb-section {
+  padding-block: var(--section-space);
+}
+
+.climb-hero {
+  position: relative;
+  min-height: clamp(600px, 82svh, 820px);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--brand-natural-white);
+  background: var(--brand-deep-blue);
+}
+
+.climb-hero__image,
+.climb-hero__shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.climb-hero__image {
+  object-fit: cover;
+  object-position: center 75%;
+}
+
+.climb-hero__shade {
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgb(8 11 19 / 86%), rgb(8 11 19 / 58%) 48%, rgb(8 11 19 / 12%) 90%),
+    linear-gradient(0deg, rgb(8 11 19 / 78%), transparent 48%, rgb(8 11 19 / 30%));
+}
+
+.climb-hero__contours {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background-image: url('../../assets/topographic-contours.svg');
+  background-position: right 10% center;
+  background-repeat: no-repeat;
+  background-size: min(44vw, 42rem) auto;
+  mix-blend-mode: screen;
+  opacity: 0.11;
+  pointer-events: none;
+}
+
+.climb-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: inherit;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(1.5rem, 4vw, 3.25rem) 1.4rem;
+}
+
+.climb-hero__topline,
+.climb-hero__foot,
+.climb-marker {
+  font-family: var(--font-mono);
+  font-size: var(--type-caption);
+  letter-spacing: 0.1em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.climb-hero__topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgb(245 245 239 / 78%);
+}
+
+.climb-hero__copy {
+  width: min(100%, 57rem);
+  margin-block: auto;
+  padding-block: clamp(4rem, 7vw, 6.25rem);
+}
+
+.climb-eyebrow {
+  margin: 0 0 1rem;
+  color: var(--brand-golden-yellow);
+  font-family: var(--font-mono);
+  font-size: var(--type-caption);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.climb-hero h1 {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--brand-natural-white);
+  font-family: var(--font-condensed);
+  font-size: clamp(5rem, 10.5vw, 9.2rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.77;
+  text-transform: uppercase;
+}
+
+.climb-hero h1 span:last-child {
+  color: var(--brand-golden-yellow);
+}
+
+.climb-hero__subheading {
+  margin: 1.5rem 0 0;
+  color: var(--brand-sage-green);
+  font-size: clamp(1rem, 1.6vw, 1.28rem);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.climb-hero__description {
+  max-width: 39rem;
+  margin: 0.75rem 0 0;
+  color: rgb(245 245 239 / 86%);
+  font-size: clamp(0.96rem, 1.1vw, 1.08rem);
+  line-height: 1.8;
+}
+
+.climb-hero__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--brand-natural-white);
+  font-size: 0.58rem;
+}
+
+.climb-hero__foot > p {
+  margin: 0;
+  color: var(--brand-golden-yellow);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.climb-hero__foot > div {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: rgb(245 245 239 / 74%);
+  text-align: right;
+}
+
+.climb-hero__scroll {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--brand-natural-white);
+}
+
+.climb-hero__scroll span {
+  color: var(--brand-golden-yellow);
+  font-size: 0.9rem;
+}
+
+.climb-hero__height-mark {
+  position: absolute;
+  z-index: 2;
+  top: 28%;
+  right: clamp(1.5rem, 5vw, 5rem);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: rgb(245 245 239 / 68%);
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.14em;
+  writing-mode: vertical-rl;
+}
+
+.climb-hero__height-mark > span:first-child {
+  width: 1px;
+  height: clamp(5rem, 16vh, 9rem);
+  background:
+    linear-gradient(var(--brand-golden-yellow), var(--brand-golden-yellow))
+      top / 0.45rem 1px no-repeat,
+    linear-gradient(var(--brand-golden-yellow), var(--brand-golden-yellow))
+      bottom / 0.45rem 1px no-repeat,
+    rgb(245 245 239 / 42%);
+}
+
+.climb-marker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.5rem;
+  color: var(--brand-forest-green);
+  font-size: 0.6rem;
+}
+
+.climb-marker > span:first-child {
+  color: var(--brand-deep-blue);
+}
+
+.climb-marker__rule {
+  width: 2rem;
+  height: 1px;
+  background: var(--brand-golden-yellow);
+}
+
+.climb-marker--light {
+  color: rgb(245 245 239 / 72%);
+}
+
+.climb-marker--light > span:first-child {
+  color: var(--brand-golden-yellow);
+}
+
+.climb-introduction {
+  background: var(--brand-natural-white);
+}
+
+.climb-introduction__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 7rem);
+}
+
+.climb-introduction h2,
+.climb-activities h2,
+.climb-skills h2,
+.climb-safety h2,
+.climb-gallery h2,
+.climb-closing h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.climb-introduction h2 {
+  max-width: 42rem;
+  color: var(--brand-deep-blue);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 0.98;
+}
+
+.climb-introduction__copy > p:not(.climb-marker) {
+  max-width: 39rem;
+  margin: 1.15rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: clamp(0.94rem, 1vw, 1.04rem);
+  line-height: 1.85;
+}
+
+.climb-introduction__visual {
+  position: relative;
+  isolation: isolate;
+  padding: 0 1.1rem 1.1rem 0;
+}
+
+.climb-photo {
+  position: relative;
+  aspect-ratio: 0.92;
+  overflow: hidden;
+  margin: 0;
+  background: var(--brand-forest-green);
+}
+
+.climb-photo::after {
+  position: absolute;
+  inset: 36% 0 0;
+  background: linear-gradient(0deg, rgb(8 11 19 / 80%), transparent);
+  content: '';
+}
+
+.climb-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 78%;
+  transition: transform var(--transition-slow);
+}
+
+.climb-introduction__visual:hover .climb-photo img {
+  transform: scale(1.035);
+}
+
+.climb-photo figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--brand-natural-white);
+  font-size: 0.76rem;
+}
+
+.climb-photo figcaption span:last-child {
+  color: rgb(245 245 239 / 78%);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.climb-introduction__visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1.1rem 0 0 1.1rem;
+  border: 1px solid var(--brand-sage-green);
+  content: '';
+}
+
+.climb-introduction__visual-label {
+  position: absolute;
+  top: 1.8rem;
+  right: 0.15rem;
+  color: var(--brand-forest-green);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  writing-mode: vertical-rl;
+}
+
+.climb-activities {
+  background: var(--color-surface);
+}
+
+.climb-activities__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+  align-items: end;
+  gap: 2rem 5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.climb-activities__heading .climb-marker {
+  margin-bottom: 1.2rem;
+}
+
+.climb-activities h2 {
+  max-width: 47rem;
+  color: var(--brand-deep-blue);
+  font-size: clamp(3rem, 5.3vw, 5rem);
+  line-height: 0.94;
+}
+
+.climb-activities__heading > div:last-child > p {
+  max-width: 31rem;
+  margin: 0 0 0.25rem;
+  color: var(--color-text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.climb-activities__list {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.climb-activity {
+  min-width: 0;
+  padding: 1.45rem 0 1.7rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.climb-activity:nth-child(3n + 1) {
+  grid-column: span 5;
+}
+
+.climb-activity:nth-child(3n + 2) {
+  grid-column: span 4;
+}
+
+.climb-activity:nth-child(3n) {
+  grid-column: span 3;
+}
+
+.climb-activity__number {
+  color: var(--brand-forest-green);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+}
+
+.climb-activity h3 {
+  margin: 0.8rem 0 0;
+  color: var(--brand-deep-blue);
+  font-size: clamp(1.08rem, 1.5vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.climb-activity p {
+  max-width: 32rem;
+  margin: 0.55rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.climb-activities__note {
+  max-width: 45rem;
+  margin: 1.2rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+.climb-skills {
+  color: var(--brand-natural-white);
+  background: var(--brand-deep-blue);
+}
+
+.climb-skills__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 7rem);
+}
+
+.climb-skills h2 {
+  max-width: 34rem;
+  color: var(--brand-natural-white);
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  line-height: 0.98;
+}
+
+.climb-skills__heading > p:last-child {
+  max-width: 30rem;
+  margin: 1.1rem 0 0;
+  color: rgb(245 245 239 / 78%);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.climb-skills__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.climb-skills__list li {
+  display: flex;
+  min-height: 5.5rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgb(245 245 239 / 25%);
+}
+
+.climb-skills__list li:nth-child(odd) {
+  margin-right: 1.5rem;
+}
+
+.climb-skills__list li:nth-child(even) {
+  margin-left: 1.5rem;
+}
+
+.climb-skills__list li > span,
+.climb-safety__list li > span {
+  color: var(--brand-golden-yellow);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.climb-skills__list h3 {
+  margin: 0;
+  color: var(--brand-natural-white);
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.climb-safety {
+  background: var(--brand-natural-white);
+}
+
+.climb-safety__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(3rem, 8vw, 7rem);
+}
+
+.climb-safety__heading .climb-marker {
+  margin-bottom: 1.35rem;
+}
+
+.climb-safety__eyebrow {
+  margin-bottom: 0.8rem;
+  color: var(--brand-forest-green);
+}
+
+.climb-safety h2 {
+  max-width: 38rem;
+  color: var(--brand-deep-blue);
+  font-size: clamp(3rem, 5.3vw, 5.2rem);
+  line-height: 0.94;
+}
+
+.climb-safety__description {
+  max-width: 38rem;
+  margin: 1.1rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+
+.climb-safety__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.climb-safety__list li {
+  display: flex;
+  min-height: 5.5rem;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.25rem 0.9rem 1.25rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.climb-safety__list li:nth-child(even) {
+  padding-left: 1rem;
+  border-left: 1px solid var(--color-border);
+}
+
+.climb-safety__list li > span {
+  flex: 0 0 auto;
+  color: var(--brand-forest-green);
+}
+
+.climb-safety__list li p {
+  margin: 0;
+  color: var(--brand-deep-blue);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.climb-safety__disclaimer {
+  margin: 1.1rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--brand-golden-yellow);
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.climb-gallery {
+  color: var(--brand-natural-white);
+  background: var(--brand-forest-green);
+}
+
+.climb-gallery__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 7rem);
+}
+
+.climb-gallery h2 {
+  max-width: 35rem;
+  color: var(--brand-natural-white);
+  font-size: clamp(3.2rem, 6vw, 5.5rem);
+  line-height: 0.93;
+}
+
+.climb-gallery__copy > p:not(.climb-marker) {
+  max-width: 33rem;
+  margin: 1.15rem 0 0;
+  color: rgb(245 245 239 / 78%);
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+
+.climb-text-link {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.15rem;
+  border-bottom: 1px solid var(--brand-golden-yellow);
+  color: var(--brand-natural-white);
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition:
+    color var(--transition-standard),
+    border-color var(--transition-standard);
+}
+
+.climb-text-link:hover {
+  border-color: var(--brand-sage-green);
+  color: var(--brand-golden-yellow);
+}
+
+.climb-text-link span {
+  color: var(--brand-golden-yellow);
+}
+
+.climb-gallery__empty {
+  position: relative;
+  display: flex;
+  min-height: 20rem;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-left: 3px solid var(--brand-golden-yellow);
+  background: rgb(12 35 26 / 54%);
+}
+
+.climb-gallery__empty::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(8 20 18 / 84%), rgb(8 20 18 / 35%));
+  content: '';
+  pointer-events: none;
+}
+
+.climb-gallery__photo {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.climb-gallery__empty-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--brand-sage-green);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+}
+
+.climb-gallery__empty-top span:last-child {
+  color: var(--brand-golden-yellow);
+}
+
+.climb-gallery__empty-mark {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  width: min(38%, 14rem);
+  align-items: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  transform: translateY(-50%);
+  opacity: 0.5;
+}
+
+.climb-gallery__empty-mark span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--brand-sage-green);
+}
+
+.climb-gallery__empty-mark span:nth-child(2) {
+  width: 72%;
+}
+
+.climb-gallery__empty-mark span:nth-child(3) {
+  width: 44%;
+}
+
+.climb-gallery__empty h3 {
+  position: relative;
+  z-index: 2;
+  max-width: 29rem;
+  margin: 0;
+  color: var(--brand-natural-white);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.3vw, 3rem);
+  line-height: 1;
+}
+
+.climb-gallery__empty p {
+  position: relative;
+  z-index: 2;
+  max-width: 27rem;
+  margin: 0.75rem 0 0;
+  color: rgb(245 245 239 / 76%);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.climb-closing {
+  color: var(--brand-natural-white);
+  background: var(--brand-deep-blue);
+}
+
+.climb-closing__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(5rem, 8vw, 7.5rem);
+}
+
+.climb-closing h2 {
+  max-width: 51rem;
+  color: var(--brand-natural-white);
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 0.92;
+}
+
+.climb-closing__copy > p:last-child {
+  max-width: 41rem;
+  margin: 1.2rem 0 0;
+  color: rgb(245 245 239 / 80%);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.climb-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.climb-button {
+  display: inline-flex;
+  min-height: 3.2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition:
+    color var(--transition-standard),
+    background-color var(--transition-standard),
+    border-color var(--transition-standard),
+    transform var(--transition-standard);
+}
+
+.climb-button:hover {
+  transform: translateY(-2px);
+}
+
+.climb-button span {
+  font-size: 1rem;
+  transition: transform var(--transition-standard);
+}
+
+.climb-button:hover span {
+  transform: translate(2px, -2px);
+}
+
+.climb-button--gold {
+  color: var(--brand-deep-blue);
+  background: var(--brand-golden-yellow);
+}
+
+.climb-button--gold:hover {
+  background: var(--brand-sage-green);
+}
+
+.climb-button--outline {
+  border-color: rgb(245 245 239 / 46%);
+  color: var(--brand-natural-white);
+}
+
+.climb-button--outline:hover {
+  border-color: var(--brand-golden-yellow);
+  color: var(--brand-golden-yellow);
+}
+
+.rock-climbing :where(a):focus-visible {
+  outline-color: var(--brand-golden-yellow);
+}
+
+@media (max-width: 900px) {
+  .climb-introduction__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.9fr);
+    gap: 2.5rem;
+  }
+
+  .climb-skills__layout,
+  .climb-safety__layout,
+  .climb-gallery__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .climb-skills__heading,
+  .climb-safety__heading,
+  .climb-gallery__copy {
+    max-width: 43rem;
+  }
+
+  .climb-closing__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .climb-hero {
+    min-height: min(760px, max(600px, calc(100svh - 5rem)));
+  }
+
+  .climb-hero__image {
+    object-position: center 50%;
+  }
+
+  .climb-hero h1 {
+    font-size: clamp(4.5rem, 14vw, 7rem);
+  }
+
+  .climb-introduction__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .climb-introduction__copy {
+    max-width: 44rem;
+  }
+
+  .climb-introduction__visual {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+
+  .climb-photo {
+    aspect-ratio: 1.08;
+  }
+
+  .climb-activities__heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .climb-activity:nth-child(n) {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 560px) {
+  .climb-container {
+    padding-inline: 1.25rem;
+  }
+
+  .climb-hero {
+    min-height: min(740px, max(590px, calc(100svh - 5rem)));
+  }
+
+  .climb-hero__image {
+    object-position: center 50%;
+  }
+
+  .climb-hero__contours {
+    background-position: right 4% 34%;
+    background-size: min(48vw, 13rem) auto;
+    opacity: 0.07;
+  }
+
+  .climb-hero__topline {
+    font-size: 0.5rem;
+  }
+
+  .climb-hero h1 {
+    font-size: clamp(4rem, 16vw, 6rem);
+  }
+
+  .climb-hero__height-mark {
+    top: 25%;
+    right: 1rem;
+    font-size: 0.45rem;
+  }
+
+  .climb-hero__foot {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .climb-hero__foot > div {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .climb-hero__scroll {
+    display: none;
+  }
+
+  .climb-introduction h2 {
+    font-size: clamp(2.65rem, 11vw, 4rem);
+  }
+
+  .climb-photo {
+    aspect-ratio: 0.92;
+  }
+
+  .climb-photo figcaption {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .climb-photo figcaption span:last-child {
+    text-align: left;
+  }
+
+  .climb-activities h2,
+  .climb-skills h2,
+  .climb-safety h2 {
+    font-size: clamp(2.7rem, 10.5vw, 4rem);
+  }
+
+  .climb-activity:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
+  .climb-activity {
+    padding-block: 1.25rem;
+  }
+
+  .climb-skills__list,
+  .climb-safety__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .climb-skills__list li:nth-child(n),
+  .climb-safety__list li:nth-child(n) {
+    min-height: 4.4rem;
+    margin-inline: 0;
+    padding-inline: 0;
+    border-left: 0;
+  }
+
+  .climb-gallery h2 {
+    font-size: clamp(3rem, 12vw, 4.5rem);
+  }
+
+  .climb-gallery__empty {
+    min-height: 19rem;
+  }
+
+  .climb-gallery__empty-mark {
+    top: 42%;
+    width: 28%;
+  }
+
+  .climb-closing h2 {
+    font-size: clamp(2.8rem, 11vw, 4.5rem);
+  }
+
+  .climb-closing__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .climb-button {
+    width: 100%;
+    min-height: 3.35rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .climb-container {
+    padding-inline: 1rem;
+  }
+
+  .climb-hero__topline {
+    gap: 0.5rem;
+    font-size: 0.45rem;
+    letter-spacing: 0.05em;
+  }
+
+  .climb-hero h1 {
+    font-size: clamp(3.6rem, 14.5vw, 4.5rem);
+  }
+
+  .climb-hero__subheading {
+    max-width: 16rem;
+    font-size: 0.94rem;
+  }
+
+  .climb-marker {
+    gap: 0.5rem;
+    font-size: 0.54rem;
+  }
+
+  .climb-marker__rule {
+    width: 1.4rem;
+  }
+
+  .climb-gallery__empty {
+    padding: 1.25rem;
+  }
+
+  .climb-gallery__empty-top {
+    font-size: 0.5rem;
+  }
+}

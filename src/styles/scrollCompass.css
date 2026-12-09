@@ -1,0 +1,136 @@
+.scroll-compass {
+  position: fixed;
+  z-index: 19;
+  top: 50%;
+  right: max(1rem, calc((100vw - var(--container-width)) / 2 - 3.5rem));
+  width: 2.75rem;
+  height: clamp(13rem, 42vh, 23rem);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.scroll-compass__travel {
+  position: absolute;
+  inset: 1.4rem 0;
+}
+
+.scroll-compass__track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgb(25 25 111 / 22%);
+  transform: translateX(-50%);
+}
+
+.scroll-compass__progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--brand-golden-yellow);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.scroll-compass__button {
+  position: absolute;
+  left: 50%;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--brand-deep-blue);
+  border-radius: 50%;
+  color: var(--brand-deep-blue);
+  background: var(--brand-golden-yellow);
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  transition:
+    transform var(--transition-fast),
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.scroll-compass__button:hover {
+  color: var(--brand-natural-white);
+  background: var(--brand-deep-blue);
+  box-shadow: 0 0 0 4px rgb(244 185 35 / 22%);
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.scroll-compass__button:active {
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+.scroll-compass__button:focus-visible {
+  outline: 2px solid var(--brand-deep-blue);
+  outline-offset: 4px;
+}
+
+.scroll-compass__button::after {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.75rem);
+  padding: 0.42rem 0.6rem;
+  color: var(--brand-natural-white);
+  background: var(--brand-deep-blue);
+  content: attr(data-tooltip);
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(4px, -50%);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+  white-space: nowrap;
+}
+
+.scroll-compass__button:hover::after,
+.scroll-compass__button:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.scroll-compass__icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.scroll-compass__needle {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.8;
+}
+
+.scroll-compass__center {
+  fill: var(--brand-natural-white);
+  stroke: var(--brand-deep-blue);
+  stroke-width: 0.8;
+}
+
+@media (max-width: 1100px) {
+  .scroll-compass {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-compass__button,
+  .scroll-compass__button::after,
+  .scroll-compass__icon {
+    transition: none;
+  }
+}

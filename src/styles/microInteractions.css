@@ -1,0 +1,289 @@
+:root
+  :is(
+    .site-layout button:not(:disabled),
+    .site-layout .header-cta,
+    .site-layout .home-button,
+    .site-layout .home-hero__text-link,
+    .site-layout .home-underlined-link,
+    .site-layout .home-division__link,
+    .site-layout .article-card__link,
+    .site-layout .about-button,
+    .site-layout .about-text-link,
+    .site-layout .history-button,
+    .site-layout .organization-button,
+    .site-layout .registration-button,
+    .site-layout .registration-step__link,
+    .site-layout .registration-faq__form-link,
+    .site-layout .gallery-button,
+    .site-layout .rafting-button,
+    .site-layout .rafting-text-link,
+    .site-layout .climb-button,
+    .site-layout .climb-text-link,
+    .site-layout .mountain-button,
+    .site-layout .mountain-text-link,
+    .site-layout .articles-hero__link,
+    .site-layout .articles-featured__image-link,
+    .site-layout .articles-text-link,
+    .site-layout .article-detail__back-link,
+    .site-layout .site-footer__join-link,
+    .site-layout .site-footer__instagram-link
+  ):not(.organization-member-card) {
+  transition-property:
+    transform, filter, color, background-color, border-color, box-shadow;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-standard);
+}
+
+.site-layout :is(
+    .header-cta,
+    .home-button--gold,
+    .about-button--gold,
+    .about-button--light,
+    .history-button--gold,
+    .organization-button--gold,
+    .registration-button--gold,
+    .gallery-button--gold,
+    .rafting-button--gold,
+    .climb-button--gold,
+    .mountain-button--gold,
+    .site-footer__join-link
+  ) {
+  --button-glow-color: var(--brand-golden-yellow);
+  --button-glow-hover-opacity: 28%;
+  --button-glow-blur: 0.8rem;
+}
+
+.site-layout :is(.home-hero__control, .scroll-compass__button) {
+  --button-glow-color: var(--brand-golden-yellow);
+  --button-glow-hover-opacity: 20%;
+  --button-glow-blur: 0.8rem;
+}
+
+.site-layout :is(.articles-filter, .gallery-filter) {
+  --button-glow-color: var(--brand-forest-green);
+  --button-glow-hover-opacity: 26%;
+  --button-glow-blur: 0.75rem;
+}
+
+.site-layout :is(.gallery-button--outline, .organization-profile-dialog__close) {
+  --button-glow-color: var(--brand-deep-blue);
+  --button-glow-hover-opacity: 24%;
+  --button-glow-blur: 0.75rem;
+}
+
+.site-layout :is(
+    .history-button--outline,
+    .organization-button--outline,
+    .registration-button--outline,
+    .rafting-button--outline,
+    .climb-button--outline,
+    .mountain-button--outline
+  ) {
+  --button-glow-color: var(--brand-golden-yellow);
+  --button-glow-hover-opacity: 22%;
+  --button-glow-blur: 0.75rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-layout button:not(:disabled):hover,
+  :root
+    :is(
+      .header-cta,
+      .home-button,
+      .home-hero__text-link,
+      .home-underlined-link,
+      .home-division__link,
+      .article-card__link,
+      .about-button,
+      .about-text-link,
+      .history-button,
+      .organization-button,
+      .registration-button,
+      .registration-step__link,
+      .registration-faq__form-link,
+      .gallery-button,
+      .rafting-button,
+      .rafting-text-link,
+      .climb-button,
+      .climb-text-link,
+      .mountain-button,
+      .mountain-text-link,
+      .articles-hero__link,
+      .articles-featured__image-link,
+      .articles-text-link,
+      .article-detail__back-link,
+      .site-footer__join-link,
+      .site-footer__instagram-link
+    ):hover {
+    filter: drop-shadow(
+      0 0.35rem var(--button-glow-blur, 0.8rem)
+        color-mix(
+          in srgb,
+          var(--button-glow-color, currentColor)
+            var(--button-glow-hover-opacity, 24%),
+          transparent
+        )
+    );
+  }
+}
+
+.site-layout button:not(:disabled):active,
+:root
+  :is(
+    .header-cta,
+    .home-button,
+    .home-hero__text-link,
+    .home-underlined-link,
+    .home-division__link,
+    .article-card__link,
+    .about-button,
+    .about-text-link,
+    .history-button,
+    .organization-button,
+    .registration-button,
+    .registration-step__link,
+    .registration-faq__form-link,
+    .gallery-button,
+    .rafting-button,
+    .rafting-text-link,
+    .climb-button,
+    .climb-text-link,
+    .mountain-button,
+    .mountain-text-link,
+    .articles-hero__link,
+    .articles-featured__image-link,
+    .articles-text-link,
+    .article-detail__back-link,
+    .site-footer__join-link,
+    .site-footer__instagram-link
+  ):active {
+  transform: scale(0.97);
+}
+
+.site-layout button:not(:disabled):not(.scroll-compass__button):active,
+:root
+  :is(
+    .header-cta,
+    .home-button,
+    .home-hero__text-link,
+    .home-underlined-link,
+    .home-division__link,
+    .article-card__link,
+    .about-button,
+    .about-text-link,
+    .history-button,
+    .organization-button,
+    .registration-button,
+    .registration-step__link,
+    .registration-faq__form-link,
+    .gallery-button,
+    .rafting-button,
+    .rafting-text-link,
+    .climb-button,
+    .climb-text-link,
+    .mountain-button,
+    .mountain-text-link,
+    .articles-hero__link,
+    .articles-featured__image-link,
+    .articles-text-link,
+    .article-detail__back-link,
+    .site-footer__join-link,
+    .site-footer__instagram-link
+  ):active {
+  filter: drop-shadow(
+    0 0.35rem var(--button-glow-blur, 0.8rem)
+      color-mix(
+        in srgb,
+        var(--button-glow-color, currentColor)
+          var(--button-glow-hover-opacity, 24%),
+        transparent
+      )
+  );
+}
+
+.home-division__link {
+  transition:
+    transform 280ms var(--ease-standard),
+    box-shadow 280ms var(--ease-standard);
+}
+
+.article-card {
+  transition:
+    filter 280ms var(--ease-standard),
+    border-color 280ms var(--ease-standard);
+}
+
+.site-layout .navigation-link {
+  transition: color 220ms var(--ease-standard);
+}
+
+.mobile-navigation .navigation-link,
+.mobile-navigation__cta {
+  transition:
+    color 220ms var(--ease-standard),
+    background-color 220ms var(--ease-standard),
+    border-color 220ms var(--ease-standard),
+    transform 220ms var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-division__link:hover,
+  .home-division__link:focus-visible {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 2.5rem rgb(25 25 111 / 15%);
+  }
+
+  .article-card:hover,
+  .article-card:focus-within {
+    filter: drop-shadow(0 0.65rem 1rem rgb(25 25 111 / 10%));
+  }
+
+  .mobile-navigation .navigation-link:hover,
+  .mobile-navigation__cta:hover {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-layout button:not(:disabled):active,
+  :root
+    :is(
+      .header-cta,
+      .home-button,
+      .home-hero__text-link,
+      .home-underlined-link,
+      .home-division__link,
+      .article-card__link,
+      .about-button,
+      .about-text-link,
+      .history-button,
+      .organization-button,
+      .registration-button,
+      .registration-step__link,
+      .registration-faq__form-link,
+      .gallery-button,
+      .rafting-button,
+      .rafting-text-link,
+      .climb-button,
+      .climb-text-link,
+      .mountain-button,
+      .mountain-text-link,
+      .articles-hero__link,
+      .articles-featured__image-link,
+      .articles-text-link,
+      .article-detail__back-link,
+      .site-footer__join-link,
+      .site-footer__instagram-link
+    ):active,
+  .home-division__link:hover,
+  .home-division__link:focus-visible,
+  .mobile-navigation .navigation-link:hover,
+  .mobile-navigation__cta:hover {
+    transform: none;
+  }
+
+  .home-division__link:hover,
+  .home-division__link:focus-visible {
+    box-shadow: none;
+  }
+}
