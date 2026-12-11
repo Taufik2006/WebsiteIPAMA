@@ -48,6 +48,14 @@
   text-underline-offset: 4px;
 }
 
+:root[data-theme='dark'] .placeholder-navigation a {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme='dark'] .placeholder-navigation a:hover {
+  color: var(--brand-golden-yellow);
+}
+
 @media (max-width: 600px) {
   .page-placeholder {
     min-height: 62svh;

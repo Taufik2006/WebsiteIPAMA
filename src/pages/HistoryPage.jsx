@@ -300,12 +300,10 @@ function HistoryPage() {
             animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.2, 0.65, 0.25, 1] }}
           >
-            <p className="history-eyebrow">Our Journey</p>
-            <h1 id="history-title">Jejak Perjalanan IPAMA</h1>
+            <p className="history-eyebrow">Sejarah IPAMA</p>
+            <h1 id="history-title">Sejarah IPAMA</h1>
             <p className="history-hero__description">
-              Setiap perjalanan memiliki cerita. Dari sebuah gagasan sederhana,
-              melewati berbagai tantangan, hingga tumbuh menjadi organisasi yang
-              terus bergerak dan mengabdi.
+              Ringkasan awal pembentukan dan perkembangan organisasi IPAMA.
             </p>
           </motion.div>
         </div>
@@ -317,11 +315,9 @@ function HistoryPage() {
       >
         <div className="history-container history-intro__grid">
           <Reveal className="history-intro__copy" reduceMotion={reduceMotion}>
-            <SectionMarker index="01" label="Awal Sebuah Perjalanan" />
+            <SectionMarker index="01" label="Awal IPAMA" />
             <h2 id="history-intro-title">
-              Sebuah Perjalanan,
-              <br />
-              Sebuah Perjuangan
+              Bagaimana IPAMA Bermula?
             </h2>
             <p>
               IPAMA tidak terbentuk dalam satu malam. Organisasi ini lahir dari
@@ -368,10 +364,9 @@ function HistoryPage() {
         <div className="history-container">
           <Reveal className="history-timeline__heading" reduceMotion={reduceMotion}>
             <SectionMarker index="02" label="Linimasa Sejarah" />
-            <h2 id="history-timeline-title">Tumbuh melalui setiap fase</h2>
+            <h2 id="history-timeline-title">Linimasa Sejarah IPAMA</h2>
             <p>
-              Dari gagasan awal hingga upaya yang terus berjalan, setiap fase
-              turut membentuk perjalanan IPAMA.
+              Lihat urutan fase penting dalam sejarah IPAMA.
             </p>
           </Reveal>
 
@@ -405,7 +400,7 @@ function HistoryPage() {
             <p className="history-highlights__count" aria-hidden="true">
               04
             </p>
-            <h2 id="history-highlights-title">Tonggak perjalanan</h2>
+            <h2 id="history-highlights-title">Momen Penting IPAMA</h2>
             <p>
               Beberapa momen yang menandai tumbuhnya gagasan, pendidikan,
               pengesahan, dan pengabdian IPAMA.
@@ -447,8 +442,8 @@ function HistoryPage() {
       >
         <div className="history-container history-closing__inner">
           <Reveal className="history-closing__copy" reduceMotion={reduceMotion}>
-            <SectionMarker index="04" label="Melanjutkan Perjalanan" light />
-            <h2 id="history-closing-title">Perjalanan Belum Berakhir</h2>
+            <SectionMarker index="04" label="Perkembangan" light />
+            <h2 id="history-closing-title">Perkembangan IPAMA</h2>
             <p>
               Sejarah bukan hanya tentang apa yang telah dilalui, tetapi juga
               tentang tanggung jawab untuk melanjutkan perjalanan. Bersama

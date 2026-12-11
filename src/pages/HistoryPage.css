@@ -1,6 +1,6 @@
 .history-page {
   color: var(--color-text-primary);
-  background: var(--brand-natural-white);
+  background: var(--color-background);
 }
 
 .history-hero {
@@ -123,12 +123,12 @@
   align-items: center;
   gap: 0.7rem;
   margin: 0 0 2rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.6rem;
 }
 
 .history-marker > span:first-child {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
 }
 
 .history-marker__rule {
@@ -149,7 +149,7 @@
 
 .history-intro h2 {
   max-width: 43rem;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: clamp(2.8rem, 5.2vw, 5rem);
   line-height: 0.98;
 }
@@ -173,7 +173,7 @@
   aspect-ratio: 0.88;
   overflow: hidden;
   margin: 0;
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .history-photo::after {
@@ -230,7 +230,7 @@
   top: 50%;
   right: -1.35rem;
   margin: 0;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.12em;
@@ -251,7 +251,7 @@
 }
 
 .history-timeline__heading h2 {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: clamp(2.8rem, 5.5vw, 5.2rem);
   line-height: 0.98;
 }
@@ -324,7 +324,7 @@
   margin-top: 1.25rem;
   border: 1px solid rgb(36 78 60 / 28%);
   border-radius: 50%;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   background: var(--color-surface);
   font-family: var(--font-mono);
   font-size: 0.59rem;
@@ -333,7 +333,7 @@
 
 .history-event__date {
   margin: 0 0 0.55rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-mono);
   font-size: 0.67rem;
   font-weight: 700;
@@ -344,7 +344,7 @@
 
 .history-event__content h3 {
   margin: 0;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-family: var(--font-display);
   font-size: clamp(1.65rem, 2.8vw, 2.55rem);
   font-weight: 500;
@@ -377,7 +377,7 @@
 
 .history-people__group > p {
   margin: 0 0 0.55rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -399,7 +399,7 @@
 .history-people__group li {
   padding: 0.28rem 0.55rem;
   border: 1px solid rgb(36 78 60 / 22%);
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.7rem;
   line-height: 1.45;
 }
@@ -415,7 +415,7 @@
 .history-event__key-points li {
   position: relative;
   padding-right: 0.9rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.79rem;
   font-weight: 600;
   line-height: 1.6;
@@ -446,7 +446,7 @@
   margin: 1rem 0 0 auto;
   padding-top: 0.75rem;
   border-top: 1px solid var(--color-border);
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.79rem;
   font-style: italic;
   line-height: 1.7;
@@ -497,7 +497,7 @@
 
 .history-event--featured .history-event__track {
   border-color: var(--brand-golden-yellow);
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
 }
 
@@ -515,7 +515,7 @@
   overflow: hidden;
   isolation: isolate;
   color: var(--brand-natural-white);
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .history-highlights::before {
@@ -688,7 +688,7 @@
 }
 
 .history-button--gold {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
 }
 

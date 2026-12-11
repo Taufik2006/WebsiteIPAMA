@@ -58,9 +58,9 @@ function ArticlesPage() {
               <span>ARTIKEL &amp; WAWASAN</span>
             </p>
             <h1 id="articles-page-title">
-              Ruang baca
+              Artikel dan
               <br />
-              <em>bagi pecinta alam.</em>
+              <em>Wawasan IPAMA</em>
             </h1>
             <p className="articles-hero__description">
               Gagasan, pengetahuan, dan kepedulian tentang alam bebas. Seluruh tulisan
@@ -199,7 +199,7 @@ function ArticlesPage() {
                 <span>ARSIP BACAAN</span>
               </p>
               <h2 id="articles-archive-title">
-                Jelajahi <em>topik.</em>
+                Daftar Artikel
               </h2>
             </div>
             <p className="articles-archive__intro">

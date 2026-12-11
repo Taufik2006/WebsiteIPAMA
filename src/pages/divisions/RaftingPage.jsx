@@ -109,8 +109,8 @@ function RaftingPage() {
 
         <div className="rafting-container rafting-hero__inner">
           <div className="rafting-hero__topline">
-            <span>IPAMA / DIVISION 03</span>
-            <span>RIVER EXPEDITION</span>
+            <span>IPAMA / DIVISI 03</span>
+            <span>ARUNG JERAM</span>
           </div>
 
           <motion.div
@@ -129,8 +129,7 @@ function RaftingPage() {
               <span>JERAM</span>
             </h1>
             <p className="rafting-hero__subtitle">
-              Menyusuri arus, membangun keberanian, dan menjaga kebersamaan
-              dalam setiap perjalanan.
+              Kegiatan dan pembelajaran arung jeram di IPAMA.
             </p>
             <div className="rafting-hero__actions">
               <a className="rafting-button rafting-button--gold" href="#rafting-intro">
@@ -158,9 +157,9 @@ function RaftingPage() {
       >
         <div className="rafting-container rafting-intro__layout">
           <Reveal className="rafting-intro__copy" reduceMotion={reduceMotion}>
-            <SectionMarker index="01" label="Mengenal Aliran" />
+            <SectionMarker index="01" label="Tentang Divisi" />
             <h2 id="rafting-intro-title">
-              Menyatu dengan Arus, Bergerak Bersama
+            Tentang Divisi Arung Jeram
             </h2>
             <p>
               Arung jeram merupakan kegiatan pengarungan sungai menggunakan
@@ -206,10 +205,8 @@ function RaftingPage() {
         <div className="rafting-container">
           <div className="rafting-activities__heading">
             <Reveal reduceMotion={reduceMotion}>
-              <SectionMarker index="02" label="Ruang Pembelajaran" />
-              <h2 id="rafting-activities-title">
-                Mengenal Aktivitas Arung Jeram
-              </h2>
+              <SectionMarker index="02" label="Kegiatan Divisi" />
+              <h2 id="rafting-activities-title">Kegiatan Arung Jeram</h2>
             </Reveal>
             <Reveal delay={0.12} reduceMotion={reduceMotion}>
               <p>
@@ -253,12 +250,12 @@ function RaftingPage() {
       >
         <div className="rafting-container rafting-safety__layout">
           <Reveal className="rafting-safety__heading" reduceMotion={reduceMotion}>
-            <SectionMarker index="03" label="Safety First" light />
+            <SectionMarker index="03" label="Keselamatan" light />
             <p className="rafting-eyebrow rafting-safety__eyebrow">
               TANGGUNG JAWAB BERSAMA
             </p>
             <h2 id="rafting-safety-title">
-              Keberanian Harus Berjalan Bersama Keselamatan
+              Keselamatan dalam Kegiatan Arung Jeram
             </h2>
             <p>
               Setiap kegiatan pengarungan sungai harus dilakukan dengan
@@ -300,9 +297,9 @@ function RaftingPage() {
       >
         <div className="rafting-container rafting-values__layout">
           <Reveal className="rafting-values__heading" reduceMotion={reduceMotion}>
-            <SectionMarker index="04" label="Flow with Nature" />
+            <SectionMarker index="04" label="Pembelajaran" />
             <h2 id="rafting-values-title">
-              Lebih dari Sekadar Menaklukkan Arus
+              Hal yang Dipelajari dari Arung Jeram
             </h2>
           </Reveal>
 
@@ -334,9 +331,9 @@ function RaftingPage() {
       >
         <div className="rafting-container rafting-gallery__layout">
           <Reveal className="rafting-gallery__copy" reduceMotion={reduceMotion}>
-            <SectionMarker index="05" label="Dokumentasi Perjalanan" />
+            <SectionMarker index="05" label="Dokumentasi" />
             <h2 id="rafting-gallery-title">
-              Jejak Petualangan di Aliran Sungai
+              Galeri Arung Jeram
             </h2>
             <p>
               Beberapa momen pembelajaran Masa Bimbingan ORAD dalam arsip
@@ -383,13 +380,12 @@ function RaftingPage() {
       >
         <div className="rafting-container rafting-closing__layout">
           <Reveal className="rafting-closing__copy" reduceMotion={reduceMotion}>
-            <SectionMarker index="06" label="Flow Together" light />
+            <SectionMarker index="06" label="Jelajahi IPAMA" light />
             <h2 id="rafting-closing-title">
-              Setiap Arus Mengajarkan Kita untuk Bergerak Bersama.
+              Kenali Divisi Lain di IPAMA
             </h2>
             <p>
-              Jelajahi alam, bangun kebersamaan, dan tumbuh bersama IPAMA
-              melalui pengalaman serta pembelajaran di alam terbuka.
+              Lihat divisi lain dan informasi pendaftaran anggota IPAMA.
             </p>
           </Reveal>
           <Reveal

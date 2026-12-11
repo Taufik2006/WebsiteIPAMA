@@ -60,13 +60,13 @@
 }
 
 .site-layout :is(.articles-filter, .gallery-filter) {
-  --button-glow-color: var(--brand-forest-green);
+  --button-glow-color: var(--color-text-tertiary);
   --button-glow-hover-opacity: 26%;
   --button-glow-blur: 0.75rem;
 }
 
 .site-layout :is(.gallery-button--outline, .organization-profile-dialog__close) {
-  --button-glow-color: var(--brand-deep-blue);
+  --button-glow-color: var(--color-text-primary);
   --button-glow-hover-opacity: 24%;
   --button-glow-blur: 0.75rem;
 }

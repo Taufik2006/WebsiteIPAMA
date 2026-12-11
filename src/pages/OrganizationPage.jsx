@@ -184,9 +184,9 @@ function OrganizationPage() {
               ease: [0.2, 0.65, 0.25, 1],
             }}
           >
-            <p className="organization-eyebrow">ORGANIZATIONAL STRUCTURE</p>
+            <p className="organization-eyebrow">STRUKTUR ORGANISASI</p>
             <h1 id="organization-title">
-              Di Balik Perjalanan, Ada Mereka yang Menggerakkan.
+              Struktur Kepengurusan IPAMA
             </h1>
             <p className="organization-hero__description">
               Kepengurusan IPAMA adalah tim yang mengelola, mengembangkan, dan
@@ -233,7 +233,7 @@ function OrganizationPage() {
             id="advisor-title"
             index="01"
             label="Pembina"
-            title="Profil Pembina IPAMA."
+            title="Pembina IPAMA"
           />
           <Reveal className="organization-advisor__profile" reduceMotion={reduceMotion}>
             <OrganizationMemberCard
@@ -261,7 +261,7 @@ function OrganizationPage() {
             id="executive-title"
             index="02"
             label="Pengurus Inti"
-            title="Satu arah, beragam tanggung jawab."
+            title="Kenali Pengurus Inti"
           />
 
           <div className="organization-executive__hierarchy">
@@ -339,7 +339,7 @@ function OrganizationPage() {
         <div className="organization-container organization-values__inner">
           <div>
             <SectionMarker index="IPAMA" label="Semangat Organisasi" light />
-            <h2 id="motto-title">Berpegang pada nilai.</h2>
+            <h2 id="motto-title">Semboyan IPAMA</h2>
           </div>
           <p>
             Tangguh<span>,</span> Teguh<span>,</span> <em>Tabah.</em>
@@ -355,7 +355,7 @@ function OrganizationPage() {
           <div>
             <SectionMarker index="Lanjutkan" label="Perjalanan IPAMA" light />
             <h2 id="organization-closing-title">
-              Bersama membangun perjalanan.
+              Kenali Sejarah dan Divisi IPAMA
             </h2>
           </div>
           <div className="organization-closing__actions">

@@ -208,7 +208,7 @@
   align-items: center;
   gap: 0.65rem;
   margin: 0 0 1.2rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-mono);
   font-size: var(--type-caption);
   font-weight: 400;
@@ -298,7 +298,7 @@
 }
 
 .home-button span {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: 1.1rem;
   transition: transform var(--transition-standard);
 }
@@ -308,7 +308,7 @@
 }
 
 .home-button--gold {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
 }
 
@@ -384,7 +384,7 @@
 .home-hero__control:hover {
   transform: translateY(-2px);
   border-color: var(--brand-golden-yellow);
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
 }
 
@@ -436,7 +436,7 @@
   position: relative;
   isolation: isolate;
   padding-block: clamp(6rem, 10vw, 9.5rem);
-  background: var(--brand-natural-white);
+  background: var(--color-background);
 }
 
 .home-intro::before,
@@ -475,7 +475,7 @@
 }
 
 .home-section-marker > span:first-child {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
 }
 
 .home-section-marker__rule {
@@ -511,7 +511,7 @@
 
 .home-heading {
   margin: 0;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-family: var(--font-display);
   font-size: var(--type-h2);
   font-weight: 500;
@@ -520,7 +520,7 @@
 }
 
 .home-heading__serif {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-style: italic;
 }
 
@@ -538,7 +538,7 @@
   gap: 0.8rem;
   padding-bottom: 0.45rem;
   border-bottom: 1px solid var(--brand-forest-green);
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: 0.88rem;
   font-weight: 700;
 }
@@ -554,7 +554,7 @@
   aspect-ratio: 0.98;
   margin: 0;
   overflow: hidden;
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .home-intro__visual::after,
@@ -608,7 +608,7 @@
   overflow: hidden;
   padding-block: clamp(5.5rem, 8vw, 8rem);
   color: var(--brand-natural-white);
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .home-values::before {
@@ -687,7 +687,7 @@
   position: relative;
   isolation: isolate;
   padding-block: clamp(6rem, 10vw, 10rem);
-  background: var(--brand-natural-white);
+  background: var(--color-background);
 }
 
 .home-divisions::before {
@@ -705,7 +705,7 @@
 }
 
 .home-divisions__header > div .home-eyebrow {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
 }
 
 .home-divisions__intro {
@@ -731,7 +731,7 @@
 .home-division__link {
   display: grid;
   height: 100%;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   text-decoration: none;
 }
 
@@ -739,7 +739,7 @@
   min-height: 40rem;
   grid-template-columns: minmax(0, 1.08fr) minmax(15rem, 0.92fr);
   color: var(--brand-natural-white);
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .home-divisions__secondary {
@@ -755,7 +755,7 @@
 
 .home-division--rock .home-division__details,
 .home-division--rafting .home-division__details {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
 }
 
 .home-division--rock .home-division__details {
@@ -768,7 +768,7 @@
 
 .home-division--rock .home-division__eyebrow,
 .home-division--rafting .home-division__eyebrow {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
 }
 
 .home-division__media {
@@ -821,7 +821,7 @@
   flex-direction: column;
   justify-content: space-between;
   padding: clamp(1.2rem, 2.7vw, 2.25rem);
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
   color: var(--brand-natural-white);
 }
 
@@ -855,14 +855,14 @@
 
 .home-division__link:hover .home-division__arrow,
 .home-division__link:focus-visible .home-division__arrow {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
   transform: rotate(45deg);
 }
 
 .home-division__description {
   margin: 0 0 0.5rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.92rem;
   line-height: 1.5;
 }
@@ -913,7 +913,7 @@
 .home-fieldnotes {
   padding-block: clamp(6rem, 9vw, 9rem);
   color: var(--brand-natural-white);
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .home-fieldnotes__layout {

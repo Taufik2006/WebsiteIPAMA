@@ -96,8 +96,8 @@ function MountainForestPage() {
 
         <div className="mountain-container mountain-hero__inner">
           <div className="mountain-hero__topline">
-            <span>IPAMA / DIVISION 01</span>
-            <span>MOUNTAIN &amp; FOREST</span>
+            <span>IPAMA / DIVISI 01</span>
+            <span>GUNUNG HUTAN</span>
           </div>
 
           <motion.div
@@ -106,12 +106,12 @@ function MountainForestPage() {
             animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.2, 0.65, 0.25, 1] }}
           >
-            <p className="mountain-eyebrow">IPAMA DIVISION</p>
+            <p className="mountain-eyebrow">DIVISI IPAMA</p>
             <h1 id="mountain-hero-title">
               Gunung <em>Hutan</em>
             </h1>
             <p className="mountain-hero__subheading">
-              Explore the Wild. Respect the Nature.
+              Kegiatan dan pembelajaran Gunung Hutan IPAMA.
             </p>
             <p className="mountain-hero__description">
               Divisi Gunung Hutan menjadi ruang bagi anggota IPAMA untuk
@@ -124,7 +124,7 @@ function MountainForestPage() {
             <p>Tangguh, Teguh, Tabah.</p>
             <div>
               <a className="mountain-hero__scroll" href="#mountain-intro">
-                SCROLL TO EXPLORE <span aria-hidden="true">↓</span>
+                JELAJAHI HALAMAN <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -138,9 +138,9 @@ function MountainForestPage() {
       >
         <div className="mountain-container mountain-intro__grid">
           <Reveal className="mountain-intro__copy" reduceMotion={reduceMotion}>
-            <SectionMarker index="01" label="Mengenal Divisi" />
+            <SectionMarker index="01" label="Tentang Divisi" />
             <h2 id="mountain-intro-title">
-              Mengenal Lebih Dekat Divisi Gunung Hutan
+              Tentang Divisi Gunung Hutan
             </h2>
             <p>
               Gunung dan hutan merupakan ruang pembelajaran yang mempertemukan
@@ -186,8 +186,8 @@ function MountainForestPage() {
         <div className="mountain-container">
           <div className="mountain-activities__heading">
             <Reveal reduceMotion={reduceMotion}>
-              <SectionMarker index="02" label="Ruang Pembelajaran" />
-              <h2 id="mountain-activities-title">Aktivitas dan Eksplorasi</h2>
+              <SectionMarker index="02" label="Kegiatan Divisi" />
+              <h2 id="mountain-activities-title">Kegiatan Gunung Hutan</h2>
             </Reveal>
             <Reveal delay={0.12} reduceMotion={reduceMotion}>
               <p>
@@ -234,8 +234,10 @@ function MountainForestPage() {
       >
         <div className="mountain-container mountain-values__layout">
           <Reveal className="mountain-values__heading" reduceMotion={reduceMotion}>
-            <SectionMarker index="03" label="Nilai Perjalanan" light />
-            <h2 id="mountain-values-title">Belajar dari Setiap Perjalanan</h2>
+            <SectionMarker index="03" label="Pembelajaran" light />
+            <h2 id="mountain-values-title">
+              Pembelajaran di Gunung dan Hutan
+            </h2>
             <p>
               Pengalaman di alam terbuka menjadi kesempatan untuk berlatih
               dengan sadar, saling mendukung, dan bertanggung jawab.
@@ -268,11 +270,10 @@ function MountainForestPage() {
       >
         <div className="mountain-container mountain-gallery__layout">
           <Reveal className="mountain-gallery__copy" reduceMotion={reduceMotion}>
-            <SectionMarker index="04" label="Dokumentasi Perjalanan" />
-            <h2 id="mountain-gallery-title">Cerita dari Alam</h2>
+            <SectionMarker index="04" label="Dokumentasi" />
+            <h2 id="mountain-gallery-title">Galeri Gunung Hutan</h2>
             <p>
-              Setiap perjalanan menyimpan pengalaman, pembelajaran, dan cerita
-              yang menjadi bagian dari perjalanan IPAMA.
+              Lihat dokumentasi kegiatan Divisi Gunung Hutan IPAMA.
             </p>
             <Link className="mountain-text-link" to="/galeri">
               Lihat Galeri Lengkap <span aria-hidden="true">↗</span>
@@ -317,14 +318,13 @@ function MountainForestPage() {
       >
         <div className="mountain-container mountain-closing__inner">
           <Reveal className="mountain-closing__copy" reduceMotion={reduceMotion}>
-            <SectionMarker index="05" label="Jelajahi dengan Bijak" light />
+            <SectionMarker index="05" label="Peduli Lingkungan" light />
             <h2 id="mountain-closing-title">
-              Jelajahi Alam, Jaga Kelestariannya
+              Menjaga Alam saat Berkegiatan
             </h2>
             <p>
-              Alam bukan sekadar tempat untuk dijelajahi, tetapi juga ruang yang
-              harus dihormati dan dijaga. Setiap langkah dalam perjalanan harus
-              disertai kesadaran, tanggung jawab, dan kepedulian.
+              Setiap kegiatan di alam perlu dilakukan dengan kesadaran,
+              tanggung jawab, dan kepedulian terhadap lingkungan.
             </p>
           </Reveal>
           <Reveal

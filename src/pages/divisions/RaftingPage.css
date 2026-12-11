@@ -1,7 +1,7 @@
 .rafting-page {
   width: 100%;
   color: var(--color-text-primary);
-  background: var(--brand-natural-white);
+  background: var(--color-background);
 }
 
 .rafting-container {
@@ -161,7 +161,7 @@
 }
 
 .rafting-button--gold {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
 }
 
@@ -202,12 +202,12 @@
   align-items: center;
   gap: 0.7rem;
   margin: 0 0 1.5rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.6rem;
 }
 
 .rafting-marker > span:first-child {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
 }
 
 .rafting-marker__rule {
@@ -225,7 +225,7 @@
 }
 
 .rafting-intro {
-  background: var(--brand-natural-white);
+  background: var(--color-background);
 }
 
 .rafting-intro__layout {
@@ -249,7 +249,7 @@
 
 .rafting-intro h2 {
   max-width: 43rem;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: clamp(2.8rem, 5vw, 5rem);
   line-height: 0.98;
 }
@@ -273,7 +273,7 @@
   aspect-ratio: 0.9;
   overflow: hidden;
   margin: 0;
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .rafting-photo::after {
@@ -329,7 +329,7 @@
   position: absolute;
   top: 1.8rem;
   right: 0.15rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-mono);
   font-size: 0.54rem;
   letter-spacing: 0.12em;
@@ -354,7 +354,7 @@
 
 .rafting-activities h2 {
   max-width: 47rem;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: clamp(3rem, 5.3vw, 5rem);
   line-height: 0.94;
 }
@@ -398,7 +398,7 @@
 }
 
 .rafting-activity__number {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-mono);
   font-size: 0.66rem;
   letter-spacing: 0.1em;
@@ -406,7 +406,7 @@
 
 .rafting-activity h3 {
   margin: 0.8rem 0 0;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: clamp(1.08rem, 1.5vw, 1.35rem);
   font-weight: 700;
   line-height: 1.35;
@@ -430,7 +430,7 @@
 
 .rafting-safety {
   color: var(--brand-natural-white);
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .rafting-safety__layout {
@@ -524,7 +524,7 @@
 
 .rafting-values h2 {
   max-width: 40rem;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: clamp(3rem, 5.4vw, 5.1rem);
   line-height: 0.94;
 }
@@ -534,7 +534,7 @@
   align-items: center;
   gap: clamp(0.6rem, 2vw, 1.5rem);
   margin-bottom: 1.5rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-condensed);
   font-size: clamp(2.4rem, 5vw, 4.5rem);
   font-weight: 700;
@@ -543,7 +543,7 @@
 }
 
 .rafting-values__graphic span:last-child {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
 }
 
 .rafting-values__graphic > span:nth-child(2) {
@@ -580,21 +580,21 @@
 
 .rafting-values__list li > span {
   flex: 0 0 auto;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-mono);
   font-size: 0.62rem;
 }
 
 .rafting-values__list p {
   margin: 0;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: 0.92rem;
   font-weight: 600;
   line-height: 1.5;
 }
 
 .rafting-gallery {
-  background: var(--brand-natural-white);
+  background: var(--color-background);
 }
 
 .rafting-gallery__layout {
@@ -606,7 +606,7 @@
 
 .rafting-gallery h2 {
   max-width: 37rem;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: clamp(3rem, 5.5vw, 5rem);
   line-height: 0.94;
 }
@@ -626,7 +626,7 @@
   gap: 0.7rem;
   margin-top: 1.15rem;
   border-bottom: 1px solid var(--brand-forest-green);
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.84rem;
   font-weight: 700;
   transition:
@@ -636,7 +636,7 @@
 
 .rafting-text-link:hover {
   border-color: var(--brand-golden-yellow);
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
 }
 
 .rafting-text-link span {

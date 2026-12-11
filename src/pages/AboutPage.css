@@ -149,7 +149,7 @@
 }
 
 .about-button--gold {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
 }
 
@@ -206,12 +206,12 @@
   align-items: center;
   gap: 0.7rem;
   margin: 0 0 2.2rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.6rem;
 }
 
 .about-marker > span:first-child {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
 }
 
 .about-marker__rule {
@@ -222,14 +222,14 @@
 
 .about-kicker {
   margin-bottom: 0.7rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
 }
 
 .about-profile h2,
 .about-goals h2 {
   max-width: 43rem;
   margin: 0 0 1.35rem;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-family: var(--font-display);
   font-size: clamp(2.8rem, 5.4vw, 5.2rem);
   font-weight: 500;
@@ -239,7 +239,7 @@
 
 .about-profile h2 em,
 .about-goals h2 em {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-weight: 500;
 }
 
@@ -261,7 +261,7 @@
   aspect-ratio: 0.82;
   overflow: hidden;
   margin: 0;
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .about-photo::after {
@@ -316,7 +316,7 @@
   position: absolute;
   top: 50%;
   right: -1.45rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-mono);
   font-size: 0.58rem;
   letter-spacing: 0.12em;
@@ -328,7 +328,7 @@
   overflow: hidden;
   isolation: isolate;
   color: var(--brand-natural-white);
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .about-identity::before {
@@ -427,7 +427,7 @@
 
 .about-values__heading h2 {
   margin: 0;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-family: var(--font-display);
   font-size: clamp(2.8rem, 5vw, 5rem);
   font-weight: 500;
@@ -514,7 +514,7 @@
 }
 
 .about-numbered-list__index {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-mono);
   font-size: 0.67rem;
   letter-spacing: 0.06em;
@@ -551,12 +551,12 @@
   grid-template-columns: 3.2rem minmax(0, 1fr);
   padding-block: 1.2rem;
   border-color: rgb(36 78 60 / 20%);
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: clamp(0.92rem, 1.1vw, 1.02rem);
 }
 
 .about-numbered-list--goals .about-numbered-list__index {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
 }
 
 .about-join {
@@ -595,7 +595,7 @@
 }
 
 .about-button--light {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
 }
 

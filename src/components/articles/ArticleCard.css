@@ -14,7 +14,7 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 1.38;
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .article-card__image {
@@ -45,7 +45,7 @@
   width: 2.6rem;
   height: 2.6rem;
   place-items: center;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
   font-size: 1.2rem;
   transition: color var(--transition-fast), background var(--transition-fast),
@@ -55,7 +55,7 @@
 .article-card__link:hover .article-card__arrow,
 .article-card__link:focus-visible .article-card__arrow {
   color: var(--brand-natural-white);
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
   transform: translate(2px, -2px);
 }
 
@@ -71,7 +71,7 @@
   flex-wrap: wrap;
   gap: 0.45rem 0.75rem;
   margin-bottom: 0.8rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.08em;
@@ -105,13 +105,13 @@
   align-items: center;
   gap: 0.6rem;
   margin-top: 1rem;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: 0.8rem;
   font-weight: 800;
 }
 
 .article-card__read-more span {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   transition: transform var(--transition-fast);
 }
 

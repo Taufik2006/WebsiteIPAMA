@@ -386,13 +386,11 @@ function GalleryPage() {
             }}
           >
             <h1 id="gallery-hero-title">
-              Setiap perjalanan
-              <span>punya cerita.</span>
+              Galeri Kegiatan
+              <span>IPAMA</span>
             </h1>
             <p className="gallery-hero__description">
-              Kumpulan momen, pengalaman, dan perjalanan keluarga besar IPAMA
-              dalam mengenal alam, membangun kebersamaan, serta mengabdi kepada
-              lingkungan dan masyarakat.
+              Lihat dokumentasi kegiatan dan pengalaman anggota IPAMA.
             </p>
           </motion.div>
         </div>
@@ -406,11 +404,11 @@ function GalleryPage() {
         <div className="gallery-container">
           <div className="gallery-stories__heading">
             <div>
-              <SectionMarker number="01" label="CERITA DARI LAPANGAN" />
+              <SectionMarker number="01" label="KEGIATAN IPAMA" />
               <p className="gallery-eyebrow gallery-eyebrow--dark">
-                IPAMA FIELD JOURNAL
+                ARSIP KEGIATAN
               </p>
-              <h2 id="gallery-stories-title">Stories from the Field</h2>
+              <h2 id="gallery-stories-title">Dokumentasi Kegiatan IPAMA</h2>
             </div>
             <p className="gallery-stories__intro">
               Dokumentasi terpilih dari kegiatan IPAMA, mulai dari pembinaan
@@ -490,7 +488,7 @@ function GalleryPage() {
                     ilustrasi.
                   </p>
                   <span aria-hidden="true" className="gallery-editorial-note__mark">
-                    IPAMA — FIELD JOURNAL
+                    ARSIP KEGIATAN IPAMA
                   </span>
                 </motion.aside>
               )}
@@ -510,9 +508,9 @@ function GalleryPage() {
             <p>ARSIP VIDEO<br />BELUM TERSEDIA</p>
           </div>
           <div className="gallery-video__copy">
-            <SectionMarker number="02" label="GAMBAR BERGERAK" light />
-            <p className="gallery-eyebrow">VIDEO JOURNAL</p>
-            <h2 id="gallery-video-title">Stories in motion.</h2>
+            <SectionMarker number="02" label="ARSIP VIDEO" light />
+            <p className="gallery-eyebrow">VIDEO IPAMA</p>
+            <h2 id="gallery-video-title">Video Kegiatan IPAMA</h2>
             <p>
               Belum ada video dokumentasi IPAMA yang tersedia. Bagian ini
               disiapkan untuk arsip video asli ketika materi telah diterima
@@ -531,19 +529,18 @@ function GalleryPage() {
         className="gallery-closing"
       >
         <div className="gallery-container gallery-closing__inner">
-          <SectionMarker number="03" label="SELANJUTNYA" />
+          <SectionMarker number="03" label="JELAJAHI IPAMA" />
           <div className="gallery-closing__body">
             <div>
               <p className="gallery-eyebrow gallery-eyebrow--dark">
-                STORIES BEYOND THE FRAME
+                KEGIATAN IPAMA
               </p>
               <h2 id="gallery-closing-title">
-                Perjalanan Kami
-                <span>Belum Berakhir.</span>
+                Kenali IPAMA
+                <span>Lebih Lanjut</span>
               </h2>
               <p className="gallery-closing__description">
-                Setiap dokumentasi menyimpan cerita tentang proses, kebersamaan,
-                dan pengalaman yang membentuk perjalanan IPAMA.
+                Lihat profil organisasi atau informasi pendaftaran anggota IPAMA.
               </p>
             </div>
             <div className="gallery-closing__actions">

@@ -43,7 +43,7 @@
   padding: 0;
   border: 1px solid var(--brand-deep-blue);
   border-radius: 50%;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
   cursor: pointer;
   pointer-events: auto;

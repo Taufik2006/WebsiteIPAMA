@@ -1,6 +1,6 @@
 .registration-page {
   color: var(--color-text-primary);
-  background: var(--brand-natural-white);
+  background: var(--color-background);
 }
 
 .registration-container {
@@ -13,7 +13,7 @@
   align-items: center;
   gap: 0.75rem;
   margin: 0;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-weight: 700;
@@ -136,15 +136,15 @@
 
 .registration-button--gold {
   border: 1px solid var(--brand-golden-yellow);
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
 }
 
 .registration-button--gold:hover,
 .registration-button--gold:focus-visible {
   border-color: var(--brand-natural-white);
-  color: var(--brand-deep-blue);
-  background: var(--brand-natural-white);
+  color: var(--color-text-primary);
+  background: var(--color-background);
 }
 
 .registration-button--gold span {
@@ -160,8 +160,8 @@
 .registration-button--outline:hover,
 .registration-button--outline:focus-visible {
   border-color: var(--brand-natural-white);
-  color: var(--brand-deep-blue);
-  background: var(--brand-natural-white);
+  color: var(--color-text-primary);
+  background: var(--color-background);
 }
 
 .registration-hero__note {
@@ -186,7 +186,7 @@
   min-width: 0;
   margin: 0;
   aspect-ratio: 1.28;
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .registration-hero__visual::after {
@@ -259,7 +259,7 @@
 
 .registration-benefits {
   padding-block: clamp(5rem, 9vw, 8rem);
-  background: var(--brand-natural-white);
+  background: var(--color-background);
 }
 
 .registration-benefits__inner {
@@ -275,7 +275,7 @@
   min-width: 0;
   margin: 0;
   aspect-ratio: 0.82;
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .registration-benefits__image {
@@ -298,7 +298,7 @@
   top: auto;
   bottom: 3.6rem;
   left: 1rem;
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .registration-benefits__visual figcaption {
@@ -332,7 +332,7 @@
 .registration-steps h2,
 .registration-faq h2 {
   margin: 1.15rem 0 0;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-family: var(--font-display);
   font-size: clamp(2.8rem, 5.3vw, 5.1rem);
   font-weight: 600;
@@ -345,7 +345,7 @@
 .registration-divisions h2 em,
 .registration-steps h2 em,
 .registration-faq h2 em {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-weight: 500;
 }
 
@@ -383,12 +383,12 @@
 .registration-benefit__icon {
   width: 1.35rem;
   height: 1.35rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
 }
 
 .registration-benefit h3 {
   margin: 0;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-family: var(--font-sans);
   font-size: 0.91rem;
   font-weight: 800;
@@ -414,7 +414,7 @@
   overflow: hidden;
   padding-block: clamp(5rem, 8vw, 7.5rem);
   color: var(--brand-natural-white);
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .registration-divisions__heading {
@@ -574,7 +574,7 @@
 
 .registration-steps {
   padding-block: clamp(5rem, 9vw, 8rem);
-  background: #fffefa;
+  background: var(--color-surface);
 }
 
 .registration-steps__inner {
@@ -612,7 +612,7 @@
 }
 
 .registration-step__number {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-display);
   font-size: 2rem;
   line-height: 1;
@@ -620,7 +620,7 @@
 
 .registration-step h3 {
   margin: 0;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-family: var(--font-display);
   font-size: 1.65rem;
   font-weight: 600;
@@ -640,7 +640,7 @@
   align-items: center;
   gap: 0.55rem;
   margin-top: 0.65rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.76rem;
   font-weight: 800;
   text-decoration-color: transparent;
@@ -649,7 +649,7 @@
 
 .registration-step__link:hover,
 .registration-step__link:focus-visible {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   text-decoration-color: currentColor;
 }
 
@@ -693,7 +693,7 @@
   gap: 0.7rem;
   padding: 1.15rem 0;
   border: 0;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   background: transparent;
   cursor: pointer;
   font-family: var(--font-display);
@@ -709,7 +709,7 @@
 }
 
 .registration-faq__number {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-mono);
   font-size: 0.59rem;
   letter-spacing: 0.08em;
@@ -721,7 +721,7 @@
   height: 1.8rem;
   place-items: center;
   border: 1px solid rgb(36 78 60 / 40%);
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-sans);
   font-size: 1.15rem;
   font-weight: 400;
@@ -731,7 +731,7 @@
 
 .registration-faq__toggle.is-open {
   color: var(--brand-natural-white);
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
   transform: rotate(45deg);
 }
 
@@ -761,7 +761,7 @@
 .registration-faq__division-links a {
   padding: 0.35rem 0.5rem;
   border: 1px solid rgb(36 78 60 / 25%);
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.7rem;
   font-weight: 700;
   text-decoration: none;
@@ -769,9 +769,9 @@
 
 .registration-faq__division-links a:hover,
 .registration-faq__division-links a:focus-visible {
-  border-color: var(--brand-forest-green);
+  border-color: var(--color-text-tertiary);
   color: var(--brand-natural-white);
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .registration-faq__form-link {
@@ -779,7 +779,7 @@
   align-items: center;
   gap: 0.5rem;
   margin-top: 0.75rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.74rem;
   font-weight: 800;
   text-decoration-color: transparent;
@@ -838,7 +838,7 @@
   min-width: 0;
   margin: 0;
   aspect-ratio: 1.25;
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .registration-cta__visual::after {

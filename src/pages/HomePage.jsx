@@ -311,6 +311,7 @@ function HomePage() {
   const [isHeroHovered, setIsHeroHovered] = useState(false)
   const [hasHeroFocus, setHasHeroFocus] = useState(false)
   const heroMainRef = useRef(null)
+  const heroPointerStartRef = useRef(null)
 
   useEffect(() => {
     if (prefersReducedMotion || isHeroPaused || isHeroHovered || hasHeroFocus) {
@@ -330,6 +331,42 @@ function HomePage() {
     isHeroPaused,
     prefersReducedMotion,
   ])
+
+  const handleHeroPointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) {
+      return
+    }
+
+    heroPointerStartRef.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+    }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  const handleHeroPointerUp = (event) => {
+    const pointerStart = heroPointerStartRef.current
+    heroPointerStartRef.current = null
+
+    if (!pointerStart || pointerStart.pointerId !== event.pointerId) {
+      return
+    }
+
+    const deltaX = event.clientX - pointerStart.x
+    const deltaY = event.clientY - pointerStart.y
+
+    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+      return
+    }
+
+    const direction = deltaX < 0 ? 1 : -1
+    setHeroDirection(direction)
+    setIsHeroPaused(false)
+    setActiveHeroSlide(
+      (current) => (current + direction + heroSlides.length) % heroSlides.length,
+    )
+  }
 
   useEffect(() => {
     const nextSlide = heroSlides[(activeHeroSlide + 1) % heroSlides.length]
@@ -464,6 +501,11 @@ function HomePage() {
         onMouseEnter={() => setIsHeroHovered(true)}
         onMouseLeave={() => setIsHeroHovered(false)}
         onFocusCapture={() => setHasHeroFocus(true)}
+        onPointerDown={handleHeroPointerDown}
+        onPointerUp={handleHeroPointerUp}
+        onPointerCancel={() => {
+          heroPointerStartRef.current = null
+        }}
         onBlurCapture={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) {
             setHasHeroFocus(false)
@@ -547,62 +589,6 @@ function HomePage() {
             </div>
           </motion.div>
 
-          <div className="home-hero__bottom">
-            <a className="home-hero__scroll" href="#identitas">
-              Jelajahi halaman <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-          <div className="home-hero__controls" aria-label="Kontrol foto hero">
-            <button
-              aria-label="Foto sebelumnya"
-              className="home-hero__control"
-              onClick={() => {
-                setHeroDirection(-1)
-                setActiveHeroSlide(
-                  (current) =>
-                    (current - 1 + heroSlides.length) % heroSlides.length,
-                )
-              }}
-              type="button"
-            >
-              <span aria-hidden="true">←</span>
-            </button>
-            <span
-              className="home-hero__slide-count"
-              aria-label={`Foto ${activeHeroSlide + 1} dari ${heroSlides.length}`}
-            >
-              {String(activeHeroSlide + 1).padStart(2, '0')}
-              <span aria-hidden="true">
-                {' '}
-                / {String(heroSlides.length).padStart(2, '0')}
-              </span>
-            </span>
-            <button
-              aria-label="Foto berikutnya"
-              className="home-hero__control"
-              onClick={() => {
-                setHeroDirection(1)
-                setActiveHeroSlide(
-                  (current) => (current + 1) % heroSlides.length,
-                )
-              }}
-              type="button"
-            >
-              <span aria-hidden="true">→</span>
-            </button>
-            <button
-              aria-label={
-                isHeroPaused
-                  ? 'Lanjutkan pergantian foto'
-                  : 'Jeda pergantian foto'
-              }
-              className="home-hero__control home-hero__control--play"
-              onClick={() => setIsHeroPaused((paused) => !paused)}
-              type="button"
-            >
-              <span aria-hidden="true">{isHeroPaused ? '▶' : 'Ⅱ'}</span>
-            </button>
-          </div>
         </div>
       </section>
 
@@ -615,8 +601,8 @@ function HomePage() {
             <div className="home-intro__copy" data-home-reveal>
               <p className="home-eyebrow">IKATAN PECINTA ALAM GEMA</p>
               <h2 className="home-heading" id="home-intro-title">
-                <WordLine>Berakar pada</WordLine>
-                <WordLine className="home-heading__serif">kecintaan alam.</WordLine>
+                <WordLine>Yuk, Kenalan</WordLine>
+                <WordLine className="home-heading__serif">dengan IPAMA!</WordLine>
               </h2>
               <p className="home-intro__description">
                 IPAMA adalah Ikatan Pecinta Alam Gema dari STIE Gema Widya Bangsa.
@@ -649,7 +635,7 @@ function HomePage() {
             <div data-home-reveal>
               <p className="home-eyebrow home-eyebrow--light">TIGA KATA PEGANGAN</p>
               <h2 className="home-values__title" id="home-values-title">
-                Pegangan dalam setiap langkah.
+                Semboyan IPAMA
               </h2>
             </div>
           </div>
@@ -678,8 +664,8 @@ function HomePage() {
             <div data-home-reveal>
               <p className="home-eyebrow">TIGA DIVISI</p>
               <h2 className="home-heading" id="home-divisions-title">
-                <WordLine>Jelajahi alam.</WordLine>
-                <WordLine className="home-heading__serif">Temukan medanmu.</WordLine>
+                <WordLine>Kenali Divisi</WordLine>
+                <WordLine className="home-heading__serif">IPAMA</WordLine>
               </h2>
             </div>
             <p className="home-divisions__intro">
@@ -727,7 +713,7 @@ function HomePage() {
             <div data-home-reveal>
               <p className="home-eyebrow home-eyebrow--light">KEGIATAN LAPANGAN</p>
               <h2 className="home-heading home-heading--light" id="home-fieldnotes-title">
-                Cerita dari alam.
+                Kegiatan dan Petualangan Kami
               </h2>
               <p className="home-fieldnotes__description">
                 Momen pembinaan dan perjalanan IPAMA di alam terbuka.
@@ -747,8 +733,8 @@ function HomePage() {
             <div data-home-reveal>
               <p className="home-eyebrow home-eyebrow--light">LANGKAH BERIKUTNYA</p>
               <h2 className="home-join__title" id="home-join-title">
-                <WordLine>Mulai langkahmu.</WordLine>
-                <WordLine className="home-join__title-emphasis">Bersama IPAMA.</WordLine>
+                <WordLine>Yuk, Bergabung</WordLine>
+                <WordLine className="home-join__title-emphasis">dengan IPAMA!</WordLine>
               </h2>
               <p className="home-join__description">
                 Ikatan Pecinta Alam Gema · STIE Gema Widya Bangsa

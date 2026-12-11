@@ -1,7 +1,7 @@
 .article-detail {
   min-height: 70vh;
   color: var(--color-text-primary);
-  background: var(--brand-natural-white);
+  background: var(--color-background);
 }
 
 .article-detail__container {
@@ -38,7 +38,7 @@
 .article-detail__breadcrumb li:last-child {
   overflow: hidden;
   max-width: min(34rem, 62vw);
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -84,7 +84,7 @@
   justify-content: center;
   gap: 0.8rem;
   margin: 0;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-family: var(--font-mono);
   font-size: 0.65rem;
   font-weight: 700;
@@ -100,7 +100,7 @@
 .article-detail__header h1,
 .article-not-found h1 {
   margin: 1.25rem 0 0;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 6.5rem);
   font-weight: 600;
@@ -136,7 +136,7 @@
   max-height: 43rem;
   aspect-ratio: 1.8;
   margin: 0 auto;
-  background: var(--brand-forest-green);
+  background: var(--color-secondary-surface);
 }
 
 .article-detail__image {
@@ -167,7 +167,7 @@
 .article-detail__figure figcaption a,
 .article-detail__figure figcaption > span:last-child {
   flex: 0 0 auto;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
 }
 
 .article-detail__figure figcaption a {
@@ -210,7 +210,7 @@
 }
 
 .article-detail__aside a {
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.76rem;
   font-weight: 800;
   text-decoration-color: transparent;
@@ -231,13 +231,13 @@
 
 .article-detail__body > p:first-child {
   margin-top: 0;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-size: 1.13em;
 }
 
 .article-detail__body h2 {
   margin: 2.7rem 0 0.7rem;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 3.2vw, 2.65rem);
   font-weight: 600;
@@ -292,7 +292,7 @@
 
 .article-related__heading h2 {
   margin: 0.8rem 0 0;
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 5vw, 4.3rem);
   font-weight: 600;
@@ -303,7 +303,7 @@
 .article-related__heading > a {
   flex: 0 0 auto;
   margin-bottom: 0.4rem;
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.78rem;
   font-weight: 800;
   text-decoration-color: transparent;
@@ -364,7 +364,7 @@
   margin-top: 1.5rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--brand-golden-yellow);
-  color: var(--brand-forest-green);
+  color: var(--color-text-tertiary);
   font-size: 0.82rem;
   font-weight: 800;
   text-decoration: none;
@@ -372,7 +372,7 @@
 
 .article-detail__back-link:hover,
 .article-detail__back-link:focus-visible {
-  color: var(--brand-deep-blue);
+  color: var(--color-text-primary);
 }
 
 @media (max-width: 900px) {

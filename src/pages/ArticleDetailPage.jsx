@@ -141,7 +141,7 @@ function ArticleDetailPage() {
             <div className="article-related__heading">
               <div>
                 <p className="article-detail__eyebrow">LANJUTKAN MEMBACA</p>
-                <h2 id="article-related-title">Artikel terkait.</h2>
+                <h2 id="article-related-title">Artikel Lainnya</h2>
               </div>
               <Link to="/artikel">Lihat semua <span aria-hidden="true">↗</span></Link>
             </div>

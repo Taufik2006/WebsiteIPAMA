@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,19 @@
     />
     <meta name="robots" content="index,follow" />
     <meta name="theme-color" content="#19196F" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('ipama-theme')
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme
+          document.querySelector('meta[name="theme-color"]').content =
+            savedTheme === 'dark' ? '#0d1023' : '#19196f'
+        }
+      } catch (error) {
+        console.warn('Tema tersimpan tidak dapat dibaca; memakai mode terang.', error)
+      }
+    </script>
     <meta property="og:site_name" content="Ikatan Pecinta Alam Gema (IPAMA)" />
     <meta
       property="og:title"

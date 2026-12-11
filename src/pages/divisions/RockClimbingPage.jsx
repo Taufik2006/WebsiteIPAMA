@@ -110,8 +110,8 @@ function RockClimbingPage() {
         <span className="ipama-photo-glow ipama-photo-glow--hero" aria-hidden="true" />
         <div className="climb-container climb-hero__inner">
           <div className="climb-hero__topline">
-            <span>IPAMA / DIVISION 02</span>
-            <span>VERTICAL ASCENT</span>
+            <span>IPAMA / DIVISI 02</span>
+            <span>PANJAT TEBING</span>
           </div>
 
           <motion.div
@@ -124,13 +124,13 @@ function RockClimbingPage() {
               ease: [0.2, 0.65, 0.25, 1],
             }}
           >
-            <p className="climb-eyebrow">IPAMA DIVISION</p>
+            <p className="climb-eyebrow">DIVISI IPAMA</p>
             <h1 id="climb-hero-title">
               <span>Rock</span>
               <span>Climbing</span>
             </h1>
             <p className="climb-hero__subheading">
-              Find Your Hold. Reach New Heights.
+              Kegiatan panjat tebing IPAMA.
             </p>
             <p className="climb-hero__description">
               Rock Climbing merupakan ruang bagi anggota IPAMA untuk mengenal
@@ -144,7 +144,7 @@ function RockClimbingPage() {
             <p>Tangguh, Teguh, Tabah.</p>
             <div>
               <a className="climb-hero__scroll" href="#climb-introduction">
-                EXPLORE THE PAGE <span aria-hidden="true">↓</span>
+                JELAJAHI HALAMAN <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -161,9 +161,9 @@ function RockClimbingPage() {
             className="climb-introduction__copy"
             reduceMotion={reduceMotion}
           >
-            <SectionMarker index="01" label="Mengenal Pemanjatan" />
+            <SectionMarker index="01" label="Tentang Divisi" />
             <h2 id="climb-introduction-title">
-              Mengenal Dunia Panjat Tebing
+              Tentang Divisi Rock Climbing
             </h2>
             <p>
               Panjat tebing merupakan aktivitas yang memadukan kekuatan fisik,
@@ -209,8 +209,8 @@ function RockClimbingPage() {
         <div className="climb-container">
           <div className="climb-activities__heading">
             <Reveal reduceMotion={reduceMotion}>
-              <SectionMarker index="02" label="Skill Development" />
-              <h2 id="climb-activities-title">Explore the Vertical World</h2>
+              <SectionMarker index="02" label="Kegiatan Divisi" />
+              <h2 id="climb-activities-title">Kegiatan Rock Climbing</h2>
             </Reveal>
             <Reveal delay={0.12} reduceMotion={reduceMotion}>
               <p>
@@ -255,8 +255,8 @@ function RockClimbingPage() {
       >
         <div className="climb-container climb-skills__layout">
           <Reveal className="climb-skills__heading" reduceMotion={reduceMotion}>
-            <SectionMarker index="03" label="Beyond Strength" light />
-            <h2 id="climb-skills-title">Lebih dari Sekadar Kekuatan</h2>
+            <SectionMarker index="03" label="Pembelajaran" light />
+            <h2 id="climb-skills-title">Keterampilan Panjat Tebing</h2>
             <p>
               Panjat tebing memberi ruang untuk melatih kemampuan diri,
               kepercayaan, dan kedisiplinan. Nilai-nilai ini bukan sertifikasi
@@ -291,11 +291,11 @@ function RockClimbingPage() {
       >
         <div className="climb-container climb-safety__layout">
           <Reveal className="climb-safety__heading" reduceMotion={reduceMotion}>
-            <SectionMarker index="04" label="Safety Comes First" />
+            <SectionMarker index="04" label="Keselamatan" />
             <p className="climb-eyebrow climb-safety__eyebrow">
               PRINSIP UMUM
             </p>
-            <h2 id="climb-safety-title">Climb with Awareness</h2>
+            <h2 id="climb-safety-title">Keselamatan Panjat Tebing</h2>
             <p className="climb-safety__description">
               Dalam panjat tebing, keselamatan merupakan bagian yang tidak
               terpisahkan dari setiap aktivitas. Pemahaman terhadap peralatan,
@@ -331,11 +331,10 @@ function RockClimbingPage() {
       >
         <div className="climb-container climb-gallery__layout">
           <Reveal className="climb-gallery__copy" reduceMotion={reduceMotion}>
-            <SectionMarker index="05" label="Climbing Moments" light />
-            <h2 id="climb-gallery-title">Captured on the Wall</h2>
+            <SectionMarker index="05" label="Dokumentasi" light />
+            <h2 id="climb-gallery-title">Galeri Rock Climbing</h2>
             <p>
-              Setiap pemanjatan menyimpan proses, tantangan, dan pengalaman
-              yang menjadi bagian dari perjalanan anggota.
+              Lihat dokumentasi kegiatan Masa Bimbingan Rock Climbing IPAMA.
             </p>
             <Link className="climb-text-link" to="/galeri">
               Lihat Galeri Lengkap <span aria-hidden="true">↗</span>
@@ -380,9 +379,9 @@ function RockClimbingPage() {
       >
         <div className="climb-container climb-closing__layout">
           <Reveal className="climb-closing__copy" reduceMotion={reduceMotion}>
-            <SectionMarker index="06" label="Reach New Heights" light />
+            <SectionMarker index="06" label="Jelajahi IPAMA" light />
             <h2 id="climb-closing-title">
-              Setiap Pegangan Membawa Langkah Lebih Tinggi
+              Lihat Divisi Lain di IPAMA
             </h2>
             <p>
               Di balik setiap gerakan terdapat proses belajar, keberanian,

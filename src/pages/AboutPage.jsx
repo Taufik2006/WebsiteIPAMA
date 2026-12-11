@@ -158,9 +158,7 @@ function AboutPage() {
           <Reveal className="about-profile__copy">
             <SectionMarker index="01" label="PROFIL ORGANISASI" />
             <p className="about-kicker">Ikatan Pecinta Alam Gema</p>
-            <h2 id="about-profile-title">
-              Ruang untuk belajar, menjelajah, dan <em>bertumbuh.</em>
-            </h2>
+            <h2 id="about-profile-title">Profil IPAMA</h2>
             <p>
               IPAMA adalah organisasi mahasiswa pecinta alam dari STIE Gema
               Widya Bangsa. Organisasi ini berorientasi pada kecintaan terhadap
@@ -195,7 +193,7 @@ function AboutPage() {
         <div className="about-identity__inner">
           <Reveal className="about-identity__label">
             <SectionMarker index="02" label="IDENTITAS ORGANISASI" light />
-            <p id="about-identity-title">Nama dan pegangan IPAMA</p>
+            <p id="about-identity-title">Nama dan Semboyan IPAMA</p>
           </Reveal>
           <Reveal className="about-identity__content" delay={0.1}>
             <div className="about-identity__name">
@@ -281,9 +279,7 @@ function AboutPage() {
         <div className="about-section__inner about-goals__grid">
           <Reveal className="about-goals__heading">
             <SectionMarker index="04" label="TUJUAN ORGANISASI" />
-            <h2 id="about-goals-title">
-              Bertumbuh dengan <em>tujuan.</em>
-            </h2>
+            <h2 id="about-goals-title">Tujuan IPAMA</h2>
             <p>
               Empat tujuan yang menjadi landasan pengembangan anggota dan
               organisasi.
@@ -320,9 +316,9 @@ function AboutPage() {
           <Reveal className="about-join__copy">
             <SectionMarker index="05" label="LANGKAH BERIKUTNYA" light />
             <h2 id="about-join-title">
-              Kenali alam.
+              Yuk, Bergabung
               <br />
-              Temukan ruangmu.
+              dengan IPAMA!
             </h2>
           </Reveal>
           <Reveal className="about-join__action" delay={0.1}>

@@ -204,16 +204,16 @@ function RegistrationPage() {
             transition={revealTransition}
           >
             <p className="registration-eyebrow registration-eyebrow--light">
-              <span>JOIN IPAMA</span>
+              <span>PENDAFTARAN ANGGOTA</span>
               <span aria-hidden="true" className="registration-eyebrow__rule" />
-              <span>JOIN THE EXPEDITION</span>
+              <span>BERSAMA IPAMA</span>
             </p>
             <h1 id="registration-hero-title">
-              Temukan
+              Yuk,
               <br />
-              <em>Petualanganmu</em>
+              <em>Bergabung</em>
               <br />
-              Bersama IPAMA
+              dengan IPAMA!
             </h1>
             <p className="registration-hero__description">
               Bukan sekadar tentang perjalanan ke alam bebas, tetapi juga tentang
@@ -293,7 +293,7 @@ function RegistrationPage() {
               <span>MENGAPA BERGABUNG?</span>
             </p>
             <h2 id="registration-benefits-title">
-              Bertumbuh lewat <em>pengalaman.</em>
+              Manfaat Bergabung dengan IPAMA
             </h2>
             <p className="registration-benefits__intro">
               Kepecintaalaman membuka ruang untuk belajar, bekerja sama, dan
@@ -344,7 +344,7 @@ function RegistrationPage() {
                 <span>RUANG KEGIATAN</span>
               </p>
               <h2 id="registration-divisions-title">
-                Tiga divisi, <em>satu semangat.</em>
+                Kenali Divisi IPAMA
               </h2>
             </div>
             <p>
@@ -409,7 +409,7 @@ function RegistrationPage() {
               <span>ALUR PENDAFTARAN</span>
             </p>
             <h2 id="registration-steps-title">
-              Mulai dengan <em>langkah sederhana.</em>
+              Cara Mendaftar di IPAMA
             </h2>
             <p>
               Tidak ada tahapan tambahan yang dicantumkan di halaman ini. Ikuti
@@ -452,7 +452,7 @@ function RegistrationPage() {
               <span>FAQ</span>
             </p>
             <h2 id="registration-faq-title">
-              Hal yang ingin <em>kamu tahu.</em>
+              Pertanyaan Umum
             </h2>
             <p>
               Jawaban berdasarkan informasi yang tersedia. Informasi kontak
@@ -541,12 +541,12 @@ function RegistrationPage() {
         <div className="registration-container registration-cta__inner">
           <div className="registration-cta__copy">
             <p className="registration-eyebrow registration-eyebrow--light">
-              <span>YOUR NEXT CHAPTER</span>
+              <span>PENDAFTARAN ANGGOTA</span>
               <span aria-hidden="true" className="registration-eyebrow__rule" />
               <span>BERSAMA IPAMA</span>
             </p>
             <h2 id="registration-cta-title">
-              Perjalanan Besar Dimulai dari Satu Langkah.
+              Mulai Pendaftaran Anggota
             </h2>
             <p>
               Jadilah bagian dari keluarga besar IPAMA. Mari belajar, bertualang,
