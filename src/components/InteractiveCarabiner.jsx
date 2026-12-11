@@ -82,12 +82,6 @@ function InteractiveCarabiner() {
     let carabinerPivot
     let rope
     let ropeMaterial
-    let ropeBaseColor
-    let ropeTensionColor
-    let ropeControl1
-    let ropeControl2
-    let ropeControlVelocity1
-    let ropeControlVelocity2
     let modelRoot
     let modelSourceSize
     let modelSourceCenter
@@ -104,103 +98,52 @@ function InteractiveCarabiner() {
     let modelWidth = 0.7
     let modelHeight = 1.05
     let pullThresholdPixels = 72
-    let pullMaximumPixels = 96
     let dragging = false
     let activePointerId = null
-    let dragTargetX = 0
-    let dragTargetY = 0
-    let pointerStartX = 0
-    let pointerStartY = 0
+    let pointerOffsetX = 0
+    let pointerOffsetY = 0
+    let pullStartWorldX = 0
+    let pullStartWorldY = 0
+    let lastPointerX = 0
+    let lastPointerY = 0
+    let lastPointerTime = 0
     let velocityX = 0
     let velocityY = 0
     let angleVelocity = 0
+    let spinVelocity = 0
+    let previousPointerVelocityX = 0
+    let previousPointerVelocityY = 0
     let targetAngle = 0
     let themeToggledThisDrag = false
     const motionPreference = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     )
 
-    function updateRope(delta = 0) {
+    function updateRope(time = 0) {
       if (!rope || !carabinerPivot) return
 
       const endX = carabinerPivot.position.x
       const endY = carabinerPivot.position.y
       const horizontalPull = endX - restX
       const pullDistance = Math.hypot(horizontalPull, endY - restY)
-      const unitsPerPixel =
-        FRUSTUM_HEIGHT / Math.max(canvas.clientHeight, 1)
-      const pullProgress = clamp(
-        pullDistance / (pullThresholdPixels * unitsPerPixel),
-        0,
-        1,
+      const sag = clamp(
+        0.025 + pullDistance * 0.025 + Math.hypot(velocityX, velocityY) * 0.006,
+        0.025,
+        0.34,
       )
-      const recoil = clamp(Math.hypot(velocityX, velocityY) * 0.014, 0, 0.055)
-      const sag = 0.095 - pullProgress * 0.058 + recoil
-      if (ropeMaterial && ropeBaseColor && ropeTensionColor) {
-        ropeMaterial.color
-          .copy(ropeBaseColor)
-          .lerp(ropeTensionColor, pullProgress * 0.72)
-        ropeMaterial.emissive
-          .setHex(0x000000)
-          .lerp(ropeTensionColor, pullProgress * 0.12)
-        ropeMaterial.emissiveIntensity = pullProgress * 0.14
-      }
-      const anchor = new THREE.Vector3(restX, ropeAnchorY, 0.06)
-      const endpoint = new THREE.Vector3(endX, endY, 0.06)
-      const bendX = clamp(
-        -horizontalPull * 0.24 - velocityX * 0.018,
-        -0.24,
-        0.24,
-      )
-      const bendY = clamp(
-        horizontalPull * 0.06 - velocityY * 0.02,
-        -0.14,
-        0.14,
-      )
-      const targetControl1 = new THREE.Vector3(
-        restX + horizontalPull * 0.32 + bendX * 1.2,
-        ropeAnchorY + (endY - ropeAnchorY) * 0.32 - sag + bendY * 0.8,
-        0.06,
-      )
-      const targetControl2 = new THREE.Vector3(
-        restX + horizontalPull * 0.68 + bendX * 0.8,
-        ropeAnchorY + (endY - ropeAnchorY) * 0.68 - sag * 0.78 + bendY * 1.2,
-        0.06,
-      )
+      const bend = clamp(horizontalPull * 0.14 + velocityX * 0.025, -0.48, 0.48)
+      const points = Array.from({ length: 9 }, (_, index) => {
+        const progress = index / 8
+        const curve = Math.sin(Math.PI * progress)
 
-      if (!ropeControl1) {
-        ropeControl1 = targetControl1.clone()
-        ropeControl2 = targetControl2.clone()
-        ropeControlVelocity1 = new THREE.Vector3()
-        ropeControlVelocity2 = new THREE.Vector3()
-      } else if (motionPreference.matches) {
-        ropeControl1.copy(targetControl1)
-        ropeControl2.copy(targetControl2)
-        ropeControlVelocity1.set(0, 0, 0)
-        ropeControlVelocity2.set(0, 0, 0)
-      } else if (delta > 0) {
-        const spring = dragging ? 68 : 26
-        const damping = dragging ? 12 : 4.6
-
-        for (const [position, velocity, target] of [
-          [ropeControl1, ropeControlVelocity1, targetControl1],
-          [ropeControl2, ropeControlVelocity2, targetControl2],
-        ]) {
-          velocity.x +=
-            ((target.x - position.x) * spring - velocity.x * damping) * delta
-          velocity.y +=
-            ((target.y - position.y) * spring - velocity.y * damping) * delta
-          position.x += velocity.x * delta
-          position.y += velocity.y * delta
-        }
-      }
-
-      const curve = new THREE.CubicBezierCurve3(
-        anchor,
-        ropeControl1,
-        ropeControl2,
-        endpoint,
-      )
+        return new THREE.Vector3(
+          restX + horizontalPull * progress + bend * curve,
+          ropeAnchorY + (endY - ropeAnchorY) * progress -
+            sag * curve + Math.sin(time * 0.0014 + progress * Math.PI) * 0.004,
+          0.06,
+        )
+      })
+      const curve = new THREE.CatmullRomCurve3(points)
       const nextGeometry = new THREE.TubeGeometry(
         curve,
         24,
@@ -228,24 +171,19 @@ function InteractiveCarabiner() {
       const viewHeight = camera.top - camera.bottom
       const width = (modelWidth / viewWidth) * bounds.width + 18
       const height = (modelHeight / viewHeight) * bounds.height + 18
-      const anchor = new THREE.Vector3(restX, ropeAnchorY, 0)
-      anchor.project(camera)
-      const anchorY = ((1 - anchor.y) / 2) * bounds.height
-      const hitTop = Math.max(0, Math.min(anchorY, y - height / 2) - 8)
-      const hitBottom = Math.min(bounds.height, y + height / 2 + 12)
 
       handle.style.left = `${x}px`
-      handle.style.top = `${(hitTop + hitBottom) / 2}px`
+      handle.style.top = `${y}px`
       handle.style.width = `${width}px`
-      handle.style.height = `${hitBottom - hitTop}px`
+      handle.style.height = `${height}px`
     }
 
-    function renderFrame(delta = 0) {
+    function renderFrame(time = 0) {
       if (!renderer || !scene || !camera) return
 
       if (carabinerPivot) {
         carabinerPivot.updateMatrixWorld(true)
-        updateRope(delta)
+        updateRope(time)
         updateHandlePosition()
       }
 
@@ -329,43 +267,36 @@ function InteractiveCarabiner() {
 
       if (carabinerPivot && !dragging) {
         const elapsed = time / 1000
-        dragTargetX = restX + Math.sin(elapsed * 0.92) * 0.018
-        dragTargetY = restY + Math.sin(elapsed * 1.37) * 0.006
-        targetAngle = Math.sin(elapsed * 0.78) * 0.025
-      }
-
-      if (carabinerPivot) {
+        const targetX = restX + Math.sin(elapsed * 0.92) * 0.018
+        const targetY = restY + Math.sin(elapsed * 1.37) * 0.006
+        const restAngle = Math.sin(elapsed * 0.78) * 0.025
         const pullDistance = Math.hypot(
           carabinerPivot.position.x - restX,
           carabinerPivot.position.y - restY,
         )
-        const springStrength = dragging
-          ? 58
-          : 20 + Math.min(pullDistance * 4, 18)
-        const springDamping = dragging
-          ? 11.5
-          : 5.4 + Math.min(pullDistance * 1.5, 1.2)
+        const springStrength = 20 + Math.min(pullDistance * 4, 18)
 
         velocityX +=
-          ((dragTargetX - carabinerPivot.position.x) * springStrength -
-            velocityX * springDamping) *
+          ((targetX - carabinerPivot.position.x) * springStrength -
+            velocityX * 2.3) *
           delta
         velocityY +=
-          ((dragTargetY - carabinerPivot.position.y) * springStrength -
-            velocityY * springDamping) *
+          ((targetY - carabinerPivot.position.y) * springStrength -
+            velocityY * 2.3) *
           delta
         carabinerPivot.position.x += velocityX * delta
         carabinerPivot.position.y += velocityY * delta
 
-        const angularStrength = dragging ? 38 : 20
-        const angularDamping = dragging ? 7.2 : 4.5
-        angleVelocity +=
-          (targetAngle - carabinerPivot.rotation.z) * angularStrength * delta
-        angleVelocity *= Math.exp(-angularDamping * delta)
+        angleVelocity += (restAngle - carabinerPivot.rotation.z) * 20 * delta
+        angleVelocity *= Math.exp(-2.3 * delta)
         carabinerPivot.rotation.z += angleVelocity * delta
+      } else if (carabinerPivot) {
+        const blend = 1 - Math.exp(-14 * delta)
+        carabinerPivot.rotation.z +=
+          (targetAngle - carabinerPivot.rotation.z) * blend
       }
 
-      renderFrame(delta)
+      renderFrame(time)
       scheduleAnimation()
     }
 
@@ -377,8 +308,7 @@ function InteractiveCarabiner() {
       const height = Math.max(1, bounds.height)
       const aspect = width / height
 
-      pullThresholdPixels = clamp(height * 0.1, 56, 84)
-      pullMaximumPixels = pullThresholdPixels * 1.32
+      pullThresholdPixels = clamp(Math.min(width, height) * 0.1, 56, 84)
       renderer.setSize(width, height, false)
       camera.left = (-FRUSTUM_HEIGHT * aspect) / 2
       camera.right = (FRUSTUM_HEIGHT * aspect) / 2
@@ -390,27 +320,57 @@ function InteractiveCarabiner() {
 
       if (carabinerPivot && !dragging) {
         carabinerPivot.position.set(restX, restY, 0)
-        dragTargetX = restX
-        dragTargetY = restY
       }
 
       renderFrame()
     }
 
+    function pointerToWorld(event) {
+      const bounds = canvas.getBoundingClientRect()
+      const point = new THREE.Vector2(
+        ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
+        -((event.clientY - bounds.top) / bounds.height) * 2 + 1,
+      )
+      const raycaster = new THREE.Raycaster()
+      const plane = new THREE.Plane(
+        new THREE.Vector3(0, 0, 1),
+        0,
+      )
+
+      raycaster.setFromCamera(point, camera)
+      return raycaster.ray.intersectPlane(
+        plane,
+        new THREE.Vector3(),
+      )
+    }
+
     function dragStart(event) {
-      if (!carabinerPivot || event.button !== 0) return
+      if (
+        !carabinerPivot ||
+        event.button !== 0 ||
+        event.isPrimary === false
+      ) {
+        return
+      }
+
+      const point = pointerToWorld(event)
+      if (!point) return
 
       event.preventDefault()
       handle.dataset.pointerInteraction = 'true'
       handle.setPointerCapture(event.pointerId)
       dragging = true
       activePointerId = event.pointerId
-      dragTargetX = carabinerPivot.position.x
-      dragTargetY = carabinerPivot.position.y
-      pointerStartX = event.clientX
-      pointerStartY = event.clientY
-      velocityX = 0
-      velocityY = 0
+      spinVelocity = 0
+      previousPointerVelocityX = 0
+      previousPointerVelocityY = 0
+      pointerOffsetX = carabinerPivot.position.x - point.x
+      pointerOffsetY = carabinerPivot.position.y - point.y
+      pullStartWorldX = carabinerPivot.position.x
+      pullStartWorldY = carabinerPivot.position.y
+      lastPointerX = carabinerPivot.position.x
+      lastPointerY = carabinerPivot.position.y
+      lastPointerTime = performance.now()
       themeToggledThisDrag = false
     }
 
@@ -423,38 +383,56 @@ function InteractiveCarabiner() {
         return
       }
 
+      const point = pointerToWorld(event)
+      if (!point) return
+
       event.preventDefault()
-      const pullPixels = clamp(
-        event.clientY - pointerStartY,
-        0,
-        pullMaximumPixels,
-      )
-      const horizontalPixels = clamp(
-        event.clientX - pointerStartX,
-        -pullMaximumPixels * 0.55,
-        pullMaximumPixels * 0.55,
-      )
       const unitsPerPixel =
         FRUSTUM_HEIGHT / Math.max(canvas.clientHeight, 1)
-      dragTargetX = restX + horizontalPixels * unitsPerPixel
-      dragTargetY = restY - pullPixels * unitsPerPixel
-      const pullProgress = clamp(pullPixels / pullThresholdPixels, 0, 1)
-      const horizontalProgress = clamp(
-        horizontalPixels / (pullMaximumPixels * 0.55),
-        -1,
-        1,
+      const margin = unitsPerPixel * 8
+      const nextX = clamp(
+        point.x + pointerOffsetX,
+        camera.left + modelWidth / 2 + margin,
+        camera.right - modelWidth / 2 - margin,
       )
+      const nextY = clamp(
+        point.y + pointerOffsetY,
+        camera.bottom + modelHeight + margin,
+        camera.top - margin,
+      )
+      const now = performance.now()
+      const delta = Math.max((now - lastPointerTime) / 1000, 1 / 120)
+
+      velocityX = clamp((nextX - lastPointerX) / delta, -3, 3)
+      velocityY = clamp((nextY - lastPointerY) / delta, -3, 3)
+      const jerkX = velocityX - previousPointerVelocityX
+      const jerkY = velocityY - previousPointerVelocityY
+      const turningMoment =
+        (nextX - restX) * velocityY - (nextY - restY) * velocityX
+      const turnDirection =
+        Math.sign(turningMoment) || Math.sign(velocityX) || Math.sign(velocityY)
+      spinVelocity = clamp(
+        spinVelocity + turnDirection * Math.hypot(jerkX, jerkY) * 0.16,
+        -10,
+        10,
+      )
+      carabinerPivot.position.set(nextX, nextY, 0)
       targetAngle = clamp(
-        horizontalProgress * 0.26 +
-          pullProgress * 0.07,
-        -0.38,
-        0.38,
+        (nextX - restX) * 0.2 -
+          (nextY - restY) * 0.16 +
+          velocityX * 0.08 -
+          velocityY * 0.04,
+        -1.2,
+        1.2,
       )
+      lastPointerX = nextX
+      lastPointerY = nextY
+      lastPointerTime = now
+      previousPointerVelocityX = velocityX
+      previousPointerVelocityY = velocityY
+
       if (motionPreference.matches) {
-        carabinerPivot.position.set(dragTargetX, dragTargetY, 0)
         carabinerPivot.rotation.z = targetAngle
-        velocityX = 0
-        velocityY = 0
         renderFrame()
       }
     }
@@ -464,31 +442,79 @@ function InteractiveCarabiner() {
 
       dragging = false
       activePointerId = null
-      const pullDistancePixels = Math.max(
-        0,
-        event.clientY - pointerStartY,
+      clearPointerInteraction()
+      const pullDistance = Math.hypot(
+        carabinerPivot.position.x - pullStartWorldX,
+        carabinerPivot.position.y - pullStartWorldY,
       )
-      const releasedAfterPull = event.type === 'pointerup'
+      const unitsPerPixel =
+        FRUSTUM_HEIGHT / Math.max(canvas.clientHeight, 1)
       if (
-        releasedAfterPull &&
+        event.type === 'pointerup' &&
         !themeToggledThisDrag &&
-        pullDistancePixels >= pullThresholdPixels
+        pullDistance >= pullThresholdPixels * unitsPerPixel
       ) {
         themeToggledThisDrag = true
         toggleTheme()
       }
 
+      const spinDirection =
+        Math.sign(velocityX) || Math.sign(velocityY) || 1
       angleVelocity = clamp(
-        angleVelocity + (velocityX - velocityY) * 0.12,
-        -1.5,
-        1.5,
+        spinVelocity +
+          spinDirection * Math.hypot(velocityX, velocityY) * 0.65 +
+          pullDistance * 0.6,
+        -12,
+        12,
       )
+
       if (motionPreference.matches && carabinerPivot) {
         carabinerPivot.position.set(restX, restY, 0)
         carabinerPivot.rotation.z = 0
         velocityX = 0
         velocityY = 0
         angleVelocity = 0
+        spinVelocity = 0
+        renderFrame()
+      } else {
+        scheduleAnimation()
+      }
+    }
+
+    function moveWithKeyboard(event) {
+      delete handle.dataset.pointerInteraction
+      if (!carabinerPivot) return
+
+      const step = event.shiftKey ? 0.18 : 0.09
+      const directions = {
+        ArrowDown: [0, -step],
+        ArrowLeft: [-step, 0],
+        ArrowRight: [step, 0],
+        ArrowUp: [0, step],
+      }
+      const direction = directions[event.key]
+      if (!direction) return
+
+      event.preventDefault()
+      const unitsPerPixel =
+        FRUSTUM_HEIGHT / Math.max(canvas.clientHeight, 1)
+      const margin = unitsPerPixel * 8
+      carabinerPivot.position.x = clamp(
+        carabinerPivot.position.x + direction[0],
+        camera.left + modelWidth / 2 + margin,
+        camera.right - modelWidth / 2 - margin,
+      )
+      carabinerPivot.position.y = clamp(
+        carabinerPivot.position.y + direction[1],
+        camera.bottom + modelHeight + margin,
+        camera.top - margin,
+      )
+      velocityX = direction[0] * 8
+      velocityY = direction[1] * 8
+      targetAngle = clamp((carabinerPivot.position.x - restX) * 0.3, -1.2, 1.2)
+
+      if (motionPreference.matches) {
+        carabinerPivot.rotation.z = targetAngle
         renderFrame()
       } else {
         scheduleAnimation()
@@ -520,6 +546,7 @@ function InteractiveCarabiner() {
           velocityX = 0
           velocityY = 0
           angleVelocity = 0
+          spinVelocity = 0
         }
 
         renderFrame()
@@ -533,6 +560,7 @@ function InteractiveCarabiner() {
     handle.addEventListener('pointerup', dragEnd)
     handle.addEventListener('pointercancel', dragEnd)
     handle.addEventListener('lostpointercapture', dragEnd)
+    handle.addEventListener('keydown', moveWithKeyboard)
     handle.addEventListener('blur', clearPointerInteraction)
     document.addEventListener('visibilitychange', handleVisibilityChange)
     motionPreference.addEventListener('change', handleMotionPreferenceChange)
@@ -592,8 +620,6 @@ function InteractiveCarabiner() {
           metalness: 0.08,
           roughness: 0.74,
         })
-        ropeBaseColor = new THREE.Color(0x8c7049)
-        ropeTensionColor = new THREE.Color(0xf4b923)
         rope = new THREE.Mesh(new THREE.BufferGeometry(), ropeMaterial)
         scene.add(rope)
 
@@ -737,6 +763,7 @@ function InteractiveCarabiner() {
       handle.removeEventListener('pointerup', dragEnd)
       handle.removeEventListener('pointercancel', dragEnd)
       handle.removeEventListener('lostpointercapture', dragEnd)
+      handle.removeEventListener('keydown', moveWithKeyboard)
       handle.removeEventListener('blur', clearPointerInteraction)
 
       if (scene) disposeObject(scene)
@@ -755,8 +782,8 @@ function InteractiveCarabiner() {
         ref={canvasRef}
       />
       <button
-        aria-label={`Saklar tema: mode ${theme === 'dark' ? 'gelap' : 'terang'}. Tekan Enter atau Spasi untuk mengganti tema.`}
-        aria-keyshortcuts="Enter Space"
+        aria-label={`Karabiner interaktif, tema ${theme === 'dark' ? 'gelap' : 'terang'}. Seret untuk menggerakkan; Enter atau Spasi untuk mengganti tema.`}
+        aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Enter Space"
         aria-pressed={theme === 'dark'}
         className="interactive-carabiner__handle"
         onClick={(event) => {
