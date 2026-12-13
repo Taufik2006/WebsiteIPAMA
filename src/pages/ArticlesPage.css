@@ -11,6 +11,7 @@
 .articles-hero {
   position: relative;
   isolation: isolate;
+  min-height: var(--ipama-page-hero-min-height);
   overflow: hidden;
   color: var(--brand-natural-white);
   background:
@@ -25,8 +26,8 @@
   grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   align-items: center;
   gap: clamp(2.5rem, 6vw, 6.5rem);
-  min-height: min(710px, calc(100svh - 88px));
-  padding-block: clamp(4.5rem, 8vw, 7rem);
+  min-height: var(--ipama-page-hero-min-height);
+  padding-block: clamp(0.75rem, 1.8vw, 1.25rem);
 }
 
 .articles-hero__copy {
@@ -542,7 +543,7 @@
   .articles-hero__inner {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     gap: 2rem;
-    min-height: 38rem;
+    min-height: var(--ipama-page-hero-min-height);
   }
 
   .articles-hero h1 {
@@ -567,9 +568,9 @@
 
   .articles-hero__inner {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
-    min-height: auto;
-    padding-block: 4.25rem 4.5rem;
+    gap: 1.75rem;
+    min-height: var(--ipama-page-hero-min-height);
+    padding-block: 3.25rem 3.5rem;
   }
 
   .articles-hero__copy {

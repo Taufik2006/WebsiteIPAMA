@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
+import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
 import ArticleCard from '../components/articles/ArticleCard.jsx'
 import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
@@ -109,12 +110,13 @@ function ArticlesPage() {
       {showFeatured && (
         <motion.section
           aria-labelledby="articles-featured-title"
-          className="articles-featured"
+          className="articles-featured botanical-corner-surface"
           initial={reduceMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.18 }}
           transition={{ duration: reduceMotion ? 0 : 0.55, ease: [0.2, 0.65, 0.25, 1] }}
         >
+          <BotanicalCornerDecorations />
           <div className="articles-container articles-featured__inner">
             <Link
               aria-label={`Baca artikel pilihan: ${featuredArticle.title}`}
@@ -177,9 +179,10 @@ function ArticlesPage() {
 
       <section
         aria-labelledby="articles-archive-title"
-        className="articles-archive nature-texture nature-texture--paper-grain"
+        className="articles-archive nature-texture nature-texture--paper-grain botanical-corner-surface"
         id="arsip-artikel"
       >
+        <BotanicalCornerDecorations />
         <div className="articles-container">
           <div className="articles-archive__heading">
             <div>

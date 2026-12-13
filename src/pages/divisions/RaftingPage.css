@@ -16,7 +16,7 @@
 
 .rafting-hero {
   position: relative;
-  min-height: clamp(600px, 82svh, 830px);
+  min-height: var(--ipama-page-hero-min-height);
   overflow: hidden;
   isolation: isolate;
   color: var(--brand-natural-white);
@@ -783,10 +783,6 @@
 }
 
 @media (max-width: 760px) {
-  .rafting-hero {
-    min-height: min(760px, max(600px, calc(100svh - 5rem)));
-  }
-
   .rafting-intro__layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
@@ -818,10 +814,6 @@
 @media (max-width: 560px) {
   .rafting-container {
     padding-inline: 1.25rem;
-  }
-
-  .rafting-hero {
-    min-height: min(760px, max(600px, calc(100svh - 5rem)));
   }
 
   .rafting-hero__image {

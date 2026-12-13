@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
+import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
 import GalleryLightbox from '../components/gallery/GalleryLightbox.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import { galleryAlbums } from '../data/galleryData.js'
@@ -92,7 +93,8 @@ function GalleryAlbumPage() {
 
   if (!album) {
     return (
-      <div className="gallery-page gallery-album-not-found">
+      <div className="gallery-page gallery-album-not-found botanical-corner-surface">
+        <BotanicalCornerDecorations />
         <div className="gallery-container">
           <h1>Album tidak ditemukan</h1>
           <Link
@@ -111,8 +113,9 @@ function GalleryAlbumPage() {
     <div className="gallery-page gallery-album-page">
       <section
         aria-labelledby="gallery-album-title"
-        className="gallery-album-detail"
+        className="gallery-album-detail botanical-corner-surface"
       >
+        <BotanicalCornerDecorations />
         <div className="gallery-container">
           <Link
             className="gallery-back-link ui-button ui-button--glass-surface ui-button--compact"

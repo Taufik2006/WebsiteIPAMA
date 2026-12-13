@@ -16,7 +16,7 @@
 
 .mountain-hero {
   position: relative;
-  min-height: clamp(600px, 82svh, 820px);
+  min-height: var(--ipama-page-hero-min-height);
   overflow: hidden;
   isolation: isolate;
   color: var(--brand-natural-white);
@@ -685,10 +685,6 @@
 }
 
 @media (max-width: 760px) {
-  .mountain-hero {
-    min-height: min(760px, max(600px, calc(100svh - 5rem)));
-  }
-
   .mountain-hero__contours {
     background-size: min(86vw, 38rem) auto;
     background-position: right 42%;
@@ -729,10 +725,6 @@
 @media (max-width: 560px) {
   .mountain-container {
     padding-inline: 1.25rem;
-  }
-
-  .mountain-hero {
-    min-height: min(740px, max(590px, calc(100svh - 5rem)));
   }
 
   .mountain-hero__topline {

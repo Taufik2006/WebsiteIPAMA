@@ -15,7 +15,7 @@
 
 .gallery-hero {
   position: relative;
-  min-height: clamp(620px, 82svh, 860px);
+  min-height: var(--ipama-page-hero-min-height);
   overflow: hidden;
   isolation: isolate;
   color: var(--brand-natural-white);
@@ -694,10 +694,6 @@
 }
 
 @media (max-width: 700px) {
-  .gallery-hero {
-    min-height: clamp(600px, 84svh, 780px);
-  }
-
   .gallery-hero__description {
     max-width: 34rem;
   }
@@ -735,10 +731,6 @@
 }
 
 @media (max-width: 520px) {
-  .gallery-hero {
-    min-height: 680px;
-  }
-
   .gallery-hero h1 {
     font-size: clamp(3.4rem, 14vw, 5.4rem);
     line-height: 0.86;

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
+import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import RoughUnderline from '../components/RoughUnderline.jsx'
 import heroImage from '../assets/documentation/dies-natalis/dies-natalis-172744.webp'
@@ -114,8 +115,9 @@ function GalleryPage() {
 
       <section
         aria-labelledby="gallery-albums-title"
-        className="gallery-stories"
+        className="gallery-stories botanical-corner-surface"
       >
+        <BotanicalCornerDecorations />
         <div className="gallery-container">
           <div className="gallery-stories__heading">
             <div>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import BotanicalCornerDecorations from './BotanicalCornerDecorations.jsx'
 import '../styles/PagePlaceholder.css'
 
 const pageLinks = [
@@ -19,7 +20,8 @@ function PagePlaceholder({
   description = 'Konten halaman ini akan ditambahkan setelah informasi resmi IPAMA tersedia.',
 }) {
   return (
-    <section className="page-placeholder section-wrap">
+    <section className="page-placeholder section-wrap botanical-corner-surface">
+      <BotanicalCornerDecorations />
       <div className="section-index">
         <span className="index-line" />
       </div>

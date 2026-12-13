@@ -124,3 +124,103 @@
     --nature-texture-opacity: 0.25;
   }
 }
+
+.botanical-corner-surface {
+  position: relative;
+  isolation: isolate;
+}
+
+.botanical-corner-decorations {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.botanical-corner-decoration {
+  position: absolute;
+  width: min(19rem, 34vw);
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.07;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.botanical-corner-decoration--branch {
+  background-image: url('../assets/home/botanical-branch-user.png');
+}
+
+.botanical-corner-decoration--wildflower {
+  width: min(18rem, 32vw);
+  background-image: url('../assets/home/botanical-wildflower-user.avif');
+}
+
+.botanical-corner-decoration--top-left {
+  top: 0;
+  left: clamp(0.75rem, 3vw, 2.5rem);
+  transform: scaleX(-1);
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+}
+
+.botanical-corner-decoration--top-right {
+  top: 0;
+  right: clamp(0.75rem, 3vw, 2.5rem);
+  transform: scaleX(-1);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+}
+
+.botanical-corner-decoration--bottom-left {
+  bottom: 0;
+  left: clamp(0.75rem, 3vw, 2.5rem);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+}
+
+.botanical-corner-decoration--bottom-right {
+  right: clamp(0.75rem, 3vw, 2.5rem);
+  bottom: 0;
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+}
+
+:root[data-theme='dark'] .botanical-corner-decoration {
+  opacity: 0.04;
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: screen;
+}
+
+@media (max-width: 700px) {
+  .botanical-corner-decoration--branch {
+    width: min(10rem, 44vw);
+  }
+
+  .botanical-corner-decoration--wildflower {
+    width: min(11rem, 46vw);
+  }
+
+  .botanical-corner-decoration--top-left {
+    top: 0.5rem;
+    left: -1.5rem;
+  }
+
+  .botanical-corner-decoration--top-right {
+    top: 0.5rem;
+    right: -1.5rem;
+  }
+
+  .botanical-corner-decoration--bottom-left {
+    bottom: 0.5rem;
+    left: -1.5rem;
+  }
+
+  .botanical-corner-decoration--bottom-right {
+    right: -1.5rem;
+    bottom: 0.5rem;
+  }
+}

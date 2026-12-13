@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
+import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
 import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import heroImage from '../assets/history-heroes/ipama-history-header.jpg'
@@ -314,9 +315,10 @@ function HistoryPage() {
       </section>
 
       <section
-        className="history-intro history-section"
+        className="history-intro history-section botanical-corner-surface"
         aria-labelledby="history-intro-title"
       >
+        <BotanicalCornerDecorations />
         <div className="history-container history-intro__grid">
           <Reveal className="history-intro__copy" reduceMotion={reduceMotion}>
             <SectionMarker index="01" label="Awal IPAMA" />
@@ -363,9 +365,10 @@ function HistoryPage() {
       </section>
 
       <section
-        className="history-timeline history-section nature-texture nature-texture--contours-left"
+        className="history-timeline history-section nature-texture nature-texture--contours-left botanical-corner-surface"
         aria-labelledby="history-timeline-title"
       >
+        <BotanicalCornerDecorations />
         <div className="history-container">
           <Reveal className="history-timeline__heading" reduceMotion={reduceMotion}>
             <SectionMarker index="02" label="Linimasa Sejarah" />

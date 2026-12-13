@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
+import BotanicalCornerDecorations from '../../components/BotanicalCornerDecorations.jsx'
 import RoughUnderline from '../../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../../components/media/ImageWithSkeleton.jsx'
 import mountainForestTeamImage from '../../assets/division-heroes/gunung-hutan-header.jpg'
@@ -133,10 +134,11 @@ function MountainForestPage() {
       </section>
 
       <section
-        className="mountain-intro mountain-section"
+        className="mountain-intro mountain-section botanical-corner-surface"
         id="mountain-intro"
         aria-labelledby="mountain-intro-title"
       >
+        <BotanicalCornerDecorations />
         <div className="mountain-container mountain-intro__grid">
           <Reveal className="mountain-intro__copy" reduceMotion={reduceMotion}>
             <SectionMarker index="01" label="Tentang Divisi" />
@@ -182,9 +184,10 @@ function MountainForestPage() {
       </section>
 
       <section
-        className="mountain-activities mountain-section"
+        className="mountain-activities mountain-section botanical-corner-surface"
         aria-labelledby="mountain-activities-title"
       >
+        <BotanicalCornerDecorations />
         <div className="mountain-container">
           <div className="mountain-activities__heading">
             <Reveal reduceMotion={reduceMotion}>
@@ -267,9 +270,10 @@ function MountainForestPage() {
       </section>
 
       <section
-        className="mountain-gallery mountain-section"
+        className="mountain-gallery mountain-section botanical-corner-surface"
         aria-labelledby="mountain-gallery-title"
       >
+        <BotanicalCornerDecorations />
         <div className="mountain-container mountain-gallery__layout">
           <Reveal className="mountain-gallery__copy" reduceMotion={reduceMotion}>
             <SectionMarker index="04" label="Dokumentasi" />

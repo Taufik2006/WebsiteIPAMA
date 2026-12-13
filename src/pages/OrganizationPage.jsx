@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import heroImage from '../assets/organization-heroes/ipama-organization-header.jpg'
 import OrganizationMemberCard from '../components/organization/OrganizationMemberCard.jsx'
@@ -205,7 +206,8 @@ function OrganizationPage() {
         </div>
       </section>
 
-      <nav aria-label="Navigasi struktur organisasi" className="organization-nav">
+      <nav aria-label="Navigasi struktur organisasi" className="organization-nav botanical-corner-surface">
+        <BotanicalCornerDecorations />
         <div className="organization-container organization-nav__inner">
           <span className="organization-nav__label">Jelajahi</span>
           <div className="organization-nav__links">
@@ -226,9 +228,10 @@ function OrganizationPage() {
 
       <section
         aria-labelledby="advisor-title"
-        className="organization-advisor organization-section"
+        className="organization-advisor organization-section botanical-corner-surface"
         id="pembina"
       >
+        <BotanicalCornerDecorations />
         <div className="organization-container">
           <SectionHeading
             id="advisor-title"
@@ -253,9 +256,10 @@ function OrganizationPage() {
 
       <section
         aria-labelledby="executive-title"
-        className="organization-executive organization-section"
+        className="organization-executive organization-section botanical-corner-surface"
         id="pengurus-inti"
       >
+        <BotanicalCornerDecorations />
         <div className="organization-container">
           <SectionHeading
             description="Susunan pengurus inti IPAMA."
@@ -295,10 +299,11 @@ function OrganizationPage() {
         {organizationDivisions.map((division) => (
           <section
             aria-labelledby={`division-title-${division.id}`}
-            className="organization-division organization-section"
+            className="organization-division organization-section botanical-corner-surface"
             id={`divisi-${division.id}`}
             key={division.id}
           >
+            <BotanicalCornerDecorations />
             <div className="organization-container">
               <div className="organization-division__heading nature-texture nature-texture--contours">
                 <div>

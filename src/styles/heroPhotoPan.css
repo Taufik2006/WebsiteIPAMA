@@ -1,3 +1,21 @@
+:root {
+  --ipama-page-hero-min-height: min(
+    940px,
+    max(700px, calc(100svh - 88px))
+  );
+}
+
+.about-page .about-hero .image-loading-frame--fill,
+.history-page .history-hero .image-loading-frame--fill,
+.organization-page .organization-hero .image-loading-frame--fill,
+.gallery-page .gallery-hero .image-loading-frame--fill,
+.mountain-forest .mountain-hero .image-loading-frame--fill,
+.rock-climbing .climb-hero .image-loading-frame--fill,
+.rafting-page .rafting-hero .image-loading-frame--fill {
+  inset: -5% 0;
+  height: 110%;
+}
+
 .ipama-hero-pan-mobile.home-hero__image {
   --ipama-hero-pan-y: 48%;
 }
@@ -15,7 +33,7 @@
 }
 
 .ipama-hero-pan-mobile.registration-hero__image {
-  --ipama-hero-pan-y: 57%;
+  --ipama-hero-pan-y: 53%;
 }
 
 .ipama-hero-pan-mobile.climb-hero__image {
@@ -41,6 +59,22 @@
 }
 
 @media (max-width: 700px) {
+  :root {
+    --ipama-page-hero-min-height: max(45rem, calc(100svh - 74px));
+    --ipama-page-hero-min-height: max(45rem, calc(100dvh - 74px));
+  }
+
+  .about-page .about-hero .image-loading-frame--fill,
+  .history-page .history-hero .image-loading-frame--fill,
+  .organization-page .organization-hero .image-loading-frame--fill,
+  .gallery-page .gallery-hero .image-loading-frame--fill,
+  .mountain-forest .mountain-hero .image-loading-frame--fill,
+  .rock-climbing .climb-hero .image-loading-frame--fill,
+  .rafting-page .rafting-hero .image-loading-frame--fill {
+    inset: -3% 0;
+    height: 106%;
+  }
+
   img.ipama-hero-pan-mobile {
     object-position: 0% var(--ipama-hero-pan-y, 50%);
     animation: ipama-hero-horizontal-pan 42s ease-in-out infinite alternate;

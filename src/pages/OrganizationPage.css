@@ -12,7 +12,7 @@
 
 .organization-hero {
   position: relative;
-  min-height: clamp(600px, 76svh, 790px);
+  min-height: var(--ipama-page-hero-min-height);
   overflow: hidden;
   isolation: isolate;
   color: var(--brand-natural-white);
@@ -88,6 +88,10 @@
   width: min(100%, 69rem);
   margin-block: auto;
   padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.organization-page .organization-hero .ipama-hero-title {
+  font-size: clamp(4rem, 10vw, 8.5rem);
 }
 
 .organization-hero__description {
@@ -973,10 +977,6 @@
     padding-inline: 1.25rem;
   }
 
-  .organization-hero {
-    min-height: max(610px, calc(100svh - 5rem));
-  }
-
   .organization-hero__inner {
     padding-block: 1.25rem 1rem;
   }
@@ -994,6 +994,10 @@
 
   .organization-hero__copy {
     padding-block: 4.25rem;
+  }
+
+  .organization-page .organization-hero .ipama-hero-title {
+    font-size: clamp(3.6rem, 16.5vw, 6rem);
   }
 
   .organization-hero__description {

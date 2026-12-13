@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
+import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
 import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import heroImage from '../assets/about-heroes/about-ipama-hero-dscf8880.jpg'
@@ -157,10 +158,11 @@ function AboutPage() {
       </section>
 
       <section
-        className="about-profile about-section"
+        className="about-profile about-section botanical-corner-surface"
         id="profil-organisasi"
         aria-labelledby="about-profile-title"
       >
+        <BotanicalCornerDecorations />
         <div className="about-section__inner about-profile__grid">
           <Reveal className="about-profile__copy">
             <SectionMarker index="01" label="PROFIL ORGANISASI" />
@@ -222,10 +224,11 @@ function AboutPage() {
       </section>
 
       <section
-        className="about-values about-section"
+        className="about-values about-section botanical-corner-surface"
         id="visi-misi"
         aria-labelledby="about-values-title"
       >
+        <BotanicalCornerDecorations />
         <div className="about-section__inner">
           <Reveal className="about-values__heading">
             <SectionMarker index="03" label="ARAH ORGANISASI" />
@@ -281,10 +284,11 @@ function AboutPage() {
       </section>
 
       <section
-        className="about-goals about-section"
+        className="about-goals about-section botanical-corner-surface"
         id="tujuan"
         aria-labelledby="about-goals-title"
       >
+        <BotanicalCornerDecorations />
         <div className="about-section__inner about-goals__grid">
           <Reveal className="about-goals__heading">
             <SectionMarker index="04" label="TUJUAN ORGANISASI" />

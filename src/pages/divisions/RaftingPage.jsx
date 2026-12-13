@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
+import BotanicalCornerDecorations from '../../components/BotanicalCornerDecorations.jsx'
 import ImageWithSkeleton from '../../components/media/ImageWithSkeleton.jsx'
 import raftingTeamImage from '../../assets/division-heroes/arung-jeram-header.jpg'
 import raftingBriefingImage from '../../assets/documentation/arung-jeram/mabim-orad-riverside-briefing.webp'
@@ -149,10 +150,11 @@ function RaftingPage() {
       </section>
 
       <section
-        className="rafting-intro rafting-section"
+        className="rafting-intro rafting-section botanical-corner-surface"
         id="rafting-intro"
         aria-labelledby="rafting-intro-title"
       >
+        <BotanicalCornerDecorations />
         <div className="rafting-container rafting-intro__layout">
           <Reveal className="rafting-intro__copy" reduceMotion={reduceMotion}>
             <SectionMarker index="01" label="Tentang Divisi" />
@@ -197,9 +199,10 @@ function RaftingPage() {
       </section>
 
       <section
-        className="rafting-activities rafting-section"
+        className="rafting-activities rafting-section botanical-corner-surface"
         aria-labelledby="rafting-activities-title"
       >
+        <BotanicalCornerDecorations />
         <div className="rafting-container">
           <div className="rafting-activities__heading">
             <Reveal reduceMotion={reduceMotion}>
@@ -290,9 +293,10 @@ function RaftingPage() {
       </section>
 
       <section
-        className="rafting-values rafting-section"
+        className="rafting-values rafting-section botanical-corner-surface"
         aria-labelledby="rafting-values-title"
       >
+        <BotanicalCornerDecorations />
         <div className="rafting-container rafting-values__layout">
           <Reveal className="rafting-values__heading" reduceMotion={reduceMotion}>
             <SectionMarker index="04" label="Pembelajaran" />
@@ -324,9 +328,10 @@ function RaftingPage() {
       </section>
 
       <section
-        className="rafting-gallery rafting-section"
+        className="rafting-gallery rafting-section botanical-corner-surface"
         aria-labelledby="rafting-gallery-title"
       >
+        <BotanicalCornerDecorations />
         <div className="rafting-container rafting-gallery__layout">
           <Reveal className="rafting-gallery__copy" reduceMotion={reduceMotion}>
             <SectionMarker index="05" label="Dokumentasi" />

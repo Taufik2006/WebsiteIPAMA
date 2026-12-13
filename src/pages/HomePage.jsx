@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'motion/react'
+import {
+  motion,
+  useAnimationControls,
+  useReducedMotion,
+} from 'motion/react'
+import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
 import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import gsap from 'gsap'
@@ -291,6 +296,30 @@ function HomePage() {
   const prefersReducedMotion = useReducedMotion()
   const [fallingLeaves] = useState(createFallingLeaves)
   const heroMainRef = useRef(null)
+  const identityLogoControls = useAnimationControls()
+  const identityLogoAnimationRef = useRef(false)
+
+  async function animateIdentityLogo() {
+    if (prefersReducedMotion || identityLogoAnimationRef.current) return
+
+    identityLogoAnimationRef.current = true
+
+    try {
+      await identityLogoControls.start({
+        rotate: [0, 120, 260, 360],
+        scale: [1, 1.07, 0.97, 1],
+        y: [0, -6, 2, 0],
+        transition: {
+          duration: 0.9,
+          times: [0, 0.36, 0.72, 1],
+          ease: [0.22, 0.65, 0.25, 1],
+        },
+      })
+    } finally {
+      identityLogoControls.set({ rotate: 0, scale: 1, y: 0 })
+      identityLogoAnimationRef.current = false
+    }
+  }
 
   useEffect(() => {
     const heroMain = heroMainRef.current
@@ -482,7 +511,8 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="home-intro" id="identitas" aria-labelledby="home-intro-title">
+      <section className="home-intro botanical-corner-surface" id="identitas" aria-labelledby="home-intro-title">
+        <BotanicalCornerDecorations />
         <div className="home-section-wrap">
           <div className="home-intro__marker" data-home-reveal>
             <SectionMarker index="01" label="MENGENAL IPAMA" />
@@ -507,122 +537,127 @@ function HomePage() {
               </Link>
             </div>
             <figure className="home-intro__visual">
+              <motion.button
+                animate={identityLogoControls}
+                aria-label="Putar logo IPAMA"
+                className="home-intro__logo-button"
+                initial={false}
+                onClick={animateIdentityLogo}
+                type="button"
+              >
+                <img
+                  alt=""
+                  className="home-intro__logo"
+                  decoding="async"
+                  draggable="false"
+                  loading="lazy"
+                  src={identityImage}
+                />
+              </motion.button>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <div className="home-expedition-flow">
+        <section className="home-values" aria-labelledby="home-values-title">
+          <div className="home-section-wrap">
+            <div className="home-values__header">
+              <SectionMarker index="02" label="SEMBOYAN" light />
+              <div data-home-reveal>
+                <p className="home-eyebrow home-eyebrow--light">TIGA KATA PEGANGAN</p>
+                <h2 className="home-values__title" id="home-values-title">
+                  Semboyan IPAMA
+                </h2>
+              </div>
+            </div>
+            <div className="home-values__list">
+              {mottos.map((motto, index) => (
+                <motion.div
+                  className="home-value"
+                  key={motto}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.5, delay: index * 0.08, ease: 'easeOut' }}
+                >
+                  <span className="home-value__index">0{index + 1}</span>
+                  <span>{motto}</span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="home-divisions" aria-labelledby="home-divisions-title">
+          <div className="home-section-wrap">
+            <div className="home-divisions__header">
+              <SectionMarker index="03" label="JALUR JELAJAH" light />
+              <div data-home-reveal>
+                <p className="home-eyebrow home-eyebrow--light">TIGA DIVISI</p>
+                <h2 className="home-heading home-heading--light" id="home-divisions-title">
+                  <WordLine>Kenali Divisi</WordLine>
+                  <WordLine className="home-heading__serif">IPAMA</WordLine>
+                </h2>
+              </div>
+              <p className="home-divisions__intro">
+                Kenali tiga divisi IPAMA dan jalur jelajahnya.
+              </p>
+            </div>
+
+            <div className="home-divisions__composition">
+              <DivisionLink
+                division={divisions[0]}
+                prefersReducedMotion={prefersReducedMotion}
+              />
+              <div className="home-divisions__secondary">
+                {divisions.slice(1).map((division) => (
+                  <DivisionLink
+                    division={division}
+                    key={division.index}
+                    prefersReducedMotion={prefersReducedMotion}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="home-fieldnotes" aria-labelledby="home-fieldnotes-title">
+          <div className="home-section-wrap home-fieldnotes__layout">
+            <figure className="home-fieldnotes__visual">
               <ImageWithSkeleton
-                className="home-intro__photo home-image-reveal"
-                src={identityImage}
-                alt="Logo Ikatan Pecinta Alam Gema (IPAMA)."
+                className="home-fieldnotes__photo home-image-reveal"
+                src={treePlantingDocumentation}
+                alt="Anggota IPAMA berkumpul di area hutan dalam kegiatan penanaman pohon."
                 loading="lazy"
                 decoding="async"
                 frameClassName="image-loading-frame--fill"
               />
               <span className="ipama-photo-glow" aria-hidden="true" />
             </figure>
-          </div>
-        </div>
-      </section>
-
-      <section className="home-values" aria-labelledby="home-values-title">
-        <div className="home-section-wrap">
-          <div className="home-values__header">
-            <SectionMarker index="02" label="SEMBOYAN" light />
-            <div data-home-reveal>
-              <p className="home-eyebrow home-eyebrow--light">TIGA KATA PEGANGAN</p>
-              <h2 className="home-values__title" id="home-values-title">
-                Semboyan IPAMA
-              </h2>
+            <div className="home-fieldnotes__copy">
+              <SectionMarker index="04" label="PENANAMAN POHON" light />
+              <div data-home-reveal>
+                <p className="home-eyebrow home-eyebrow--light">MENJAGA KELESTARIAN ALAM</p>
+                <h2 className="home-heading home-heading--light" id="home-fieldnotes-title">
+                  Menanam Harapan, Merawat Masa Depan
+                </h2>
+                <p className="home-fieldnotes__description">
+                  Bersama menanam pohon sebagai langkah nyata{' '}
+                  <RoughUnderline duration={720}>menjaga lingkungan</RoughUnderline> dan merawat
+                  alam untuk generasi mendatang.
+                </p>
+              </div>
             </div>
           </div>
-          <div className="home-values__list">
-            {mottos.map((motto, index) => (
-              <motion.div
-                className="home-value"
-                key={motto}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.5, delay: index * 0.08, ease: 'easeOut' }}
-              >
-                <span className="home-value__index">0{index + 1}</span>
-                <span>{motto}</span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="home-divisions" aria-labelledby="home-divisions-title">
-        <div className="home-section-wrap">
-          <div className="home-divisions__header">
-            <SectionMarker index="03" label="JALUR JELAJAH" />
-            <div data-home-reveal>
-              <p className="home-eyebrow">TIGA DIVISI</p>
-              <h2 className="home-heading" id="home-divisions-title">
-                <WordLine>Kenali Divisi</WordLine>
-                <WordLine className="home-heading__serif">IPAMA</WordLine>
-              </h2>
-            </div>
-            <p className="home-divisions__intro">
-              Kenali tiga divisi IPAMA dan jalur jelajahnya.
-            </p>
-          </div>
-
-          <div className="home-divisions__composition">
-            <DivisionLink
-              division={divisions[0]}
-              prefersReducedMotion={prefersReducedMotion}
-            />
-            <div className="home-divisions__secondary">
-              {divisions.slice(1).map((division) => (
-                <DivisionLink
-                  division={division}
-                  key={division.index}
-                  prefersReducedMotion={prefersReducedMotion}
-                />
-              ))}
-            </div>
-          </div>
-          <p className="home-divisions__note">
-            Ketiga divisi menampilkan dokumentasi kegiatan IPAMA dari arsip
-            terbaru.
-          </p>
-        </div>
-      </section>
-
-      <section className="home-fieldnotes" aria-labelledby="home-fieldnotes-title">
-        <div className="home-section-wrap home-fieldnotes__layout">
-          <figure className="home-fieldnotes__visual">
-            <ImageWithSkeleton
-              className="home-fieldnotes__photo home-image-reveal"
-              src={treePlantingDocumentation}
-              alt="Anggota IPAMA berkumpul di area hutan dalam kegiatan penanaman pohon."
-              loading="lazy"
-              decoding="async"
-              frameClassName="image-loading-frame--fill"
-            />
-            <span className="ipama-photo-glow" aria-hidden="true" />
-          </figure>
-          <div className="home-fieldnotes__copy">
-            <SectionMarker index="04" label="PENANAMAN POHON" light />
-            <div data-home-reveal>
-              <p className="home-eyebrow home-eyebrow--light">MENJAGA KELESTARIAN ALAM</p>
-              <h2 className="home-heading home-heading--light" id="home-fieldnotes-title">
-                Menanam Harapan, Merawat Masa Depan
-              </h2>
-              <p className="home-fieldnotes__description">
-                Bersama menanam pohon sebagai langkah nyata{' '}
-                <RoughUnderline duration={720}>menjaga lingkungan</RoughUnderline> dan merawat
-                alam untuk generasi mendatang.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section className="home-join" aria-labelledby="home-join-title">
         <div className="home-section-wrap">
           <div className="home-join__top">
-            <SectionMarker index="05" label="PENDAFTARAN ANGGOTA" />
-            <span>IKATAN PECINTA ALAM GEMA</span>
+            <SectionMarker index="05" label="PENDAFTARAN ANGGOTA" light />
           </div>
           <div className="home-join__body">
             <div data-home-reveal>

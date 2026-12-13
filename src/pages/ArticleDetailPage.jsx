@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { Link, useParams } from 'react-router-dom'
+import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
 import ArticleCard from '../components/articles/ArticleCard.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import { articles } from '../data/articlesData.js'
@@ -25,7 +26,8 @@ function ArticleContent({ blocks }) {
 
 function ArticleNotFound() {
   return (
-    <section aria-labelledby="article-not-found-title" className="article-not-found">
+    <section aria-labelledby="article-not-found-title" className="article-not-found botanical-corner-surface">
+      <BotanicalCornerDecorations />
       <p className="article-detail__eyebrow">ARSIP ARTIKEL / 404</p>
       <h1 id="article-not-found-title">Artikel tidak ditemukan.</h1>
       <p>
@@ -67,10 +69,11 @@ function ArticleDetailPage() {
 
         <motion.header
           animate={{ opacity: 1, y: 0 }}
-          className="article-detail__header"
+          className="article-detail__header botanical-corner-surface"
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           transition={{ duration: reduceMotion ? 0 : 0.5 }}
         >
+          <BotanicalCornerDecorations />
           <p className="article-detail__eyebrow">
             <span>{article.category}</span>
           </p>
@@ -119,7 +122,8 @@ function ArticleDetailPage() {
           </figcaption>
         </motion.figure>
 
-        <div className="article-detail__reading-layout">
+        <div className="article-detail__reading-layout botanical-corner-surface">
+          <BotanicalCornerDecorations />
           <aside className="article-detail__aside">
             <p className="article-detail__eyebrow">CATATAN EDITORIAL</p>
             <p>
@@ -142,8 +146,9 @@ function ArticleDetailPage() {
       {relatedArticles.length > 0 && (
         <section
           aria-labelledby="article-related-title"
-          className="article-related"
+          className="article-related botanical-corner-surface"
         >
+          <BotanicalCornerDecorations />
           <div className="article-detail__container">
             <div className="article-related__heading">
               <div>

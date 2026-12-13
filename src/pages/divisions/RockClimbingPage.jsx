@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
+import BotanicalCornerDecorations from '../../components/BotanicalCornerDecorations.jsx'
 import RoughUnderline from '../../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../../components/media/ImageWithSkeleton.jsx'
 import climbingTeamImage from '../../assets/division-heroes/rock-climbing-header.jpg'
@@ -153,10 +154,11 @@ function RockClimbingPage() {
       </section>
 
       <section
-        className="climb-introduction climb-section"
+        className="climb-introduction climb-section botanical-corner-surface"
         id="climb-introduction"
         aria-labelledby="climb-introduction-title"
       >
+        <BotanicalCornerDecorations />
         <div className="climb-container climb-introduction__layout">
           <Reveal
             className="climb-introduction__copy"
@@ -204,9 +206,10 @@ function RockClimbingPage() {
       </section>
 
       <section
-        className="climb-activities climb-section"
+        className="climb-activities climb-section botanical-corner-surface"
         aria-labelledby="climb-activities-title"
       >
+        <BotanicalCornerDecorations />
         <div className="climb-container">
           <div className="climb-activities__heading">
             <Reveal reduceMotion={reduceMotion}>
@@ -287,9 +290,10 @@ function RockClimbingPage() {
       </section>
 
       <section
-        className="climb-safety climb-section"
+        className="climb-safety climb-section botanical-corner-surface"
         aria-labelledby="climb-safety-title"
       >
+        <BotanicalCornerDecorations />
         <div className="climb-container climb-safety__layout">
           <Reveal className="climb-safety__heading" reduceMotion={reduceMotion}>
             <SectionMarker index="04" label="Keselamatan" />

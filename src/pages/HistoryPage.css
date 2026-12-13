@@ -5,7 +5,7 @@
 
 .history-hero {
   position: relative;
-  min-height: clamp(570px, 76svh, 760px);
+  min-height: var(--ipama-page-hero-min-height);
   overflow: hidden;
   isolation: isolate;
   color: var(--brand-natural-white);
@@ -22,15 +22,7 @@
 
 .history-hero__image {
   object-fit: cover;
-  object-position: center 54%;
-}
-
-@media (min-width: 1000px) {
-  .history-hero__image {
-    object-position: center 100%;
-    transform: scale(1.1);
-    transform-origin: center bottom;
-  }
+  object-position: center 50%;
 }
 
 .ipama-hero-pan-mobile.history-hero__image {
@@ -728,10 +720,6 @@
     width: min(100% - 2.5rem, 76rem);
   }
 
-  .history-hero {
-    min-height: min(740px, max(600px, calc(100svh - 5rem)));
-  }
-
   .history-hero__inner {
     padding-inline: 1.25rem;
   }
@@ -847,6 +835,12 @@
 
   .history-closing__inner {
     padding-block: clamp(4.5rem, 15vw, 6rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .history-hero {
+    min-height: var(--ipama-page-hero-min-height);
   }
 }
 

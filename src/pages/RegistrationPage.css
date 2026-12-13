@@ -45,6 +45,7 @@
 .registration-hero {
   position: relative;
   isolation: isolate;
+  min-height: var(--ipama-page-hero-min-height);
   overflow: hidden;
   color: var(--brand-natural-white);
   background:
@@ -70,7 +71,7 @@
   grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
   align-items: center;
   gap: clamp(2.5rem, 6vw, 6.5rem);
-  min-height: min(760px, calc(100svh - 88px));
+  min-height: var(--ipama-page-hero-min-height);
   padding-block: clamp(4.5rem, 7vw, 6.5rem);
 }
 
@@ -171,7 +172,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 57%;
+  object-position: center 53%;
 }
 
 .registration-image-label {
@@ -837,23 +838,7 @@
   }
 
   .registration-hero__inner {
-    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
-    min-height: auto;
-  }
-
-  .registration-hero__copy {
-    max-width: 42rem;
-  }
-
-  .registration-hero h1 {
-    font-size: clamp(4rem, 9vw, 6.5rem);
-  }
-
-  .registration-hero__visual {
-    width: min(100%, 48rem);
-    margin-left: auto;
-    aspect-ratio: 1.55;
   }
 
   .registration-benefits__inner {
@@ -895,6 +880,29 @@
   }
 }
 
+@media (max-width: 700px) {
+  .registration-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    min-height: var(--ipama-page-hero-min-height);
+    padding-block: 1rem;
+  }
+
+  .registration-hero__copy {
+    max-width: 42rem;
+  }
+
+  .registration-hero h1 {
+    font-size: clamp(4rem, 9vw, 6.5rem);
+  }
+
+  .registration-hero__visual {
+    width: min(100%, 48rem);
+    margin-left: auto;
+    aspect-ratio: 2;
+  }
+}
+
 @media (max-width: 600px) {
   .registration-container {
     width: calc(100% - 36px);
@@ -907,8 +915,9 @@
   }
 
   .registration-hero__inner {
-    gap: 2rem;
-    padding-block: 4rem 3.5rem;
+    gap: 0.875rem;
+    min-height: var(--ipama-page-hero-min-height);
+    padding-block: 0.875rem;
   }
 
   .registration-eyebrow {

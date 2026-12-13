@@ -12,9 +12,9 @@
   width: min(100%, 96rem);
   margin-inline: auto;
   border: 1px solid rgb(245 245 239 / 22%);
-  border-radius: 1.75rem;
+  border-radius: 9999px;
   background: rgb(25 25 111 / 82%);
-  box-shadow: 0 0.75rem 2rem rgb(9 17 20 / 18%);
+  box-shadow: 0 0.75rem 2rem rgb(9 17 20 / 16%);
   -webkit-backdrop-filter: blur(16px) saturate(130%);
   backdrop-filter: blur(16px) saturate(130%);
   transition:
@@ -26,7 +26,7 @@
 .site-header.is-scrolled .site-header__panel {
   border-color: rgb(245 245 239 / 28%);
   background: rgb(25 25 111 / 94%);
-  box-shadow: 0 1rem 2.5rem rgb(9 17 20 / 25%);
+  box-shadow: 0 0.9rem 2rem rgb(9 17 20 / 20%);
 }
 
 .site-header__bar {
@@ -568,7 +568,7 @@
   }
 
   .site-header__panel {
-    border-radius: 1.5rem;
+    border-radius: 9999px;
   }
 
   .site-header__bar {

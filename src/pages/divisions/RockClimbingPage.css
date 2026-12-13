@@ -16,7 +16,7 @@
 
 .climb-hero {
   position: relative;
-  min-height: clamp(600px, 82svh, 820px);
+  min-height: var(--ipama-page-hero-min-height);
   overflow: hidden;
   isolation: isolate;
   color: var(--brand-natural-white);
@@ -822,10 +822,6 @@
 }
 
 @media (max-width: 760px) {
-  .climb-hero {
-    min-height: min(760px, max(600px, calc(100svh - 5rem)));
-  }
-
   .climb-hero__image {
     object-position: center 50%;
   }
@@ -865,10 +861,6 @@
 @media (max-width: 560px) {
   .climb-container {
     padding-inline: 1.25rem;
-  }
-
-  .climb-hero {
-    min-height: min(740px, max(590px, calc(100svh - 5rem)));
   }
 
   .climb-hero__image {

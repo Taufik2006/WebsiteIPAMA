@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
+import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import RoughUnderline from '../components/RoughUnderline.jsx'
 import educationImage from '../assets/documentation/open-recruitment/open-recruitment-group.webp'
@@ -254,8 +255,9 @@ function RegistrationPage() {
 
       <section
         aria-labelledby="registration-benefits-title"
-        className="registration-benefits nature-texture nature-texture--contours"
+        className="registration-benefits nature-texture nature-texture--contours botanical-corner-surface"
       >
+        <BotanicalCornerDecorations />
         <div className="registration-container registration-benefits__inner">
           <motion.figure
             className="registration-benefits__visual"
@@ -391,8 +393,9 @@ function RegistrationPage() {
 
       <section
         aria-labelledby="registration-steps-title"
-        className="registration-steps"
+        className="registration-steps botanical-corner-surface"
       >
+        <BotanicalCornerDecorations />
         <div className="registration-container registration-steps__inner">
           <div className="registration-steps__heading">
             <p className="registration-eyebrow">
@@ -437,8 +440,9 @@ function RegistrationPage() {
 
       <section
         aria-labelledby="registration-faq-title"
-        className="registration-faq"
+        className="registration-faq botanical-corner-surface"
       >
+        <BotanicalCornerDecorations />
         <div className="registration-container registration-faq__inner">
           <div className="registration-faq__heading">
             <p className="registration-eyebrow">
