@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
+import { ActiveNavigationBubble } from './ActiveNavigationLink.jsx'
 import {
   divisionNavigation,
   navigationLinkClass,
 } from './navigationData.js'
 
-function DivisionsDropdown() {
+function DivisionsDropdown({ layoutId }) {
   const [isOpen, setIsOpen] = useState(false)
   const dropdownRef = useRef(null)
   const triggerRef = useRef(null)
@@ -68,7 +69,8 @@ function DivisionsDropdown() {
         ref={triggerRef}
         type="button"
       >
-        Divisi
+        {isDivisionActive && <ActiveNavigationBubble layoutId={layoutId} />}
+        <span className="navigation-link__label">Divisi</span>
         <svg
           aria-hidden="true"
           className="divisions-dropdown__chevron"

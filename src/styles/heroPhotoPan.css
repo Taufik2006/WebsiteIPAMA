@@ -1,0 +1,65 @@
+.ipama-hero-pan-mobile.home-hero__image {
+  --ipama-hero-pan-y: 48%;
+}
+
+.ipama-hero-pan-mobile.about-hero__image,
+.ipama-hero-pan-mobile.history-hero__image,
+.ipama-hero-pan-mobile.organization-hero__image,
+.ipama-hero-pan-mobile.gallery-hero__image,
+.ipama-hero-pan-mobile.mountain-hero__image {
+  --ipama-hero-pan-y: 54%;
+}
+
+.ipama-hero-pan-mobile.articles-hero__image {
+  --ipama-hero-pan-y: 50%;
+}
+
+.ipama-hero-pan-mobile.registration-hero__image {
+  --ipama-hero-pan-y: 57%;
+}
+
+.ipama-hero-pan-mobile.climb-hero__image {
+  --ipama-hero-pan-y: 50%;
+}
+
+.ipama-hero-pan-mobile.rafting-hero__image {
+  --ipama-hero-pan-y: 67%;
+}
+
+@keyframes ipama-hero-horizontal-pan {
+  from {
+    object-position:
+      var(--ipama-hero-pan-from-x, 0%)
+      var(--ipama-hero-pan-y, 50%);
+  }
+
+  to {
+    object-position:
+      var(--ipama-hero-pan-to-x, 100%)
+      var(--ipama-hero-pan-y, 50%);
+  }
+}
+
+@media (max-width: 700px) {
+  img.ipama-hero-pan-mobile {
+    object-position: 0% var(--ipama-hero-pan-y, 50%);
+    animation: ipama-hero-horizontal-pan 42s ease-in-out infinite alternate;
+  }
+
+  .ipama-hero-pan-mobile.about-hero__image {
+    animation-duration: 24s;
+  }
+}
+
+@media (max-width: 560px) {
+  .ipama-hero-pan-mobile.rafting-hero__image {
+    --ipama-hero-pan-y: 68%;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  img.ipama-hero-pan-mobile {
+    object-position: 50% var(--ipama-hero-pan-y, 50%);
+    animation: none;
+  }
+}

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import ArticleCard from '../components/articles/ArticleCard.jsx'
+import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import {
   articleCategories,
@@ -52,28 +53,21 @@ function ArticlesPage() {
             initial={reduceMotion ? false : { opacity: 0, y: 22 }}
             transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.2, 0.65, 0.25, 1] }}
           >
-            <p className="articles-kicker articles-kicker--light">
-              <span>IPAMA</span>
-              <span aria-hidden="true" className="articles-kicker__line" />
-              <span>ARTIKEL &amp; WAWASAN</span>
-            </p>
             <h1 id="articles-page-title">
               Artikel dan
               <br />
               <em>Wawasan IPAMA</em>
             </h1>
             <p className="articles-hero__description">
-              Gagasan, pengetahuan, dan kepedulian tentang alam bebas. Seluruh tulisan
-              yang tersedia saat ini adalah contoh edukatif, bukan laporan kegiatan
-              resmi IPAMA.
+              Gagasan, pengetahuan, dan kepedulian tentang alam bebas dari
+              sudut pandang kepecintaalaman.
             </p>
-            <a className="articles-hero__link" href="#arsip-artikel">
+            <a
+              className="articles-hero__link ui-button ui-button--glass-dark ui-button--compact"
+              href="#arsip-artikel"
+            >
               Jelajahi artikel <span aria-hidden="true">↓</span>
             </a>
-            <p className="articles-hero__count">
-              <span>{String(articles.length).padStart(2, '0')}</span>
-              <span>CONTOH ARTIKEL EDUKATIF</span>
-            </p>
           </motion.div>
 
           <motion.figure
@@ -88,17 +82,13 @@ function ArticlesPage() {
           >
             <ImageWithSkeleton
               alt="Peserta PRADIKLATSAR IPAMA mengikuti pembekalan di ruang kelas."
-              className="articles-hero__image"
+              className="articles-hero__image ipama-hero-pan-mobile"
               decoding="async"
               fetchPriority="high"
               src={heroImage}
               loading="eager"
               frameClassName="image-loading-frame--fill"
             />
-            <figcaption className="articles-hero__caption">
-              <span>PEMBEKALAN DAN PENDIDIKAN</span>
-              <span>PRADIKLATSAR IPAMA</span>
-            </figcaption>
           </motion.figure>
         </div>
         <svg
@@ -158,10 +148,10 @@ function ArticlesPage() {
               )}
               <p className="articles-featured__excerpt">{featuredArticle.excerpt}</p>
               <p className="articles-featured__notice">
-                Materi edukatif contoh. Foto sampul: {featuredArticle.imageCredit}.
+                Wawasan umum · Foto sampul: {featuredArticle.imageCredit}.
               </p>
               <Link
-                className="articles-text-link"
+                className="articles-text-link ui-button ui-button--glass-surface ui-button--compact"
                 to={`/artikel/${featuredArticle.slug}`}
               >
                 Baca artikel <span aria-hidden="true">↗</span>
@@ -203,7 +193,8 @@ function ArticlesPage() {
               </h2>
             </div>
             <p className="articles-archive__intro">
-              Pilih kategori atau cari berdasarkan judul, ringkasan, dan kata kunci.
+              Pilih kategori atau <RoughUnderline duration={640}>cari berdasarkan judul</RoughUnderline>,
+              {' '}ringkasan, dan kata kunci.
             </p>
           </div>
 
@@ -224,7 +215,7 @@ function ArticlesPage() {
                 return (
                   <button
                     aria-pressed={activeCategory === category.id}
-                    className={`articles-filter${activeCategory === category.id ? ' is-active' : ''}`}
+                    className={`articles-filter ui-button ui-button--filter ui-button--glass-surface${activeCategory === category.id ? ' is-active' : ''}`}
                     key={category.id}
                     onClick={() => setActiveCategory(category.id)}
                     type="button"
@@ -284,7 +275,7 @@ function ArticlesPage() {
                   tersedia.
                 </p>
                 <button
-                  className="articles-empty__reset"
+                  className="articles-empty__reset ui-button ui-button--glass-surface ui-button--compact"
                   onClick={() => {
                     setActiveCategory('all')
                     setSearchQuery('')

@@ -60,7 +60,7 @@
 }
 
 .site-layout :is(.articles-filter, .gallery-filter) {
-  --button-glow-color: var(--color-text-tertiary);
+  --button-glow-color: var(--color-primary);
   --button-glow-hover-opacity: 26%;
   --button-glow-blur: 0.75rem;
 }

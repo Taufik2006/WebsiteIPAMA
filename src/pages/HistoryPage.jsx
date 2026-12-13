@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
+import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
-import heroImage from '../assets/documentation/dies-natalis/dies-natalis-kebersamaan.webp'
+import heroImage from '../assets/history-heroes/ipama-history-header.jpg'
 import journeyImage from '../assets/documentation/diklatsar/diklatsar-field-teamwork.webp'
 import './HistoryPage.css'
 
@@ -280,9 +281,9 @@ function HistoryPage() {
     <div className="history-page">
       <section className="history-hero" aria-labelledby="history-title">
         <ImageWithSkeleton
-          className="history-hero__image"
+          className="history-hero__image ipama-hero-pan-mobile"
           src={heroImage}
-          alt="Anggota IPAMA berfoto bersama dalam dokumentasi Dies Natalis ke-4."
+          alt="Anggota IPAMA berfoto bersama pada kegiatan LPJ dan serah terima jabatan."
           fetchPriority="high"
           decoding="async"
           loading="eager"
@@ -292,7 +293,6 @@ function HistoryPage() {
         <div className="history-hero__inner">
           <div className="history-hero__topline">
             <span>Ikatan Pecinta Alam Gema</span>
-            <span>Tangguh, Teguh, Tabah.</span>
           </div>
           <motion.div
             className="history-hero__copy"
@@ -300,8 +300,12 @@ function HistoryPage() {
             animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.2, 0.65, 0.25, 1] }}
           >
-            <p className="history-eyebrow">Sejarah IPAMA</p>
-            <h1 id="history-title">Sejarah IPAMA</h1>
+            <h1 className="ipama-hero-title" id="history-title">
+              Sejarah
+              <span className="ipama-hero-title__accent">
+                IPAMA
+              </span>
+            </h1>
             <p className="history-hero__description">
               Ringkasan awal pembentukan dan perkembangan organisasi IPAMA.
             </p>
@@ -320,8 +324,9 @@ function HistoryPage() {
               Bagaimana IPAMA Bermula?
             </h2>
             <p>
-              IPAMA tidak terbentuk dalam satu malam. Organisasi ini lahir dari
-              gagasan, semangat, dan keinginan untuk membangun wadah bagi
+              IPAMA tidak terbentuk dalam satu malam. Organisasi ini lahir dari{' '}
+              <RoughUnderline duration={740}>gagasan dan semangat</RoughUnderline> untuk
+              membangun wadah bagi{' '}
               mahasiswa yang memiliki ketertarikan terhadap alam dan kegiatan
               kepecintaalaman.
             </p>
@@ -456,11 +461,14 @@ function HistoryPage() {
             delay={0.12}
             reduceMotion={reduceMotion}
           >
-            <Link className="history-button history-button--gold" to="/tentang">
+            <Link
+              className="history-button history-button--gold ui-button ui-button--primary"
+              to="/tentang"
+            >
               Tentang IPAMA <span aria-hidden="true">↗</span>
             </Link>
             <Link
-              className="history-button history-button--outline"
+              className="history-button history-button--outline ui-button ui-button--glass-dark"
               to="/divisi/gunung-hutan"
             >
               Kenali Divisi Kami <span aria-hidden="true">↗</span>

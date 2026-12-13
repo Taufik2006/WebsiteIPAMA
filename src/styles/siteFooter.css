@@ -106,21 +106,10 @@
 .site-footer__contact {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  margin-top: 0.6rem;
-}
-
-.site-footer__contact a {
-  color: rgb(245 245 239 / 82%);
-  font-size: 0.95rem;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-  text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-standard);
-}
-
-.site-footer__contact a:hover {
-  color: var(--brand-golden-yellow);
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 22rem;
+  margin-top: 0;
 }
 
 .site-footer__join-link {
@@ -140,11 +129,6 @@
     color var(--duration-base) var(--ease-standard);
 }
 
-.site-footer__join-link:hover {
-  color: var(--color-text-primary);
-  background: var(--brand-sage-green);
-}
-
 .site-footer__join-link:active {
   transform: translateY(1px) scale(0.985);
 }
@@ -158,19 +142,25 @@
   transform: translate(2px, -2px);
 }
 
-.site-footer__instagram-link {
+.site-footer .site-footer__social-action.ui-button.ui-button--glass-dark {
   display: grid;
+  height: 3.75rem;
   min-height: 3.75rem;
   grid-template-columns: 2.25rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
   width: 100%;
   max-width: 22rem;
-  margin-top: 0.25rem;
+  margin-top: 0;
   padding: 0.7rem 0.85rem;
   border: 1px solid rgb(244 185 35 / 42%);
+  border-radius: 9999px;
   color: var(--brand-natural-white);
   background: rgb(245 245 239 / 6%);
+  background-image: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
   text-decoration: none;
   transition:
     border-color 220ms var(--ease-standard),
@@ -179,20 +169,26 @@
     transform 220ms var(--ease-standard);
 }
 
-.site-footer__instagram-link:hover {
+.site-footer .site-footer__social-action.ui-button.ui-button--glass-dark:hover,
+.site-footer .site-footer__social-action.ui-button.ui-button--glass-dark:focus-visible {
   border-color: var(--brand-golden-yellow);
   color: var(--brand-golden-yellow);
   background: rgb(244 185 35 / 10%);
+  background-image: none;
+  box-shadow:
+    0 0 0 1px rgb(244 185 35 / 18%),
+    0 0.55rem 1.5rem rgb(244 185 35 / 18%);
   transform: translateY(-1px);
 }
 
-.site-footer__instagram-link:active {
+.site-footer .site-footer__social-action:active {
   transform: translateY(1px) scale(0.985);
 }
 
-.site-footer__instagram-icon {
+.site-footer__social-action-icon {
   width: 1.75rem;
   height: 1.75rem;
+  flex: 0 0 auto;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -202,7 +198,8 @@
     transform 220ms var(--ease-standard);
 }
 
-.site-footer__instagram-link:hover .site-footer__instagram-icon {
+.site-footer .site-footer__social-action.ui-button.ui-button--glass-dark:hover .site-footer__social-action-icon,
+.site-footer .site-footer__social-action.ui-button.ui-button--glass-dark:focus-visible .site-footer__social-action-icon {
   color: var(--brand-golden-yellow);
   transform: rotate(-4deg) scale(1.04);
 }
@@ -212,30 +209,34 @@
   stroke: none;
 }
 
-.site-footer__instagram-copy {
+.site-footer__social-action-copy {
   display: flex;
   min-width: 0;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 0.1rem;
   line-height: 1.35;
 }
 
-.site-footer__instagram-copy span {
+.site-footer__social-action-copy > span {
+  color: inherit;
   font-size: 0.82rem;
 }
 
-.site-footer__instagram-copy strong {
+.site-footer__social-action-copy strong {
   color: var(--brand-golden-yellow);
-  font-size: 0.95rem;
-  overflow-wrap: anywhere;
+  font-size: clamp(0.72rem, 3.7vw, 0.95rem);
+  white-space: nowrap;
 }
 
-.site-footer__instagram-arrow {
+.site-footer__social-action-arrow {
+  flex: 0 0 auto;
   font-size: 1.1rem;
   transition: transform 220ms var(--ease-standard);
 }
 
-.site-footer__instagram-link:hover .site-footer__instagram-arrow {
+.site-footer .site-footer__social-action.ui-button.ui-button--glass-dark:hover .site-footer__social-action-arrow,
+.site-footer .site-footer__social-action.ui-button.ui-button--glass-dark:focus-visible .site-footer__social-action-arrow {
   transform: translate(2px, -2px);
 }
 

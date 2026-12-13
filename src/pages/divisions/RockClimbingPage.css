@@ -134,19 +134,10 @@
 .climb-hero__foot {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 1rem;
   color: var(--brand-natural-white);
   font-size: 0.58rem;
-}
-
-.climb-hero__foot > p {
-  margin: 0;
-  color: var(--brand-golden-yellow);
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .climb-hero__foot > div {
@@ -789,10 +780,6 @@
 .climb-button--gold {
   color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
-}
-
-.climb-button--gold:hover {
-  background: var(--brand-sage-green);
 }
 
 .climb-button--outline {

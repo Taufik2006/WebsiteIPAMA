@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
+import RoughUnderline from '../components/RoughUnderline.jsx'
 import educationImage from '../assets/documentation/open-recruitment/open-recruitment-group.webp'
 import conservationImage from '../assets/documentation/penanaman/penanaman-pohon-dokumentasi.webp'
 import mountainImage from '../assets/documentation/gunung-hutan/mabim-gh-navigation.webp'
@@ -203,11 +204,6 @@ function RegistrationPage() {
             initial={reduceMotion ? false : { opacity: 0, y: 22 }}
             transition={revealTransition}
           >
-            <p className="registration-eyebrow registration-eyebrow--light">
-              <span>PENDAFTARAN ANGGOTA</span>
-              <span aria-hidden="true" className="registration-eyebrow__rule" />
-              <span>BERSAMA IPAMA</span>
-            </p>
             <h1 id="registration-hero-title">
               Yuk,
               <br />
@@ -221,20 +217,16 @@ function RegistrationPage() {
               tumbuh bersama.
             </p>
             <div className="registration-hero__actions">
-              <RegistrationLink className="registration-button registration-button--gold">
+              <RegistrationLink className="registration-button registration-button--gold ui-button ui-button--primary">
                 Daftar Sekarang <span aria-hidden="true">↗</span>
               </RegistrationLink>
               <Link
-                className="registration-button registration-button--outline"
+                className="registration-button registration-button--outline ui-button ui-button--glass-dark"
                 to="/tentang"
               >
                 Kenali IPAMA <span aria-hidden="true">→</span>
               </Link>
             </div>
-            <p className="registration-hero__note">
-              <span aria-hidden="true" />
-              Ruang untuk belajar dan bertumbuh bersama melalui kepecintaalaman.
-            </p>
           </motion.div>
 
           <motion.figure
@@ -249,17 +241,13 @@ function RegistrationPage() {
           >
             <ImageWithSkeleton
               alt="Peserta Open Recruitment IPAMA berfoto bersama."
-              className="registration-hero__image"
+              className="registration-hero__image ipama-hero-pan-mobile"
               decoding="async"
               fetchPriority="high"
               src={educationImage}
               loading="eager"
               frameClassName="image-loading-frame--fill"
             />
-            <figcaption className="registration-hero__caption">
-              <span>LANGKAH PERTAMA, BERTUMBUH BERSAMA</span>
-              <span>Open Recruitment IPAMA</span>
-            </figcaption>
           </motion.figure>
         </div>
       </section>
@@ -296,7 +284,8 @@ function RegistrationPage() {
               Manfaat Bergabung dengan IPAMA
             </h2>
             <p className="registration-benefits__intro">
-              Kepecintaalaman membuka ruang untuk belajar, bekerja sama, dan
+              Kepecintaalaman membuka ruang untuk belajar,{' '}
+              <RoughUnderline duration={740} variant={1}>bekerja sama</RoughUnderline>, dan{' '}
               memberi perhatian lebih pada alam serta sesama.
             </p>
             <div className="registration-benefits__list">
@@ -383,7 +372,10 @@ function RegistrationPage() {
                   <h3>{division.title}</h3>
                   <p>{division.description}</p>
                   <div className="registration-division__links">
-                    <Link to={division.href}>
+                    <Link
+                      className="ui-button ui-button--glass-dark ui-button--compact"
+                      to={division.href}
+                    >
                       Pelajari Divisi <span aria-hidden="true">↗</span>
                     </Link>
                     <span>
@@ -425,11 +417,14 @@ function RegistrationPage() {
                   <h3>{step.title}</h3>
                   <p>{step.description}</p>
                   {step.registration ? (
-                    <RegistrationLink className="registration-step__link">
+                    <RegistrationLink className="registration-step__link ui-button ui-button--glass-surface ui-button--compact">
                       Buka formulir resmi <span aria-hidden="true">↗</span>
                     </RegistrationLink>
                   ) : step.link ? (
-                    <Link className="registration-step__link" to={step.link.href}>
+                    <Link
+                      className="registration-step__link ui-button ui-button--glass-surface ui-button--compact"
+                      to={step.link.href}
+                    >
                       {step.link.label} <span aria-hidden="true">→</span>
                     </Link>
                   ) : null}
@@ -472,7 +467,7 @@ function RegistrationPage() {
                     <button
                       aria-controls={answerId}
                       aria-expanded={isOpen}
-                      className="registration-faq__question"
+                      className="registration-faq__question ui-button ui-button--disclosure ui-button--glass-surface"
                       id={buttonId}
                       onClick={() =>
                         setOpenQuestion(isOpen ? -1 : index)
@@ -514,14 +509,18 @@ function RegistrationPage() {
                       {item.divisionLinks && (
                         <div className="registration-faq__division-links">
                           {item.divisionLinks.map((division) => (
-                            <Link key={division.number} to={division.href}>
+                            <Link
+                              className="ui-button ui-button--glass-surface ui-button--compact"
+                              key={division.number}
+                              to={division.href}
+                            >
                               {division.title}
                             </Link>
                           ))}
                         </div>
                       )}
                       {item.registration && (
-                        <RegistrationLink className="registration-faq__form-link">
+                        <RegistrationLink className="registration-faq__form-link ui-button ui-button--glass-surface ui-button--compact">
                           Buka Google Forms resmi <span aria-hidden="true">↗</span>
                         </RegistrationLink>
                       )}
@@ -552,7 +551,7 @@ function RegistrationPage() {
               Jadilah bagian dari keluarga besar IPAMA. Mari belajar, bertualang,
               dan berkontribusi bersama untuk alam dan sesama.
             </p>
-            <RegistrationLink className="registration-button registration-button--gold">
+            <RegistrationLink className="registration-button registration-button--gold ui-button ui-button--primary">
               Mulai Pendaftaran <span aria-hidden="true">↗</span>
             </RegistrationLink>
           </div>

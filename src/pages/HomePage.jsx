@@ -1,21 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-} from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
+import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import identityImage from '../assets/documentation/dies-natalis/dies-natalis-kebersamaan.webp'
-import diesNatalisMomentImage from '../assets/documentation/dies-natalis/dies-natalis-momen-acara.webp'
-import diklatsarMapImage from '../assets/documentation/diklatsar/diklatsar-map-study.webp'
-import scarfCommunityImage from '../assets/documentation/penyematan-syal/penyematan-syal-kebersamaan.webp'
-import rockClimbingGroupImage from '../assets/documentation/rock-climbing/mabim-rc-group-activity.webp'
-import raftingPracticeImage from '../assets/documentation/arung-jeram/mabim-orad-paddle-practice.webp'
+import heroImage from '../assets/home/ipama-hero-group.jpg'
 import mountainForestDocumentation from '../assets/documentation/gunung-hutan/mabim-gh-team.webp'
-import mountainForestPracticeDocumentation from '../assets/documentation/gunung-hutan/mabim-gh-field-practice.webp'
+import treePlantingDocumentation from '../assets/documentation/penanaman/penanaman-pohon-home-9129.webp'
 import rockClimbingDocumentation from '../assets/documentation/rock-climbing/mabim-rc-team.webp'
 import raftingDocumentation from '../assets/documentation/arung-jeram/mabim-orad-rafting.webp'
 import leaf01 from '../assets/home/forest-leaf-01.svg'
@@ -27,14 +20,6 @@ import leaf06 from '../assets/home/forest-leaf-06.svg'
 import leaf07 from '../assets/home/forest-leaf-07.svg'
 import leaf08 from '../assets/home/forest-leaf-08.svg'
 import './HomePage.css'
-
-const heroSlides = [
-  { image: diesNatalisMomentImage, credit: 'Dies Natalis IPAMA', position: 'center 54%' },
-  { image: diklatsarMapImage, credit: 'DIKLATSAR IPAMA', position: 'center 50%' },
-  { image: scarfCommunityImage, credit: 'Penyematan Syal IPAMA', position: 'center 50%' },
-  { image: rockClimbingGroupImage, credit: 'Masa Bimbingan Rock Climbing', position: 'center 50%' },
-  { image: raftingPracticeImage, credit: 'Masa Bimbingan ORAD', position: 'center 58%' },
-]
 
 const fallingLeafAssets = [
   { image: leaf01, left: 7, size: '2.6rem', mobileSize: '1.05rem' },
@@ -185,20 +170,6 @@ function handleFallingLeafIteration(event) {
   })
 }
 
-const heroSlideVariants = {
-  enter: (direction) => ({
-    opacity: 0,
-    x: direction > 0 ? '1.5%' : '-1.5%',
-    scale: 1.045,
-  }),
-  center: { opacity: 1, x: '0%', scale: 1.015 },
-  exit: (direction) => ({
-    opacity: 0,
-    x: direction > 0 ? '-1.5%' : '1.5%',
-    scale: 1.035,
-  }),
-}
-
 const divisions = [
   {
     name: 'Gunung Hutan',
@@ -234,14 +205,28 @@ const divisions = [
 
 const mottos = ['Tangguh', 'Teguh', 'Tabah']
 
-function WordLine({ children, className = '' }) {
+function WordLine({ children, className = '', liquidGlass = false }) {
   const words = children.split(' ')
 
   return (
     <span className={`home-word-line ${className}`.trim()}>
       {words.map((word, index) => (
         <span className="home-word-mask" key={`${word}-${index}`}>
-          <span className="home-word">{word}</span>
+          <span
+            className={`home-word${liquidGlass ? ' home-word--liquid-glass' : ''}`}
+          >
+            {word}
+            {liquidGlass && (
+              <>
+                <span className="home-word__depth" aria-hidden="true">
+                  {word}
+                </span>
+                <span className="home-word__edge" aria-hidden="true">
+                  {word}
+                </span>
+              </>
+            )}
+          </span>
           {index < words.length - 1 ? ' ' : ''}
         </span>
       ))}
@@ -305,74 +290,7 @@ function HomePage() {
   const pageRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
   const [fallingLeaves] = useState(createFallingLeaves)
-  const [activeHeroSlide, setActiveHeroSlide] = useState(0)
-  const [heroDirection, setHeroDirection] = useState(1)
-  const [isHeroPaused, setIsHeroPaused] = useState(false)
-  const [isHeroHovered, setIsHeroHovered] = useState(false)
-  const [hasHeroFocus, setHasHeroFocus] = useState(false)
   const heroMainRef = useRef(null)
-  const heroPointerStartRef = useRef(null)
-
-  useEffect(() => {
-    if (prefersReducedMotion || isHeroPaused || isHeroHovered || hasHeroFocus) {
-      return undefined
-    }
-
-    const timer = window.setTimeout(() => {
-      setHeroDirection(1)
-      setActiveHeroSlide((current) => (current + 1) % heroSlides.length)
-    }, 7200)
-
-    return () => window.clearTimeout(timer)
-  }, [
-    activeHeroSlide,
-    hasHeroFocus,
-    isHeroHovered,
-    isHeroPaused,
-    prefersReducedMotion,
-  ])
-
-  const handleHeroPointerDown = (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) {
-      return
-    }
-
-    heroPointerStartRef.current = {
-      pointerId: event.pointerId,
-      x: event.clientX,
-      y: event.clientY,
-    }
-    event.currentTarget.setPointerCapture(event.pointerId)
-  }
-
-  const handleHeroPointerUp = (event) => {
-    const pointerStart = heroPointerStartRef.current
-    heroPointerStartRef.current = null
-
-    if (!pointerStart || pointerStart.pointerId !== event.pointerId) {
-      return
-    }
-
-    const deltaX = event.clientX - pointerStart.x
-    const deltaY = event.clientY - pointerStart.y
-
-    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY)) {
-      return
-    }
-
-    const direction = deltaX < 0 ? 1 : -1
-    setHeroDirection(direction)
-    setIsHeroPaused(false)
-    setActiveHeroSlide(
-      (current) => (current + direction + heroSlides.length) % heroSlides.length,
-    )
-  }
-
-  useEffect(() => {
-    const nextSlide = heroSlides[(activeHeroSlide + 1) % heroSlides.length]
-    const preload = new window.Image()
-    preload.src = nextSlide.image
-  }, [activeHeroSlide])
 
   useEffect(() => {
     const heroMain = heroMainRef.current
@@ -383,7 +301,7 @@ function HomePage() {
     if (!heroMain || reduceMotion) return undefined
 
     const textElements = heroMain.querySelectorAll(
-      '.home-eyebrow--light, .home-hero__title .home-word, .home-hero__intro, .home-hero__actions',
+      '.home-hero__title .home-word, .home-hero__intro, .home-hero__actions',
     )
     const entrance = gsap.fromTo(
       textElements,
@@ -400,7 +318,7 @@ function HomePage() {
     )
 
     return () => entrance.kill()
-  }, [activeHeroSlide])
+  }, [])
 
   useEffect(() => {
     const root = pageRef.current
@@ -469,7 +387,7 @@ function HomePage() {
     const responsiveAnimations = gsap.matchMedia()
     responsiveAnimations.add('(min-width: 760px)', () => {
       const hero = root.querySelector('.home-hero')
-      const imageTrack = root.querySelector('.home-hero__slides')
+      const imageTrack = root.querySelector('.home-hero__media')
 
       gsap.to(imageTrack, {
         yPercent: 4,
@@ -498,47 +416,17 @@ function HomePage() {
       <section
         className="home-hero"
         aria-labelledby="home-hero-title"
-        onMouseEnter={() => setIsHeroHovered(true)}
-        onMouseLeave={() => setIsHeroHovered(false)}
-        onFocusCapture={() => setHasHeroFocus(true)}
-        onPointerDown={handleHeroPointerDown}
-        onPointerUp={handleHeroPointerUp}
-        onPointerCancel={() => {
-          heroPointerStartRef.current = null
-        }}
-        onBlurCapture={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) {
-            setHasHeroFocus(false)
-          }
-        }}
       >
-        <div className="home-hero__slides" aria-hidden="true">
-          <AnimatePresence initial={false} custom={heroDirection}>
-            <motion.div
-              className="home-hero__slide"
-              key={activeHeroSlide}
-              custom={heroDirection}
-              variants={heroSlideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{
-                duration: prefersReducedMotion ? 0 : 1.25,
-                ease: [0.22, 0.61, 0.36, 1],
-              }}
-            >
-              <ImageWithSkeleton
-                className="home-hero__image"
-                src={heroSlides[activeHeroSlide].image}
-                alt=""
-                fetchPriority={activeHeroSlide === 0 ? 'high' : 'auto'}
-                decoding="async"
-                loading={activeHeroSlide === 0 ? 'eager' : 'lazy'}
-                imageStyle={{ objectPosition: heroSlides[activeHeroSlide].position }}
-                frameClassName="image-loading-frame--fill"
-              />
-            </motion.div>
-          </AnimatePresence>
+        <div className="home-hero__media" aria-hidden="true">
+          <ImageWithSkeleton
+            className="home-hero__image ipama-hero-pan-mobile"
+            src={heroImage}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+            loading="eager"
+            frameClassName="image-loading-frame--fill"
+          />
         </div>
         <div className="home-hero__shade" aria-hidden="true" />
         <div
@@ -563,27 +451,29 @@ function HomePage() {
         </div>
 
         <div className="home-hero__content">
-          <div className="home-hero__masthead">
-            <span>Ikatan Pecinta Alam Gema</span>
-            <span>STIE Gema Widya Bangsa</span>
-          </div>
-
           <motion.div className="home-hero__main" ref={heroMainRef}>
-            <p className="home-eyebrow home-eyebrow--light">
-              Tangguh <i aria-hidden="true" /> Teguh <i aria-hidden="true" /> Tabah
+            <p className="home-eyebrow home-eyebrow--light home-hero__eyebrow">
+              UNIT KEGIATAN MAHASISWA
             </p>
             <h1 className="home-hero__title" id="home-hero-title">
-              <WordLine>Dari alam,</WordLine>
-              <WordLine className="home-hero__title-emphasis">untuk sesama.</WordLine>
+              <WordLine liquidGlass>IPAMA</WordLine>
             </h1>
+            <p className="home-hero__subtitle">IKATAN PECINTA ALAM GEMA</p>
             <p className="home-hero__intro">
-              Alam sebagai ruang jelajah. Kebersamaan sebagai awal pengabdian.
+              Penasaran dengan IPAMA? Yuk, kenali perjalanan, kegiatan, dan cerita
+              kami lebih dekat!
             </p>
             <div className="home-hero__actions">
-              <Link className="home-button home-button--gold" to="/tentang">
+              <Link
+                className="home-button home-button--gold ui-button ui-button--primary"
+                to="/tentang"
+              >
                 Tentang IPAMA <span aria-hidden="true">↗</span>
               </Link>
-              <Link className="home-hero__text-link" to="/pendaftaran">
+              <Link
+                className="home-hero__text-link ui-button ui-button--glass-dark ui-button--compact"
+                to="/pendaftaran"
+              >
                 Gabung bersama <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -609,7 +499,10 @@ function HomePage() {
                 Sebuah ruang untuk mengenal alam, bertumbuh, dan menumbuhkan
                 kepedulian.
               </p>
-              <Link className="home-underlined-link" to="/tentang">
+              <Link
+                className="home-underlined-link ui-button ui-button--glass-surface ui-button--compact"
+                to="/tentang"
+              >
                 Kenali organisasi <span aria-hidden="true">↗</span>
               </Link>
             </div>
@@ -700,8 +593,8 @@ function HomePage() {
           <figure className="home-fieldnotes__visual">
             <ImageWithSkeleton
               className="home-fieldnotes__photo home-image-reveal"
-              src={mountainForestPracticeDocumentation}
-              alt="Peserta Masa Bimbingan Gunung Hutan berjalan bersama di kawasan hutan."
+              src={treePlantingDocumentation}
+              alt="Anggota IPAMA berkumpul di area hutan dalam kegiatan penanaman pohon."
               loading="lazy"
               decoding="async"
               frameClassName="image-loading-frame--fill"
@@ -709,14 +602,16 @@ function HomePage() {
             <span className="ipama-photo-glow" aria-hidden="true" />
           </figure>
           <div className="home-fieldnotes__copy">
-            <SectionMarker index="04" label="DI LAPANGAN" light />
+            <SectionMarker index="04" label="PENANAMAN POHON" light />
             <div data-home-reveal>
-              <p className="home-eyebrow home-eyebrow--light">KEGIATAN LAPANGAN</p>
+              <p className="home-eyebrow home-eyebrow--light">MENJAGA KELESTARIAN ALAM</p>
               <h2 className="home-heading home-heading--light" id="home-fieldnotes-title">
-                Kegiatan dan Petualangan Kami
+                Menanam Harapan, Merawat Masa Depan
               </h2>
               <p className="home-fieldnotes__description">
-                Momen pembinaan dan perjalanan IPAMA di alam terbuka.
+                Bersama menanam pohon sebagai langkah nyata{' '}
+                <RoughUnderline duration={720}>menjaga lingkungan</RoughUnderline> dan merawat
+                alam untuk generasi mendatang.
               </p>
             </div>
           </div>
@@ -740,7 +635,10 @@ function HomePage() {
                 Ikatan Pecinta Alam Gema · STIE Gema Widya Bangsa
               </p>
             </div>
-            <Link className="home-button home-button--gold home-join__button" to="/pendaftaran">
+            <Link
+              className="home-button home-button--gold home-join__button ui-button ui-button--primary"
+              to="/pendaftaran"
+            >
               Gabung bersama <span aria-hidden="true">↗</span>
             </Link>
           </div>

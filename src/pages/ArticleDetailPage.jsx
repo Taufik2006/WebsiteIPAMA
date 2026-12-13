@@ -32,7 +32,10 @@ function ArticleNotFound() {
         Tautan mungkin tidak tersedia atau artikelnya belum ada di arsip. Silakan
         kembali ke daftar artikel.
       </p>
-      <Link className="article-detail__back-link" to="/artikel">
+      <Link
+        className="article-detail__back-link ui-button ui-button--glass-surface ui-button--compact"
+        to="/artikel"
+      >
         ← Kembali ke artikel
       </Link>
     </section>
@@ -70,14 +73,13 @@ function ArticleDetailPage() {
         >
           <p className="article-detail__eyebrow">
             <span>{article.category}</span>
-            <span aria-hidden="true">/</span>
-            <span>ARTIKEL CONTOH</span>
           </p>
           <h1>{article.title}</h1>
           <p className="article-detail__excerpt">{article.excerpt}</p>
           <p className="article-detail__notice">
-            Tulisan ini merupakan contoh materi edukatif, bukan berita atau
-            dokumentasi kegiatan resmi IPAMA.
+            Artikel ini menyajikan wawasan umum. Informasi untuk kegiatan
+            lapangan tetap perlu mengikuti arahan profesional dan peraturan
+            setempat.
           </p>
         </motion.header>
 
@@ -121,10 +123,15 @@ function ArticleDetailPage() {
           <aside className="article-detail__aside">
             <p className="article-detail__eyebrow">CATATAN EDITORIAL</p>
             <p>
-              Artikel contoh untuk informasi dan edukasi umum. Ikuti arahan
-              profesional serta peraturan setempat untuk kegiatan lapangan.
+              Artikel ini membahas pengetahuan umum. Ikuti arahan profesional
+              serta peraturan setempat untuk kegiatan lapangan.
             </p>
-            <Link to="/artikel">← Semua artikel</Link>
+            <Link
+              className="ui-button ui-button--glass-surface ui-button--compact"
+              to="/artikel"
+            >
+              ← Semua artikel
+            </Link>
           </aside>
           <article className="article-detail__body">
             <ArticleContent blocks={article.content} />
@@ -143,7 +150,12 @@ function ArticleDetailPage() {
                 <p className="article-detail__eyebrow">LANJUTKAN MEMBACA</p>
                 <h2 id="article-related-title">Artikel Lainnya</h2>
               </div>
-              <Link to="/artikel">Lihat semua <span aria-hidden="true">↗</span></Link>
+              <Link
+                className="ui-button ui-button--glass-surface ui-button--compact"
+                to="/artikel"
+              >
+                Lihat semua <span aria-hidden="true">↗</span>
+              </Link>
             </div>
             <div className={`article-related__grid articles-grid--${relatedArticles.length}`}>
               {relatedArticles.map((relatedArticle, index) => (

@@ -49,6 +49,7 @@ function MainLayout() {
     pathname === '/tentang' ||
     pathname === '/sejarah' ||
     pathname === '/galeri' ||
+    pathname.startsWith('/galeri/') ||
     pathname === '/artikel' ||
     pathname.startsWith('/artikel/') ||
     pathname === '/pendaftaran' ||

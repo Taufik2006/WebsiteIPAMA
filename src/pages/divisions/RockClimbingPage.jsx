@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
+import RoughUnderline from '../../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../../components/media/ImageWithSkeleton.jsx'
-import climbingTeamImage from '../../assets/documentation/rock-climbing/mabim-rc-group-activity.webp'
+import climbingTeamImage from '../../assets/division-heroes/rock-climbing-header.jpg'
 import climbingPhotoImage from '../../assets/documentation/rock-climbing/mabim-rc-climber.webp'
-import belayTrainingImage from '../../assets/documentation/rock-climbing/mabim-rc-belay-practice.webp'
+import climbingGalleryImage from '../../assets/documentation/rock-climbing/mabim-rc-20250517-102527.webp'
 import './RockClimbingPage.css'
 
 const activities = [
@@ -96,7 +97,7 @@ function RockClimbingPage() {
           transition={{ duration: 1.2, ease: [0.2, 0.65, 0.25, 1] }}
         >
           <ImageWithSkeleton
-            className="climb-hero__image"
+            className="climb-hero__image ipama-hero-pan-mobile"
             src={climbingTeamImage}
             alt="Peserta Masa Bimbingan Rock Climbing berfoto bersama di area latihan panjat."
             fetchPriority="high"
@@ -110,8 +111,7 @@ function RockClimbingPage() {
         <span className="ipama-photo-glow ipama-photo-glow--hero" aria-hidden="true" />
         <div className="climb-container climb-hero__inner">
           <div className="climb-hero__topline">
-            <span>IPAMA / DIVISI 02</span>
-            <span>PANJAT TEBING</span>
+            <span>IPAMA</span>
           </div>
 
           <motion.div
@@ -124,7 +124,6 @@ function RockClimbingPage() {
               ease: [0.2, 0.65, 0.25, 1],
             }}
           >
-            <p className="climb-eyebrow">DIVISI IPAMA</p>
             <h1 id="climb-hero-title">
               <span>Rock</span>
               <span>Climbing</span>
@@ -141,9 +140,11 @@ function RockClimbingPage() {
           </motion.div>
 
           <div className="climb-hero__foot">
-            <p>Tangguh, Teguh, Tabah.</p>
             <div>
-              <a className="climb-hero__scroll" href="#climb-introduction">
+              <a
+                className="climb-hero__scroll ui-button ui-button--glass-dark ui-button--compact"
+                href="#climb-introduction"
+              >
                 JELAJAHI HALAMAN <span aria-hidden="true">↓</span>
               </a>
             </div>
@@ -174,8 +175,8 @@ function RockClimbingPage() {
             <p>
               Melalui Divisi Rock Climbing, anggota IPAMA memiliki ruang untuk
               mempelajari keterampilan panjat tebing, membangun kepercayaan
-              diri, dan mengembangkan kerja sama dalam kegiatan di alam
-              terbuka.
+              diri, dan mengembangkan <RoughUnderline duration={660} variant={1}>kerja sama</RoughUnderline>
+              {' '}dalam kegiatan di alam terbuka.
             </p>
           </Reveal>
 
@@ -336,7 +337,10 @@ function RockClimbingPage() {
             <p>
               Lihat dokumentasi kegiatan Masa Bimbingan Rock Climbing IPAMA.
             </p>
-            <Link className="climb-text-link" to="/galeri">
+            <Link
+              className="climb-text-link ui-button ui-button--glass-dark ui-button--compact"
+              to="/galeri"
+            >
               Lihat Galeri Lengkap <span aria-hidden="true">↗</span>
             </Link>
           </Reveal>
@@ -348,8 +352,8 @@ function RockClimbingPage() {
           >
             <ImageWithSkeleton
               className="climb-gallery__photo"
-              src={belayTrainingImage}
-              alt="Peserta Masa Bimbingan Rock Climbing mengikuti latihan teknik panjat."
+              src={climbingGalleryImage}
+              alt="Peserta Masa Bimbingan Rock Climbing berlatih di area panjat dengan perlengkapan keselamatan."
               loading="lazy"
               decoding="async"
               frameClassName="image-loading-frame--fill"
@@ -394,11 +398,14 @@ function RockClimbingPage() {
             delay={0.12}
             reduceMotion={reduceMotion}
           >
-            <Link className="climb-button climb-button--gold" to="/tentang">
+            <Link
+              className="climb-button climb-button--gold ui-button ui-button--primary"
+              to="/tentang"
+            >
               Tentang IPAMA <span aria-hidden="true">↗</span>
             </Link>
             <Link
-              className="climb-button climb-button--outline"
+              className="climb-button climb-button--outline ui-button ui-button--glass-dark"
               to="/divisi/gunung-hutan"
             >
               Jelajahi Divisi Lain <span aria-hidden="true">↗</span>

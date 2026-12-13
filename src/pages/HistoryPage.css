@@ -25,6 +25,20 @@
   object-position: center 54%;
 }
 
+@media (min-width: 1000px) {
+  .history-hero__image {
+    object-position: center 100%;
+    transform: scale(1.1);
+    transform-origin: center bottom;
+  }
+}
+
+.ipama-hero-pan-mobile.history-hero__image {
+  --ipama-hero-pan-from-x: 30%;
+  --ipama-hero-pan-to-x: 68%;
+  --ipama-hero-pan-y: 54%;
+}
+
 .history-hero__shade {
   z-index: 1;
   background:
@@ -65,26 +79,6 @@
   width: min(100%, 66rem);
   margin-block: auto;
   padding-block: clamp(4rem, 8vw, 7rem);
-}
-
-.history-eyebrow {
-  margin: 0 0 1rem;
-  color: var(--brand-golden-yellow);
-  font-family: var(--font-mono);
-  font-size: var(--type-caption);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.history-hero h1 {
-  max-width: 67rem;
-  margin: 0;
-  color: var(--brand-natural-white);
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 8vw, 7.8rem);
-  font-weight: 500;
-  letter-spacing: -0.06em;
-  line-height: 0.88;
 }
 
 .history-hero__description {
@@ -692,10 +686,6 @@
   background: var(--brand-golden-yellow);
 }
 
-.history-button--gold:hover {
-  background: var(--brand-sage-green);
-}
-
 .history-button--outline {
   border-color: rgb(245 245 239 / 46%);
   color: var(--brand-natural-white);
@@ -708,6 +698,12 @@
 
 .history-page :where(a):focus-visible {
   outline-color: var(--brand-golden-yellow);
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  img.ipama-hero-pan-mobile.history-hero__image {
+    object-position: 54% var(--ipama-hero-pan-y, 50%);
+  }
 }
 
 @media (max-width: 900px) {
@@ -742,15 +738,6 @@
 
   .history-hero__topline {
     font-size: 0.53rem;
-  }
-
-  .history-hero__topline span:last-child {
-    text-align: right;
-  }
-
-  .history-hero h1 {
-    font-size: clamp(3.4rem, 11vw, 5.8rem);
-    line-height: 0.92;
   }
 
   .history-hero__description {
@@ -868,10 +855,6 @@
     gap: 0.7rem;
     font-size: 0.47rem;
     letter-spacing: 0.06em;
-  }
-
-  .history-hero h1 {
-    font-size: clamp(3.15rem, 12vw, 4.4rem);
   }
 
   .history-marker {

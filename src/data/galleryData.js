@@ -1,291 +1,173 @@
-import mountainForestTeamImage from '../assets/documentation/gunung-hutan/mabim-gh-team.webp'
-import mountainForestNavigationImage from '../assets/documentation/gunung-hutan/mabim-gh-navigation.webp'
-import mountainForestPracticeImage from '../assets/documentation/gunung-hutan/mabim-gh-field-practice.webp'
-import climbingTeamImage from '../assets/documentation/rock-climbing/mabim-rc-group-activity.webp'
-import climbingPhotoImage from '../assets/documentation/rock-climbing/mabim-rc-climber.webp'
-import climbingPracticeImage from '../assets/documentation/rock-climbing/mabim-rc-belay-practice.webp'
-import raftingTeamImage from '../assets/documentation/arung-jeram/mabim-orad-rafting.webp'
-import raftingBriefingImage from '../assets/documentation/arung-jeram/mabim-orad-riverside-briefing.webp'
-import raftingPaddlePracticeImage from '../assets/documentation/arung-jeram/mabim-orad-paddle-practice.webp'
-import diklatsarMapImage from '../assets/documentation/diklatsar/diklatsar-map-study.webp'
-import diklatsarTeamworkImage from '../assets/documentation/diklatsar/diklatsar-field-teamwork.webp'
-import pradiklatClassroomImage from '../assets/documentation/pradiklat/pradiklat-classroom.webp'
-import pradiklatBriefingImage from '../assets/documentation/pradiklat/pradiklat-field-briefing.webp'
-import plantingImage from '../assets/documentation/penanaman/penanaman-pohon-dokumentasi.webp'
-import diesNatalisMomentImage from '../assets/documentation/dies-natalis/dies-natalis-momen-acara.webp'
-import diesNatalisAudienceImage from '../assets/documentation/dies-natalis/dies-natalis-audiens.webp'
-import diesNatalisTeamImage from '../assets/documentation/dies-natalis/dies-natalis-kebersamaan.webp'
-import scarfCeremonyImage from '../assets/documentation/penyematan-syal/penyematan-syal-prosesi-01.webp'
-import scarfCommunityImage from '../assets/documentation/penyematan-syal/penyematan-syal-kebersamaan.webp'
-import scarfJourneyImage from '../assets/documentation/penyematan-syal/penyematan-syal-perjalanan.webp'
-import scarfForestImage from '../assets/documentation/penyematan-syal/penyematan-syal-di-hutan.webp'
-import recruitmentTeamImage from '../assets/documentation/open-recruitment/open-recruitment-group.webp'
-import recruitmentBriefingImage from '../assets/documentation/open-recruitment/open-recruitment-briefing.webp'
+import diesNatalis171401 from '../assets/documentation/dies-natalis/dies-natalis-171401.webp'
+import diesNatalis172125 from '../assets/documentation/dies-natalis/dies-natalis-172125.webp'
+import diesNatalis172744 from '../assets/documentation/dies-natalis/dies-natalis-172744.webp'
+import diesNatalis173534 from '../assets/documentation/dies-natalis/dies-natalis-173534.webp'
+import diesNatalis190829 from '../assets/documentation/dies-natalis/dies-natalis-190829.webp'
+import diesNatalis192248 from '../assets/documentation/dies-natalis/dies-natalis-192248.webp'
+import diesNatalis192807 from '../assets/documentation/dies-natalis/dies-natalis-192807.webp'
+import diklatsar090841 from '../assets/documentation/diklatsar/diklatsar-090841.webp'
+import diklatsar0670 from '../assets/documentation/diklatsar/diklatsar-0670.webp'
+import diklatsar0672 from '../assets/documentation/diklatsar/diklatsar-0672.webp'
+import diklatsar0675 from '../assets/documentation/diklatsar/diklatsar-0675.webp'
+import diklatsar0747 from '../assets/documentation/diklatsar/diklatsar-0747.webp'
+import mountainForest20250418075512 from '../assets/documentation/gunung-hutan/mabim-gh-20250418-075512.webp'
+import mountainForest20250418102523 from '../assets/documentation/gunung-hutan/mabim-gh-20250418-102523.webp'
+import mountainForest20250418104053 from '../assets/documentation/gunung-hutan/mabim-gh-20250418-104053.webp'
+import mountainForest20250418132853 from '../assets/documentation/gunung-hutan/mabim-gh-20250418-132853.webp'
+import mountainForest20250418153059 from '../assets/documentation/gunung-hutan/mabim-gh-20250418-153059.webp'
+import mountainForest20250419100201 from '../assets/documentation/gunung-hutan/mabim-gh-20250419-100201.webp'
+import mountainForest20250419151123 from '../assets/documentation/gunung-hutan/mabim-gh-20250419-151123.webp'
+import mountainForest20250420140447 from '../assets/documentation/gunung-hutan/mabim-gh-20250420-140447.webp'
+import mountainForest20250418105514 from '../assets/documentation/gunung-hutan/mabim-gh-20250418-105514.webp'
+import climbing20250511165742 from '../assets/documentation/rock-climbing/mabim-rc-20250511-165742.webp'
+import climbing20250516150209 from '../assets/documentation/rock-climbing/mabim-rc-20250516-150209.webp'
+import climbing20250517060148 from '../assets/documentation/rock-climbing/mabim-rc-20250517-060148.webp'
+import climbing20250517070903 from '../assets/documentation/rock-climbing/mabim-rc-20250517-070903.webp'
+import climbing20250517102527 from '../assets/documentation/rock-climbing/mabim-rc-20250517-102527.webp'
+import climbing20250517102535 from '../assets/documentation/rock-climbing/mabim-rc-20250517-102535.webp'
+import climbingWa0053 from '../assets/documentation/rock-climbing/mabim-rc-wa0053.webp'
+import climbingWa0105 from '../assets/documentation/rock-climbing/mabim-rc-wa0105.webp'
+import climbing0364 from '../assets/documentation/rock-climbing/mabim-rc-0364.webp'
+import climbing0464 from '../assets/documentation/rock-climbing/mabim-rc-0464.webp'
+import raftingWa0013 from '../assets/documentation/arung-jeram/mabim-orad-wa0013.webp'
+import raftingWa0036 from '../assets/documentation/arung-jeram/mabim-orad-wa0036.webp'
+import raftingWa0052 from '../assets/documentation/arung-jeram/mabim-orad-wa0052.webp'
+import raftingWa0056 from '../assets/documentation/arung-jeram/mabim-orad-wa0056.webp'
+import raftingWa0064 from '../assets/documentation/arung-jeram/mabim-orad-wa0064.webp'
+import raftingWa0086 from '../assets/documentation/arung-jeram/mabim-orad-wa0086.webp'
+import raftingWa0242 from '../assets/documentation/arung-jeram/mabim-orad-wa0242.webp'
+import raftingWa0339 from '../assets/documentation/arung-jeram/mabim-orad-wa0339.webp'
+import recruitment2638 from '../assets/documentation/open-recruitment/open-recruitment-2638.webp'
+import recruitment2640 from '../assets/documentation/open-recruitment/open-recruitment-2640.webp'
+import recruitment2663 from '../assets/documentation/open-recruitment/open-recruitment-2663.webp'
+import recruitment2695 from '../assets/documentation/open-recruitment/open-recruitment-2695.webp'
+import recruitment2702 from '../assets/documentation/open-recruitment/open-recruitment-2702.webp'
+import recruitment2703 from '../assets/documentation/open-recruitment/open-recruitment-2703.webp'
+import planting8910 from '../assets/documentation/penanaman/penanaman-pohon-8910.webp'
+import planting8913 from '../assets/documentation/penanaman/penanaman-pohon-8913.webp'
+import planting8916 from '../assets/documentation/penanaman/penanaman-pohon-8916.webp'
+import planting8917 from '../assets/documentation/penanaman/penanaman-pohon-8917.webp'
+import scarf1 from '../assets/documentation/penyematan-syal/penyematan-syal-1.webp'
+import scarf20260329141444 from '../assets/documentation/penyematan-syal/penyematan-syal-20260329-141444.webp'
+import scarf20260329154236 from '../assets/documentation/penyematan-syal/penyematan-syal-20260329-154236.webp'
+import scarf2536 from '../assets/documentation/penyematan-syal/penyematan-syal-2536.webp'
+import scarf2547 from '../assets/documentation/penyematan-syal/penyematan-syal-2547.webp'
+import scarf5759 from '../assets/documentation/penyematan-syal/penyematan-syal-5759.webp'
+import scarf5763 from '../assets/documentation/penyematan-syal/penyematan-syal-5763.webp'
+import scarf5814 from '../assets/documentation/penyematan-syal/penyematan-syal-5814.webp'
+import pradiklat20260728111313 from '../assets/documentation/pradiklat/pradiklat-20260728-111313.webp'
+import pradiklat20260728111659 from '../assets/documentation/pradiklat/pradiklat-20260728-111659.webp'
+import pradiklat20260728115006 from '../assets/documentation/pradiklat/pradiklat-20260728-115006.webp'
+import pradiklat20260728115007 from '../assets/documentation/pradiklat/pradiklat-20260728-115007-1.webp'
+import pradiklat20260728115021 from '../assets/documentation/pradiklat/pradiklat-20260728-115021.webp'
+import pradiklat20260731154426 from '../assets/documentation/pradiklat/pradiklat-20260731-154426.webp'
+import pradiklat20260731154428 from '../assets/documentation/pradiklat/pradiklat-20260731-154428.webp'
+import pradiklat20260731154429 from '../assets/documentation/pradiklat/pradiklat-20260731-154429.webp'
 
-export const galleryCategories = [
-  { id: 'all', label: 'Semua' },
-  { id: 'gunung-hutan', label: 'Gunung Hutan' },
-  { id: 'rock-climbing', label: 'Rock Climbing' },
-  { id: 'arung-jeram', label: 'Arung Jeram' },
-  { id: 'pendidikan-pelatihan', label: 'Pendidikan dan Pelatihan' },
-  { id: 'pengabdian-masyarakat', label: 'Pengabdian Masyarakat' },
-  { id: 'kebersamaan', label: 'Kebersamaan' },
-  { id: 'penyematan-syal', label: 'Penyematan Syal' },
-  { id: 'open-recruitment', label: 'Open Recruitment' },
-]
+function createAlbum(
+  slug,
+  title,
+  images,
+  coverImage = images[0],
+  coverPosition = 'center',
+) {
+  const photos = images.map((image, index) => ({
+    id: `${slug}-${index + 1}`,
+    alt: `${title}, foto ${index + 1}.`,
+    image,
+  }))
 
-export const galleryEntries = [
-  {
-    id: 'gunung-hutan-tim',
-    title: 'Tim Masa Bimbingan Gunung Hutan',
-    category: 'gunung-hutan',
-    categoryLabel: 'Gunung Hutan',
-    description: 'Peserta berfoto bersama di kawasan hutan.',
-    alt: 'Peserta Masa Bimbingan Gunung Hutan berfoto bersama di kawasan hutan.',
-    image: mountainForestTeamImage,
-    credit: 'Dokumentasi IPAMA · Masa Bimbingan Gunung Hutan',
-    creditUrl: null,
-  },
-  {
-    id: 'gunung-hutan-navigasi',
-    title: 'Belajar Navigasi di Lapangan',
-    category: 'gunung-hutan',
-    categoryLabel: 'Gunung Hutan',
-    description: 'Peserta belajar membaca peta bersama di alam terbuka.',
-    alt: 'Peserta Masa Bimbingan Gunung Hutan mempelajari peta di lapangan.',
-    image: mountainForestNavigationImage,
-    credit: 'Dokumentasi IPAMA · Masa Bimbingan Gunung Hutan',
-    creditUrl: null,
-  },
-  {
-    id: 'gunung-hutan-perjalanan',
-    title: 'Latihan di Medan Hutan',
-    category: 'gunung-hutan',
-    categoryLabel: 'Gunung Hutan',
-    description: 'Peserta berlatih bersama di area hutan.',
-    alt: 'Peserta Masa Bimbingan Gunung Hutan berlatih simulasi pertolongan di area hutan.',
-    image: mountainForestPracticeImage,
-    credit: 'Dokumentasi IPAMA · Masa Bimbingan Gunung Hutan',
-    creditUrl: null,
-  },
-  {
-    id: 'rock-climbing-tim',
-    title: 'Bersama di Area Panjat',
-    category: 'rock-climbing',
-    categoryLabel: 'Rock Climbing',
-    description: 'Peserta berfoto bersama di area latihan panjat tebing.',
-    alt: 'Peserta Masa Bimbingan Rock Climbing berkumpul bersama di area kegiatan.',
-    image: climbingTeamImage,
-    credit: 'Dokumentasi IPAMA · Masa Bimbingan Rock Climbing',
-    creditUrl: null,
-  },
-  {
-    id: 'rock-climbing-pemanjatan',
-    title: 'Latihan Pemanjatan',
-    category: 'rock-climbing',
-    categoryLabel: 'Rock Climbing',
-    description: 'Peserta memanjat tebing dengan perlengkapan pengaman.',
-    alt: 'Peserta Masa Bimbingan Rock Climbing memanjat tebing dengan tali pengaman.',
-    image: climbingPhotoImage,
-    credit: 'Dokumentasi IPAMA · Masa Bimbingan Rock Climbing',
-    creditUrl: null,
-  },
-  {
-    id: 'rock-climbing-peralatan',
-    title: 'Latihan Teknik Panjat',
-    category: 'rock-climbing',
-    categoryLabel: 'Rock Climbing',
-    description: 'Peserta berlatih teknik panjat di area kegiatan.',
-    alt: 'Peserta Masa Bimbingan Rock Climbing mengikuti latihan teknik panjat.',
-    image: climbingPracticeImage,
-    credit: 'Dokumentasi IPAMA · Masa Bimbingan Rock Climbing',
-    creditUrl: null,
-  },
-  {
-    id: 'arung-jeram-pengarungan',
-    title: 'Latihan Pengarungan',
-    category: 'arung-jeram',
-    categoryLabel: 'Arung Jeram',
-    description: 'Peserta Masa Bimbingan ORAD berlatih menggunakan perahu karet di sungai.',
-    alt: 'Peserta Masa Bimbingan ORAD berada di perahu karet saat latihan pengarungan.',
-    image: raftingTeamImage,
-    credit: 'Dokumentasi IPAMA · Masa Bimbingan ORAD',
-    creditUrl: null,
-  },
-  {
-    id: 'arung-jeram-pembekalan',
-    title: 'Pembekalan di Tepi Sungai',
-    category: 'arung-jeram',
-    categoryLabel: 'Arung Jeram',
-    description: 'Peserta mengikuti arahan sebelum kegiatan di sungai.',
-    alt: 'Peserta Masa Bimbingan ORAD berkumpul di tepi sungai dengan perlengkapan keselamatan.',
-    image: raftingBriefingImage,
-    credit: 'Dokumentasi IPAMA · Masa Bimbingan ORAD',
-    creditUrl: null,
-  },
-  {
-    id: 'arung-jeram-latihan-dayung',
-    title: 'Latihan Koordinasi Dayung',
-    category: 'arung-jeram',
-    categoryLabel: 'Arung Jeram',
-    description: 'Peserta berlatih gerakan dayung bersama.',
-    alt: 'Peserta Masa Bimbingan ORAD berlatih gerakan dayung bersama di tepi sungai.',
-    image: raftingPaddlePracticeImage,
-    credit: 'Dokumentasi IPAMA · Masa Bimbingan ORAD',
-    creditUrl: null,
-  },
-  {
-    id: 'diklatsar-peta',
-    title: 'Pembelajaran Peta DIKLATSAR',
-    category: 'pendidikan-pelatihan',
-    categoryLabel: 'Pendidikan dan Pelatihan',
-    description: 'Peserta DIKLATSAR mempelajari peta di alam terbuka.',
-    alt: 'Peserta DIKLATSAR IPAMA mempelajari peta di area berumput.',
-    image: diklatsarMapImage,
-    credit: 'Dokumentasi IPAMA · DIKLATSAR',
-    creditUrl: null,
-  },
-  {
-    id: 'diklatsar-kerja-sama-lapangan',
-    title: 'Kerja Sama di Lapangan',
-    category: 'pendidikan-pelatihan',
-    categoryLabel: 'Pendidikan dan Pelatihan',
-    description: 'Peserta DIKLATSAR berlatih bekerja bersama di area kegiatan.',
-    alt: 'Peserta DIKLATSAR IPAMA berlatih bekerja bersama di lapangan.',
-    image: diklatsarTeamworkImage,
-    credit: 'Dokumentasi IPAMA · DIKLATSAR',
-    creditUrl: null,
-  },
-  {
-    id: 'pradiklat-pembekalan',
-    title: 'Pembekalan PRADIKLATSAR',
-    category: 'pendidikan-pelatihan',
-    categoryLabel: 'Pendidikan dan Pelatihan',
-    description: 'Peserta mengikuti pembekalan di ruang kelas.',
-    alt: 'Peserta PRADIKLATSAR IPAMA mengikuti pembekalan di ruang kelas.',
-    image: pradiklatClassroomImage,
-    credit: 'Dokumentasi IPAMA · PRADIKLATSAR',
-    creditUrl: null,
-  },
-  {
-    id: 'pradiklat-arahan-lapangan',
-    title: 'Arahan di Area Kegiatan',
-    category: 'pendidikan-pelatihan',
-    categoryLabel: 'Pendidikan dan Pelatihan',
-    description: 'Peserta berkumpul mengikuti arahan di area luar ruang.',
-    alt: 'Peserta PRADIKLATSAR IPAMA berkumpul mengikuti arahan di luar ruang.',
-    image: pradiklatBriefingImage,
-    credit: 'Dokumentasi IPAMA · PRADIKLATSAR',
-    creditUrl: null,
-  },
-  {
-    id: 'penanaman-kegiatan',
-    title: 'Dokumentasi Penanaman Pohon',
-    category: 'pengabdian-masyarakat',
-    categoryLabel: 'Pengabdian Masyarakat',
-    description: 'Dokumentasi kegiatan Penanaman Pohon IPAMA.',
-    alt: 'Dokumentasi kegiatan Penanaman Pohon IPAMA di area terbuka.',
-    image: plantingImage,
-    credit: 'Dokumentasi IPAMA · Kegiatan Penanaman',
-    creditUrl: null,
-  },
-  {
-    id: 'dies-natalis-momen-acara',
-    title: 'Momen Acara Dies Natalis',
-    category: 'kebersamaan',
-    categoryLabel: 'Kebersamaan',
-    description: 'Dokumentasi momen acara Dies Natalis IPAMA.',
-    alt: 'Anggota IPAMA berada di area acara Dies Natalis dengan latar dokumentasi kegiatan.',
-    image: diesNatalisMomentImage,
-    credit: 'Dokumentasi IPAMA · Dies Natalis ke-4',
-    creditUrl: null,
-  },
-  {
-    id: 'dies-natalis-audiens',
-    title: 'Suasana Acara Dies Natalis',
-    category: 'kebersamaan',
-    categoryLabel: 'Kebersamaan',
-    description: 'Anggota mengikuti rangkaian acara Dies Natalis IPAMA.',
-    alt: 'Anggota IPAMA duduk mengikuti acara Dies Natalis.',
-    image: diesNatalisAudienceImage,
-    credit: 'Dokumentasi IPAMA · Dies Natalis ke-4',
-    creditUrl: null,
-  },
-  {
-    id: 'dies-natalis-kebersamaan',
-    title: 'Kebersamaan Anggota IPAMA',
-    category: 'kebersamaan',
-    categoryLabel: 'Kebersamaan',
-    description: 'Anggota berfoto bersama dalam dokumentasi Dies Natalis.',
-    alt: 'Anggota IPAMA berfoto bersama dengan bendera organisasi di acara Dies Natalis.',
-    image: diesNatalisTeamImage,
-    credit: 'Dokumentasi IPAMA · Dies Natalis ke-4',
-    creditUrl: null,
-  },
-  {
-    id: 'penyematan-syal-prosesi',
-    title: 'Prosesi Penyematan Syal',
-    category: 'penyematan-syal',
-    categoryLabel: 'Penyematan Syal',
-    description: 'Momen penyematan syal dalam dokumentasi kegiatan IPAMA.',
-    alt: 'Dokumentasi prosesi penyematan syal IPAMA di area kegiatan.',
-    image: scarfCeremonyImage,
-    credit: 'Dokumentasi IPAMA · Penyematan Syal',
-    creditUrl: null,
-  },
-  {
-    id: 'penyematan-syal-kebersamaan',
-    title: 'Kebersamaan di Alam Terbuka',
-    category: 'penyematan-syal',
-    categoryLabel: 'Penyematan Syal',
-    description: 'Anggota berkumpul dalam dokumentasi kegiatan penyematan syal.',
-    alt: 'Anggota IPAMA berkumpul di area hutan dalam dokumentasi penyematan syal.',
-    image: scarfCommunityImage,
-    credit: 'Dokumentasi IPAMA · Penyematan Syal',
-    creditUrl: null,
-  },
-  {
-    id: 'penyematan-syal-perjalanan',
-    title: 'Perjalanan Bersama',
-    category: 'penyematan-syal',
-    categoryLabel: 'Penyematan Syal',
-    description: 'Peserta berjalan bersama dalam dokumentasi kegiatan.',
-    alt: 'Peserta kegiatan Penyematan Syal berjalan bersama di jalur terbuka.',
-    image: scarfJourneyImage,
-    credit: 'Dokumentasi IPAMA · Penyematan Syal',
-    creditUrl: null,
-  },
-  {
-    id: 'penyematan-syal-di-hutan',
-    title: 'Momen di Kawasan Hutan',
-    category: 'penyematan-syal',
-    categoryLabel: 'Penyematan Syal',
-    description: 'Anggota berfoto bersama di kawasan hutan.',
-    alt: 'Anggota IPAMA berfoto bersama di area hutan dalam dokumentasi penyematan syal.',
-    image: scarfForestImage,
-    credit: 'Dokumentasi IPAMA · Penyematan Syal',
-    creditUrl: null,
-  },
-  {
-    id: 'open-recruitment-kebersamaan',
-    title: 'Kebersamaan Open Recruitment',
-    category: 'open-recruitment',
-    categoryLabel: 'Open Recruitment',
-    description: 'Peserta berfoto bersama dalam dokumentasi perekrutan IPAMA.',
-    alt: 'Peserta Open Recruitment IPAMA berfoto bersama di depan kampus.',
-    image: recruitmentTeamImage,
-    credit: 'Dokumentasi IPAMA · Open Recruitment',
-    creditUrl: null,
-  },
-  {
-    id: 'open-recruitment-pembekalan',
-    title: 'Sesi Bersama Peserta',
-    category: 'open-recruitment',
-    categoryLabel: 'Open Recruitment',
-    description: 'Peserta berkumpul dalam salah satu sesi kegiatan perekrutan.',
-    alt: 'Peserta Open Recruitment IPAMA berkumpul mengikuti sesi kegiatan.',
-    image: recruitmentBriefingImage,
-    credit: 'Dokumentasi IPAMA · Open Recruitment',
-    creditUrl: null,
-  },
+  return {
+    slug,
+    title,
+    coverImage,
+    coverPosition,
+    photos,
+  }
+}
+
+export const galleryAlbums = [
+  createAlbum('dies-natalis', 'Dies Natalis', [
+    diesNatalis171401,
+    diesNatalis172125,
+    diesNatalis172744,
+    diesNatalis173534,
+    diesNatalis190829,
+    diesNatalis192248,
+    diesNatalis192807,
+  ], diesNatalis172744),
+  createAlbum('diklatsar', 'Diklatsar', [
+    diklatsar090841,
+    diklatsar0670,
+    diklatsar0672,
+    diklatsar0675,
+    diklatsar0747,
+  ], diklatsar0670),
+  createAlbum('gunung-hutan', 'Gunung Hutan', [
+    mountainForest20250418075512,
+    mountainForest20250418102523,
+    mountainForest20250418104053,
+    mountainForest20250418132853,
+    mountainForest20250418153059,
+    mountainForest20250419100201,
+    mountainForest20250419151123,
+    mountainForest20250420140447,
+    mountainForest20250418105514,
+  ], mountainForest20250420140447),
+  createAlbum('rock-climbing', 'Rock Climbing', [
+    climbing20250511165742,
+    climbing20250516150209,
+    climbing20250517060148,
+    climbing20250517070903,
+    climbing20250517102527,
+    climbing20250517102535,
+    climbingWa0053,
+    climbingWa0105,
+    climbing0364,
+    climbing0464,
+  ], climbing0364),
+  createAlbum('arung-jeram', 'Arung Jeram / ORAD', [
+    raftingWa0013,
+    raftingWa0036,
+    raftingWa0052,
+    raftingWa0056,
+    raftingWa0064,
+    raftingWa0086,
+    raftingWa0242,
+    raftingWa0339,
+  ], raftingWa0052),
+  createAlbum('open-recruitment', 'Open Recruitment', [
+    recruitment2638,
+    recruitment2640,
+    recruitment2663,
+    recruitment2695,
+    recruitment2702,
+    recruitment2703,
+  ], recruitment2638, 'center 38%'),
+  createAlbum('penanaman', 'Penanaman Pohon', [
+    planting8910,
+    planting8913,
+    planting8916,
+    planting8917,
+  ], planting8913, 'center 42%'),
+  createAlbum('penyematan-syal', 'Penyematan Syal', [
+    scarf1,
+    scarf20260329141444,
+    scarf20260329154236,
+    scarf2536,
+    scarf2547,
+    scarf5759,
+    scarf5763,
+    scarf5814,
+  ], scarf20260329141444),
+  createAlbum('pradiklat', 'Pradiklatsar', [
+    pradiklat20260728111313,
+    pradiklat20260728111659,
+    pradiklat20260728115006,
+    pradiklat20260728115007,
+    pradiklat20260728115021,
+    pradiklat20260731154426,
+    pradiklat20260731154428,
+    pradiklat20260731154429,
+  ], pradiklat20260728115006),
 ]

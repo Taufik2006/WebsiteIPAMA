@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import ImageWithSkeleton from '../../components/media/ImageWithSkeleton.jsx'
-import raftingTeamImage from '../../assets/documentation/arung-jeram/mabim-orad-rafting.webp'
+import raftingTeamImage from '../../assets/division-heroes/arung-jeram-header.jpg'
 import raftingBriefingImage from '../../assets/documentation/arung-jeram/mabim-orad-riverside-briefing.webp'
 import raftingPaddlePracticeImage from '../../assets/documentation/arung-jeram/mabim-orad-paddle-practice.webp'
 import './RaftingPage.css'
@@ -94,7 +94,7 @@ function RaftingPage() {
           transition={{ duration: 1.2, ease: [0.2, 0.65, 0.25, 1] }}
         >
           <ImageWithSkeleton
-            className="rafting-hero__image"
+            className="rafting-hero__image ipama-hero-pan-mobile"
             src={raftingTeamImage}
             alt="Peserta Masa Bimbingan ORAD berada di perahu karet saat latihan pengarungan."
             fetchPriority="high"
@@ -109,8 +109,7 @@ function RaftingPage() {
 
         <div className="rafting-container rafting-hero__inner">
           <div className="rafting-hero__topline">
-            <span>IPAMA / DIVISI 03</span>
-            <span>ARUNG JERAM</span>
+            <span>IPAMA</span>
           </div>
 
           <motion.div
@@ -123,7 +122,6 @@ function RaftingPage() {
               ease: [0.2, 0.65, 0.25, 1],
             }}
           >
-            <p className="rafting-eyebrow">DIVISI IPAMA</p>
             <h1 id="rafting-hero-title">
               <span>ARUNG</span>
               <span>JERAM</span>
@@ -132,11 +130,14 @@ function RaftingPage() {
               Kegiatan dan pembelajaran arung jeram di IPAMA.
             </p>
             <div className="rafting-hero__actions">
-              <a className="rafting-button rafting-button--gold" href="#rafting-intro">
+              <a
+                className="rafting-button rafting-button--gold ui-button ui-button--primary"
+                href="#rafting-intro"
+              >
                 Jelajahi Divisi <span aria-hidden="true">↓</span>
               </a>
               <Link
-                className="rafting-button rafting-button--outline"
+                className="rafting-button rafting-button--outline ui-button ui-button--glass-dark"
                 to="/divisi/gunung-hutan"
               >
                 Lihat Divisi Lain <span aria-hidden="true">↗</span>
@@ -144,9 +145,6 @@ function RaftingPage() {
             </div>
           </motion.div>
 
-          <div className="rafting-hero__foot">
-            <p>Tangguh, Teguh, Tabah.</p>
-          </div>
         </div>
       </section>
 
@@ -339,7 +337,10 @@ function RaftingPage() {
               Beberapa momen pembelajaran Masa Bimbingan ORAD dalam arsip
               dokumentasi IPAMA.
             </p>
-            <Link className="rafting-text-link" to="/galeri">
+            <Link
+              className="rafting-text-link ui-button ui-button--glass-surface ui-button--compact"
+              to="/galeri"
+            >
               Lihat Galeri <span aria-hidden="true">↗</span>
             </Link>
           </Reveal>
@@ -394,13 +395,13 @@ function RaftingPage() {
             reduceMotion={reduceMotion}
           >
             <Link
-              className="rafting-button rafting-button--outline"
+              className="rafting-button rafting-button--outline ui-button ui-button--glass-dark"
               to="/divisi/rock-climbing"
             >
               Kenali Divisi Lain <span aria-hidden="true">↗</span>
             </Link>
             <Link
-              className="rafting-button rafting-button--gold"
+              className="rafting-button rafting-button--gold ui-button ui-button--primary"
               to="/pendaftaran"
             >
               Gabung Bersama IPAMA <span aria-hidden="true">↗</span>

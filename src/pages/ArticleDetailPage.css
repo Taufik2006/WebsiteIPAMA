@@ -93,10 +93,6 @@
   text-transform: uppercase;
 }
 
-.article-detail__eyebrow span:last-child {
-  color: #73796e;
-}
-
 .article-detail__header h1,
 .article-not-found h1 {
   margin: 1.25rem 0 0;

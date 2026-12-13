@@ -67,7 +67,6 @@
 }
 
 .rafting-hero__topline,
-.rafting-hero__foot,
 .rafting-marker {
   font-family: var(--font-mono);
   font-size: var(--type-caption);
@@ -165,10 +164,6 @@
   background: var(--brand-golden-yellow);
 }
 
-.rafting-button--gold:hover {
-  background: var(--brand-sage-green);
-}
-
 .rafting-button--outline {
   border-color: rgb(245 245 239 / 58%);
   color: var(--brand-natural-white);
@@ -177,24 +172,6 @@
 .rafting-button--outline:hover {
   border-color: var(--brand-golden-yellow);
   color: var(--brand-golden-yellow);
-}
-
-.rafting-hero__foot {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  color: rgb(245 245 239 / 76%);
-  font-size: 0.58rem;
-}
-
-.rafting-hero__foot > p {
-  margin: 0;
-  color: var(--brand-golden-yellow);
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .rafting-marker {
@@ -877,12 +854,6 @@
 
   .rafting-button {
     min-height: 3.35rem;
-  }
-
-  .rafting-hero__foot {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.4rem;
   }
 
   .rafting-intro h2 {

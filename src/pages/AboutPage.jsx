@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
+import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
-import heroImage from '../assets/documentation/gunung-hutan/mabim-gh-team.webp'
+import heroImage from '../assets/about-heroes/about-ipama-hero-dscf8880.jpg'
 import profileImage from '../assets/documentation/open-recruitment/open-recruitment-group.webp'
 import './AboutPage.css'
 
@@ -84,9 +85,9 @@ function AboutPage() {
     <div className="about-page">
       <section className="about-hero" aria-labelledby="about-title">
         <ImageWithSkeleton
-          className="about-hero__image"
+          className="about-hero__image ipama-hero-pan-mobile"
           src={heroImage}
-          alt="Peserta Masa Bimbingan Gunung Hutan berfoto bersama di kawasan hutan."
+          alt="Anggota IPAMA berfoto bersama dalam kegiatan serah terima jabatan dan laporan pertanggungjawaban."
           fetchPriority="high"
           decoding="async"
           loading="eager"
@@ -104,22 +105,22 @@ function AboutPage() {
             className="about-hero__topline"
             variants={aboutHeroItemVariants}
           >
-            <span>IPAMA / Profil organisasi</span>
+            <span>IPAMA</span>
             <span>STIE Gema Widya Bangsa</span>
           </motion.div>
           <motion.div
             className="about-hero__copy"
             variants={aboutHeroCopyVariants}
           >
-            <motion.p className="about-eyebrow" variants={aboutHeroItemVariants}>
-              Mengenal organisasi
-            </motion.p>
             <motion.h1
+              className="ipama-hero-title"
               id="about-title"
               variants={aboutHeroHeadlineVariants}
             >
               Tentang
-              <span>IPAMA</span>
+              <span className="ipama-hero-title__accent">
+                IPAMA
+              </span>
             </motion.h1>
             <motion.p
               className="about-hero__name"
@@ -138,10 +139,16 @@ function AboutPage() {
               className="about-hero__actions"
               variants={aboutHeroItemVariants}
             >
-              <a className="about-button about-button--gold" href="#profil-organisasi">
+              <a
+                className="about-button about-button--gold ui-button ui-button--primary"
+                href="#profil-organisasi"
+              >
                 Kenali IPAMA <span aria-hidden="true">↓</span>
               </a>
-              <Link className="about-text-link" to="/pendaftaran">
+              <Link
+                className="about-text-link ui-button ui-button--glass-dark ui-button--compact"
+                to="/pendaftaran"
+              >
                 Pendaftaran anggota <span aria-hidden="true">↗</span>
               </Link>
             </motion.div>
@@ -162,7 +169,9 @@ function AboutPage() {
             <p>
               IPAMA adalah organisasi mahasiswa pecinta alam dari STIE Gema
               Widya Bangsa. Organisasi ini berorientasi pada kecintaan terhadap
-              alam dan lingkungan serta pendidikan dan pengembangan kemampuan
+              {' '}
+              <RoughUnderline variant={1}>alam dan lingkungan</RoughUnderline> serta
+              pendidikan dan pengembangan kemampuan
               kepecintaalaman.
             </p>
             <p>
@@ -326,7 +335,10 @@ function AboutPage() {
               Pelajari informasi pendaftaran anggota melalui halaman resmi
               IPAMA.
             </p>
-            <Link className="about-button about-button--light" to="/pendaftaran">
+            <Link
+              className="about-button about-button--light ui-button ui-button--primary"
+              to="/pendaftaran"
+            >
               Lihat pendaftaran <span aria-hidden="true">↗</span>
             </Link>
           </Reveal>

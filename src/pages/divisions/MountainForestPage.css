@@ -87,15 +87,6 @@
   padding-block: clamp(4rem, 7vw, 6.25rem);
 }
 
-.mountain-eyebrow {
-  margin: 0 0 1rem;
-  color: var(--brand-golden-yellow);
-  font-family: var(--font-mono);
-  font-size: var(--type-caption);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 .mountain-hero h1 {
   margin: 0;
   color: var(--brand-natural-white);
@@ -130,19 +121,10 @@
 .mountain-hero__foot {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 1rem;
   color: var(--brand-natural-white);
   font-size: 0.58rem;
-}
-
-.mountain-hero__foot > p {
-  margin: 0;
-  color: var(--brand-golden-yellow);
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .mountain-hero__foot > div {
@@ -663,10 +645,6 @@
 .mountain-button--gold {
   color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
-}
-
-.mountain-button--gold:hover {
-  background: var(--brand-sage-green);
 }
 
 .mountain-button--outline {

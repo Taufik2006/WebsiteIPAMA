@@ -1,9 +1,9 @@
 import raftingImage from '../assets/documentation/arung-jeram/mabim-orad-rafting.webp'
-import diklatsarImage from '../assets/documentation/diklatsar/diklatsar-map-study.webp'
+import mountainForestNavigationImage from '../assets/documentation/gunung-hutan/mabim-gh-navigation.webp'
 import pradiklatImage from '../assets/documentation/pradiklat/pradiklat-field-briefing.webp'
 import climbingImage from '../assets/documentation/rock-climbing/mabim-rc-climber.webp'
 import plantingImage from '../assets/documentation/penanaman/penanaman-pohon-dokumentasi.webp'
-import diesNatalisImage from '../assets/documentation/dies-natalis/dies-natalis-kebersamaan.webp'
+import planting8910Image from '../assets/documentation/penanaman/penanaman-pohon-8910.webp'
 
 export const articleCategories = [
   { id: 'all', label: 'Semua kategori' },
@@ -26,12 +26,11 @@ export const articles = [
     relatedCategories: ['pendidikan-alam-bebas', 'tips-dan-pengetahuan'],
     excerpt:
       'Pendakian yang bertanggung jawab dimulai jauh sebelum langkah pertama di jalur: dengan persiapan, pemahaman risiko, dan sikap saling menjaga.',
-    image: diklatsarImage,
-    imageAlt: 'Peserta DIKLATSAR IPAMA mempelajari peta di alam terbuka.',
-    imageCredit: 'Dokumentasi IPAMA · DIKLATSAR',
+    image: mountainForestNavigationImage,
+    imageAlt: 'Peserta Masa Bimbingan Gunung Hutan mempelajari navigasi di alam terbuka.',
+    imageCredit: 'Dokumentasi IPAMA · Masa Bimbingan Gunung Hutan',
     imageCreditUrl: null,
     keywords: ['pendakian', 'gunung', 'persiapan', 'pemula', 'perjalanan'],
-    isSample: true,
     isFeatured: true,
     relatedSlugs: [
       'etika-alam-bebas-tanpa-meninggalkan-jejak',
@@ -70,7 +69,7 @@ export const articles = [
       },
       {
         type: 'paragraph',
-        text: 'Tulisan ini merupakan materi edukatif contoh, bukan panduan teknis untuk rute tertentu atau pengganti pendidikan dan pendampingan lapangan. Foto sampul berasal dari dokumentasi DIKLATSAR IPAMA.',
+        text: 'Informasi ini merupakan pengantar umum, bukan panduan untuk rute tertentu atau pengganti pendidikan dan pendampingan lapangan. Selalu rujuk sumber resmi dan pendamping yang kompeten.',
       },
     ],
   },
@@ -88,7 +87,6 @@ export const articles = [
     imageCredit: 'Dokumentasi IPAMA · PRADIKLATSAR',
     imageCreditUrl: null,
     keywords: ['etika', 'alam bebas', 'sampah', 'satwa', 'lingkungan'],
-    isSample: true,
     relatedSlugs: [
       'menjaga-lingkungan-melalui-konservasi',
       'peran-organisasi-pecinta-alam-dalam-pengabdian',
@@ -126,7 +124,7 @@ export const articles = [
       },
       {
         type: 'paragraph',
-        text: 'Prinsip-prinsip ini dapat disesuaikan dengan aturan setempat. Tulisan ini adalah contoh materi edukatif, bukan laporan kegiatan organisasi. Foto sampul berasal dari dokumentasi PRADIKLATSAR IPAMA.',
+        text: 'Terapkan prinsip-prinsip ini dengan mengikuti peraturan kawasan dan arahan pengelola setempat. Hormati masyarakat, satwa, dan lingkungan yang ditemui.',
       },
     ],
   },
@@ -144,7 +142,6 @@ export const articles = [
     imageCredit: 'Dokumentasi IPAMA · Masa Bimbingan Rock Climbing',
     imageCreditUrl: null,
     keywords: ['panjat tebing', 'rock climbing', 'keselamatan', 'pelatihan'],
-    isSample: true,
     relatedSlugs: [
       'mengenal-dasar-pendakian-untuk-pemula',
       'etika-alam-bebas-tanpa-meninggalkan-jejak',
@@ -200,7 +197,6 @@ export const articles = [
     imageCredit: 'Dokumentasi IPAMA · Masa Bimbingan ORAD',
     imageCreditUrl: null,
     keywords: ['arung jeram', 'sungai', 'kerja sama', 'keselamatan', 'tim'],
-    isSample: true,
     relatedSlugs: [
       'menjaga-keselamatan-panjat-tebing',
       'mengenal-dasar-pendakian-untuk-pemula',
@@ -238,7 +234,7 @@ export const articles = [
       },
       {
         type: 'paragraph',
-        text: 'Tulisan ini merupakan materi contoh dan tidak memberikan panduan teknis pengarungan.',
+        text: 'Informasi ini merupakan pengantar umum dan tidak menggantikan pengarahan keselamatan atau pelatihan bersama pemandu yang kompeten.',
       },
     ],
   },
@@ -256,7 +252,6 @@ export const articles = [
     imageCredit: 'Dokumentasi IPAMA · Kegiatan Penanaman',
     imageCreditUrl: null,
     keywords: ['konservasi', 'lingkungan', 'keanekaragaman hayati', 'masyarakat'],
-    isSample: true,
     relatedSlugs: [
       'peran-organisasi-pecinta-alam-dalam-pengabdian',
       'etika-alam-bebas-tanpa-meninggalkan-jejak',
@@ -294,7 +289,7 @@ export const articles = [
       },
       {
         type: 'paragraph',
-        text: 'Tulisan ini merupakan materi edukatif contoh dan tidak mengklaim rincian program konservasi tertentu. Foto sampul berasal dari arsip kegiatan Penanaman IPAMA.',
+        text: 'Keberhasilan upaya konservasi bergantung pada kondisi setempat, keterlibatan pihak terkait, dan tindak lanjut yang terukur.',
       },
     ],
   },
@@ -307,12 +302,11 @@ export const articles = [
     relatedCategories: ['lingkungan-konservasi', 'pendidikan-alam-bebas'],
     excerpt:
       'Organisasi pecinta alam dapat berkontribusi melalui pembelajaran dan kolaborasi yang berangkat dari kebutuhan masyarakat, bukan asumsi dari luar.',
-    image: diesNatalisImage,
-    imageAlt: 'Anggota IPAMA berfoto bersama dengan bendera organisasi di acara Dies Natalis.',
-    imageCredit: 'Dokumentasi IPAMA · Dies Natalis ke-4',
+    image: planting8910Image,
+    imageAlt: 'Anggota IPAMA mengikuti kegiatan penanaman pohon.',
+    imageCredit: 'Dokumentasi IPAMA · Penanaman Pohon',
     imageCreditUrl: null,
     keywords: ['pengabdian', 'masyarakat', 'kolaborasi', 'pendidikan', 'organisasi'],
-    isSample: true,
     relatedSlugs: [
       'menjaga-lingkungan-melalui-konservasi',
       'etika-alam-bebas-tanpa-meninggalkan-jejak',
@@ -350,7 +344,7 @@ export const articles = [
       },
       {
         type: 'paragraph',
-        text: 'Artikel ini merupakan materi contoh dan tidak mengklaim adanya program pengabdian tertentu. Foto sampul adalah dokumentasi acara Dies Natalis IPAMA ke-4.',
+        text: 'Setiap kegiatan pengabdian perlu dirancang bersama mitra dan dilaporkan sesuai dampak yang benar-benar terukur.',
       },
     ],
   },

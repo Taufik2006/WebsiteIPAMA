@@ -401,7 +401,7 @@ img {
   :root[data-theme='dark']
     .registration-page
     .registration-button--gold:is(:hover, :focus-visible) {
-    color: var(--color-text-primary);
+    color: var(--color-text-on-accent);
   }
 
   :root[data-theme='dark'] .scroll-compass__track {

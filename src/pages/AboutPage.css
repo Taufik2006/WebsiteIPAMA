@@ -22,7 +22,7 @@
 
 .about-hero__image {
   object-fit: cover;
-  object-position: center 54%;
+  object-position: center 68%;
 }
 
 .about-hero__shade {
@@ -68,7 +68,6 @@
   padding-block: clamp(4rem, 8vw, 7rem);
 }
 
-.about-eyebrow,
 .about-kicker {
   margin: 0;
   color: var(--brand-golden-yellow);
@@ -77,22 +76,6 @@
   letter-spacing: 0.14em;
   line-height: 1.6;
   text-transform: uppercase;
-}
-
-.about-hero h1 {
-  margin: 1rem 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(4.5rem, 11vw, 9.5rem);
-  font-weight: 500;
-  letter-spacing: -0.065em;
-  line-height: 0.78;
-}
-
-.about-hero h1 span {
-  display: block;
-  margin-top: 0.12em;
-  color: var(--brand-golden-yellow);
-  font-style: italic;
 }
 
 .about-hero__name {
@@ -151,10 +134,6 @@
 .about-button--gold {
   color: var(--color-text-primary);
   background: var(--brand-golden-yellow);
-}
-
-.about-button--gold:hover {
-  background: var(--brand-sage-green);
 }
 
 .about-text-link {
@@ -599,10 +578,6 @@
   background: var(--brand-golden-yellow);
 }
 
-.about-button--light:hover {
-  background: var(--brand-sage-green);
-}
-
 .about-page :where(a):focus-visible {
   outline-color: var(--brand-golden-yellow);
 }
@@ -634,6 +609,10 @@
     min-height: min(760px, max(620px, calc(100svh - 5rem)));
   }
 
+  .about-hero__image {
+    object-position: 50% center;
+  }
+
   .about-hero__inner {
     padding-inline: 1.25rem;
   }
@@ -645,10 +624,6 @@
 
   .about-hero__topline span:last-child {
     text-align: right;
-  }
-
-  .about-hero h1 {
-    font-size: clamp(4.2rem, 19vw, 7rem);
   }
 
   .about-hero__name {
@@ -775,10 +750,6 @@
     max-width: 100%;
     font-size: 0.47rem;
     letter-spacing: 0.06em;
-  }
-
-  .about-hero h1 {
-    font-size: clamp(3.8rem, 18vw, 4.2rem);
   }
 
   .about-hero__actions {

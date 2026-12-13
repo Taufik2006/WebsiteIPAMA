@@ -47,7 +47,7 @@ export const PUBLIC_PAGE_METADATA = {
   '/galeri': {
     title: 'Galeri IPAMA | Cerita Visual dari Alam',
     description:
-      'Jelajahi dokumentasi kegiatan IPAMA: pembinaan lapangan, panjat tebing, arung jeram, pendidikan, kebersamaan, dan pengabdian.',
+      'Jelajahi album dokumentasi kegiatan IPAMA berdasarkan kegiatan organisasi.',
     type: 'website',
   },
   '/artikel': {
@@ -101,6 +101,21 @@ export const PUBLIC_PAGE_METADATA = {
 }
 
 export function getPageMetadata(pathname) {
+  const albumSlug = pathname.match(/^\/galeri\/([^/]+)$/)?.[1]
+
+  if (albumSlug) {
+    const albumTitle = albumSlug
+      .split('-')
+      .map((word) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`)
+      .join(' ')
+
+    return {
+      title: `${albumTitle} | Galeri IPAMA`,
+      description: `Dokumentasi kegiatan ${albumTitle} IPAMA.`,
+      type: 'website',
+    }
+  }
+
   return (
     PUBLIC_PAGE_METADATA[pathname] ?? {
       title: 'Halaman tidak ditemukan | IPAMA',

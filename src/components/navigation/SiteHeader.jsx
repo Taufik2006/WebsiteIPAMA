@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { LayoutGroup } from 'motion/react'
+import { Link } from 'react-router-dom'
+import ActiveNavigationLink from './ActiveNavigationLink.jsx'
 import DivisionsDropdown from './DivisionsDropdown.jsx'
 import MobileNavigation from './MobileNavigation.jsx'
 import ipamaLogo from '../../assets/ipama-logo.png'
-import {
-  navigationLinkClass,
-  primaryNavigation,
-} from './navigationData.js'
+import { primaryNavigation } from './navigationData.js'
 import '../../styles/navigation.css'
 
 function SiteHeader() {
@@ -88,26 +87,33 @@ function SiteHeader() {
             </span>
           </Link>
 
-          <nav aria-label="Navigasi utama" className="desktop-navigation">
-            {primaryNavigation.slice(0, 4).map(({ to, label, end }) => (
-              <NavLink
-                className={navigationLinkClass}
-                end={end}
-                key={to}
-                to={to}
-              >
-                {label}
-              </NavLink>
-            ))}
-            <DivisionsDropdown />
-            {primaryNavigation.slice(4).map(({ to, label }) => (
-              <NavLink className={navigationLinkClass} key={to} to={to}>
-                {label}
-              </NavLink>
-            ))}
-          </nav>
+          <LayoutGroup id="desktop-primary-navigation">
+            <nav aria-label="Navigasi utama" className="desktop-navigation">
+              {primaryNavigation.slice(0, 4).map(({ to, label, end }) => (
+                <ActiveNavigationLink
+                  end={end}
+                  key={to}
+                  label={label}
+                  layoutId="active-bubble"
+                  to={to}
+                />
+              ))}
+              <DivisionsDropdown layoutId="active-bubble" />
+              {primaryNavigation.slice(4).map(({ to, label }) => (
+                <ActiveNavigationLink
+                  key={to}
+                  label={label}
+                  layoutId="active-bubble"
+                  to={to}
+                />
+              ))}
+            </nav>
+          </LayoutGroup>
 
-          <Link className="header-cta desktop-cta" to="/pendaftaran">
+          <Link
+            className="header-cta desktop-cta ui-button ui-button--primary"
+            to="/pendaftaran"
+          >
             Gabung Bersama
             <span aria-hidden="true">↗</span>
           </Link>

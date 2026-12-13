@@ -14,6 +14,9 @@ const RockClimbingPage = lazy(
 )
 const RaftingPage = lazy(() => import('./pages/divisions/RaftingPage.jsx'))
 const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'))
+const GalleryAlbumPage = lazy(
+  () => import('./pages/GalleryAlbumPage.jsx'),
+)
 const ArticlesPage = lazy(() => import('./pages/ArticlesPage.jsx'))
 const ArticleDetailPage = lazy(
   () => import('./pages/ArticleDetailPage.jsx'),
@@ -39,6 +42,7 @@ function App() {
         />
         <Route path="divisi/arung-jeram" element={<RaftingPage />} />
         <Route path="galeri" element={<GalleryPage />} />
+        <Route path="galeri/:albumSlug" element={<GalleryAlbumPage />} />
         <Route path="artikel" element={<ArticlesPage />} />
         <Route path="artikel/:slug" element={<ArticleDetailPage />} />
         <Route path="pendaftaran" element={<RegistrationPage />} />

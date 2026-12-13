@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
-import heroImage from '../assets/documentation/dies-natalis/dies-natalis-audiens.webp'
+import heroImage from '../assets/organization-heroes/ipama-organization-header.jpg'
 import OrganizationMemberCard from '../components/organization/OrganizationMemberCard.jsx'
 import OrganizationProfileModal from '../components/organization/OrganizationProfileModal.jsx'
 import {
@@ -157,8 +157,8 @@ function OrganizationPage() {
     <div className="organization-page">
       <section aria-labelledby="organization-title" className="organization-hero">
         <ImageWithSkeleton
-          alt="Anggota IPAMA mengikuti acara Dies Natalis ke-4."
-          className="organization-hero__image"
+          alt="Anggota IPAMA berfoto bersama di kawasan hutan."
+          className="organization-hero__image ipama-hero-pan-mobile"
           decoding="async"
           fetchPriority="high"
           loading="eager"
@@ -184,9 +184,11 @@ function OrganizationPage() {
               ease: [0.2, 0.65, 0.25, 1],
             }}
           >
-            <p className="organization-eyebrow">STRUKTUR ORGANISASI</p>
-            <h1 id="organization-title">
-              Struktur Kepengurusan IPAMA
+            <h1 className="ipama-hero-title" id="organization-title">
+              Struktur Kepengurusan
+              <span className="ipama-hero-title__accent">
+                IPAMA
+              </span>
             </h1>
             <p className="organization-hero__description">
               Kepengurusan IPAMA adalah tim yang mengelola, mengembangkan, dan
@@ -211,6 +213,7 @@ function OrganizationPage() {
           <div className="organization-nav__links">
             {sectionLinks.map((section) => (
               <a
+                className="ui-button ui-button--glass-surface ui-button--compact"
                 href={`#${section.id}`}
                 key={section.id}
                 onClick={navigateToSection}
@@ -360,13 +363,13 @@ function OrganizationPage() {
           </div>
           <div className="organization-closing__actions">
             <Link
-              className="organization-button organization-button--gold"
+              className="organization-button organization-button--gold ui-button ui-button--primary"
               to="/sejarah"
             >
               Pelajari sejarah IPAMA <span aria-hidden="true">↗</span>
             </Link>
             <Link
-              className="organization-button organization-button--outline"
+              className="organization-button organization-button--outline ui-button ui-button--glass-dark"
               to="/divisi/gunung-hutan"
             >
               Kenali divisi kami <span aria-hidden="true">↗</span>

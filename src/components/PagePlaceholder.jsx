@@ -21,7 +21,6 @@ function PagePlaceholder({
   return (
     <section className="page-placeholder section-wrap">
       <div className="section-index">
-        <span>IPAMA / Informasi</span>
         <span className="index-line" />
       </div>
       <div className="page-placeholder-copy">
@@ -30,7 +29,11 @@ function PagePlaceholder({
       </div>
       <nav className="placeholder-navigation" aria-label="Navigasi halaman">
         {pageLinks.map(([to, label]) => (
-          <Link key={to} to={to}>
+          <Link
+            className="ui-button ui-button--glass-surface ui-button--compact"
+            key={to}
+            to={to}
+          >
             {label}
           </Link>
         ))}

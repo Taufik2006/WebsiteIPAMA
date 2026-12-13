@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
+import RoughUnderline from '../../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../../components/media/ImageWithSkeleton.jsx'
-import mountainForestTeamImage from '../../assets/documentation/gunung-hutan/mabim-gh-team.webp'
+import mountainForestTeamImage from '../../assets/division-heroes/gunung-hutan-header.jpg'
 import mountainForestTrailImage from '../../assets/documentation/gunung-hutan/mabim-gh-field-practice.webp'
 import mountainForestMapImage from '../../assets/documentation/gunung-hutan/mabim-gh-navigation.webp'
 import './MountainForestPage.css'
@@ -82,7 +83,7 @@ function MountainForestPage() {
         aria-labelledby="mountain-hero-title"
       >
         <ImageWithSkeleton
-          className="mountain-hero__image"
+          className="mountain-hero__image ipama-hero-pan-mobile"
           src={mountainForestTeamImage}
           alt="Peserta Masa Bimbingan Gunung Hutan berfoto bersama di kawasan hutan."
           fetchPriority="high"
@@ -96,8 +97,7 @@ function MountainForestPage() {
 
         <div className="mountain-container mountain-hero__inner">
           <div className="mountain-hero__topline">
-            <span>IPAMA / DIVISI 01</span>
-            <span>GUNUNG HUTAN</span>
+            <span>IPAMA</span>
           </div>
 
           <motion.div
@@ -106,7 +106,6 @@ function MountainForestPage() {
             animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.2, 0.65, 0.25, 1] }}
           >
-            <p className="mountain-eyebrow">DIVISI IPAMA</p>
             <h1 id="mountain-hero-title">
               Gunung <em>Hutan</em>
             </h1>
@@ -121,9 +120,11 @@ function MountainForestPage() {
           </motion.div>
 
           <div className="mountain-hero__foot">
-            <p>Tangguh, Teguh, Tabah.</p>
             <div>
-              <a className="mountain-hero__scroll" href="#mountain-intro">
+              <a
+                className="mountain-hero__scroll ui-button ui-button--glass-dark ui-button--compact"
+                href="#mountain-intro"
+              >
                 JELAJAHI HALAMAN <span aria-hidden="true">↓</span>
               </a>
             </div>
@@ -150,8 +151,9 @@ function MountainForestPage() {
             </p>
             <p>
               Setiap perjalanan bukan hanya tentang mencapai tujuan, tetapi
-              juga tentang memahami kondisi alam, menjaga keselamatan, bekerja
-              sama, serta bertanggung jawab terhadap lingkungan yang
+              juga tentang <RoughUnderline>memahami kondisi alam</RoughUnderline>,
+              {' '}menjaga keselamatan, bekerja sama, serta bertanggung jawab
+              terhadap lingkungan yang
               dijelajahi.
             </p>
           </Reveal>
@@ -275,7 +277,10 @@ function MountainForestPage() {
             <p>
               Lihat dokumentasi kegiatan Divisi Gunung Hutan IPAMA.
             </p>
-            <Link className="mountain-text-link" to="/galeri">
+            <Link
+              className="mountain-text-link ui-button ui-button--glass-surface ui-button--compact"
+              to="/galeri"
+            >
               Lihat Galeri Lengkap <span aria-hidden="true">↗</span>
             </Link>
           </Reveal>
@@ -333,13 +338,13 @@ function MountainForestPage() {
             reduceMotion={reduceMotion}
           >
             <Link
-              className="mountain-button mountain-button--gold"
+              className="mountain-button mountain-button--gold ui-button ui-button--primary"
               to="/tentang"
             >
               Tentang IPAMA <span aria-hidden="true">↗</span>
             </Link>
             <Link
-              className="mountain-button mountain-button--outline"
+              className="mountain-button mountain-button--outline ui-button ui-button--glass-dark"
               to="/divisi/rock-climbing"
             >
               Jelajahi Divisi Lain <span aria-hidden="true">↗</span>

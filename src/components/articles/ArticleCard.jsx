@@ -35,7 +35,6 @@ function ArticleCard({ article, index = 0 }) {
         <span className="article-card__content">
           <span className="article-card__meta">
             <span>{article.category}</span>
-            {article.isSample && <span>ARTIKEL CONTOH</span>}
           </span>
           {article.isIllustration && (
             <span className="article-card__illustration-note">
