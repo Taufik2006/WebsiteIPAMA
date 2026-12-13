@@ -858,12 +858,12 @@
 .organization-profile-dialog__content {
   display: grid;
   grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 1.28fr);
-  gap: clamp(1.25rem, 4vw, 3rem);
+  gap: clamp(1.25rem, 3vw, 2rem);
 }
 
 .organization-portrait--modal {
-  min-height: 19rem;
-  aspect-ratio: 0.86 / 1;
+  min-height: 0;
+  aspect-ratio: 3 / 4;
 }
 
 .organization-portrait--modal .organization-portrait__figure {
@@ -1176,13 +1176,12 @@
 
   .organization-profile-dialog__content {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+    gap: 1.25rem;
   }
 
   .organization-portrait--modal {
-    width: min(100%, 13rem);
-    min-height: 0;
-    aspect-ratio: 1.55 / 1;
+    width: min(100%, 11rem);
+    justify-self: center;
   }
 
   .organization-profile-dialog__details h2 {

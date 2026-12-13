@@ -5,6 +5,9 @@ import dwiPortrait from '../assets/documentation/pengurus/dwi-maharani.webp'
 import raisyaPortrait from '../assets/documentation/pengurus/raisya-septiani-r.webp'
 import salwaPortrait from '../assets/documentation/pengurus/salwa-auliya-k.webp'
 import ririsPortrait from '../assets/documentation/pengurus/riris-nuraisyah.webp'
+import diniPortrait from '../assets/documentation/pengurus/dini-dwi-handayani.jpg'
+import elsyaPortrait from '../assets/documentation/pengurus/elsya-bilqisty.jpg'
+import taufikPortrait from '../assets/documentation/pengurus/taufik-supriatna.jpg'
 
 export const advisor = {
   id: 'advisor',
@@ -36,6 +39,8 @@ export const executiveTeam = [
     role: 'Bendahara I',
     unit: 'Pengurus Inti',
     memberNumber: 'I-037-HAS',
+    image: diniPortrait,
+    imageAlt: 'Foto Dini Dwi Handayani dalam seragam kepengurusan IPAMA.',
   },
 ]
 
@@ -52,6 +57,8 @@ export const organizationDivisions = [
         name: 'Elsya Bilqisty',
         role: 'DANLAT',
         memberNumber: 'I-038-HAS',
+        image: elsyaPortrait,
+        imageAlt: 'Foto Elsya Bilqisty dalam seragam kepengurusan IPAMA.',
       },
       {
         id: 'education',
@@ -154,6 +161,8 @@ export const organizationDivisions = [
         name: 'Taufik Supriatna',
         role: 'DANHUMEDIA',
         memberNumber: 'I-046-HAS',
+        image: taufikPortrait,
+        imageAlt: 'Foto Taufik Supriatna dalam seragam kepengurusan IPAMA.',
       },
       {
         id: 'public-relations-1',

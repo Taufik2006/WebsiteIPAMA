@@ -5,7 +5,7 @@ import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import identityImage from '../assets/documentation/dies-natalis/dies-natalis-kebersamaan.webp'
+import identityImage from '../assets/home/ipama-logo-documentation.png'
 import heroImage from '../assets/home/ipama-hero-group.jpg'
 import mountainForestDocumentation from '../assets/documentation/gunung-hutan/mabim-gh-team.webp'
 import treePlantingDocumentation from '../assets/documentation/penanaman/penanaman-pohon-home-9129.webp'
@@ -510,7 +510,7 @@ function HomePage() {
               <ImageWithSkeleton
                 className="home-intro__photo home-image-reveal"
                 src={identityImage}
-                alt="Anggota IPAMA berfoto bersama dengan bendera organisasi di acara Dies Natalis."
+                alt="Logo Ikatan Pecinta Alam Gema (IPAMA)."
                 loading="lazy"
                 decoding="async"
                 frameClassName="image-loading-frame--fill"

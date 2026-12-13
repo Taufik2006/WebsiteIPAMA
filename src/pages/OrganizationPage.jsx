@@ -200,8 +200,6 @@ function OrganizationPage() {
             <p className="organization-hero__count">
               <span>{String(managementMemberCount).padStart(2, '0')}</span>
               <span>Pengurus</span>
-              <span aria-hidden="true">/</span>
-              <span>05 Divisi</span>
             </p>
           </div>
         </div>
