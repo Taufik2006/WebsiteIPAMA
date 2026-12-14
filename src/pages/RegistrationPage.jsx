@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
+import PageContent from '../components/PageContent.jsx'
+import usePublishedPage from '../hooks/usePublishedPage.js'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import RoughUnderline from '../components/RoughUnderline.jsx'
 import educationImage from '../assets/documentation/open-recruitment/open-recruitment-group.webp'
@@ -186,6 +188,7 @@ function BenefitIcon({ name }) {
 }
 
 function RegistrationPage() {
+  const { page: cmsPage } = usePublishedPage('pendaftaran')
   const [openQuestion, setOpenQuestion] = useState(0)
   const reduceMotion = useReducedMotion()
   const revealTransition = reduceMotion
@@ -206,16 +209,19 @@ function RegistrationPage() {
             transition={revealTransition}
           >
             <h1 id="registration-hero-title">
-              Yuk,
-              <br />
-              <em>Bergabung</em>
-              <br />
-              dengan IPAMA!
+              {cmsPage?.title || (
+                <>
+                  Yuk,
+                  <br />
+                  <em>Bergabung</em>
+                  <br />
+                  dengan IPAMA!
+                </>
+              )}
             </h1>
             <p className="registration-hero__description">
-              Bukan sekadar tentang perjalanan ke alam bebas, tetapi juga tentang
-              proses belajar, membangun keberanian, mempererat persaudaraan, dan
-              tumbuh bersama.
+              {cmsPage?.description ||
+                'Bukan sekadar tentang perjalanan ke alam bebas, tetapi juga tentang proses belajar, membangun keberanian, mempererat persaudaraan, dan tumbuh bersama.'}
             </p>
             <div className="registration-hero__actions">
               <RegistrationLink className="registration-button registration-button--gold ui-button ui-button--primary">
@@ -285,11 +291,19 @@ function RegistrationPage() {
             <h2 id="registration-benefits-title">
               Manfaat Bergabung dengan IPAMA
             </h2>
-            <p className="registration-benefits__intro">
-              Kepecintaalaman membuka ruang untuk belajar,{' '}
-              <RoughUnderline duration={740} variant={1}>bekerja sama</RoughUnderline>, dan{' '}
-              memberi perhatian lebih pada alam serta sesama.
-            </p>
+            <PageContent
+              page={cmsPage}
+              paragraphClassName="registration-benefits__intro"
+              fallback={
+                <p className="registration-benefits__intro">
+                  Kepecintaalaman membuka ruang untuk belajar,{' '}
+                  <RoughUnderline duration={740} variant={1}>
+                    bekerja sama
+                  </RoughUnderline>
+                  , dan memberi perhatian lebih pada alam serta sesama.
+                </p>
+              }
+            />
             <div className="registration-benefits__list">
               {benefits.map((benefit, index) => (
                 <motion.article

@@ -1,0 +1,226 @@
+.admin-pages__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-pages__heading {
+  align-items: end;
+}
+
+.admin-pages__status-static {
+  display: inline-flex;
+  min-height: 1.7rem;
+  align-items: center;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  color: var(--admin-muted);
+  background: #eef0f4;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.admin-page-form__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.admin-page-form__main,
+.admin-page-form__sidebar {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-page-form__main,
+.admin-page-form__sidebar > section {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--admin-line);
+  border-radius: 0.9rem;
+  background: var(--admin-surface);
+  box-shadow: 0 0.75rem 2rem rgb(24 27 68 / 4%);
+}
+
+.admin-page-form__field {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--admin-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.admin-page-form__field input,
+.admin-page-form__field textarea,
+.admin-page-form__field select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--admin-line);
+  border-radius: 0.6rem;
+  outline: none;
+  color: var(--admin-ink);
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+.admin-page-form__field select {
+  min-height: 2.8rem;
+}
+
+.admin-page-form__field input {
+  min-height: 2.8rem;
+}
+
+.admin-page-form__field input:focus-visible,
+.admin-page-form__field textarea:focus-visible,
+.admin-page-form__field select:focus-visible {
+  border-color: var(--admin-navy);
+  box-shadow: 0 0 0 3px rgb(25 25 111 / 12%);
+}
+
+.admin-page-form__field input:disabled {
+  color: var(--admin-muted);
+  background: #f5f6fa;
+}
+
+.admin-page-form__field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.admin-page-form__slug {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--admin-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.admin-page-form__slug > span {
+  flex: 0 0 auto;
+}
+
+.admin-page-form__hint {
+  color: var(--admin-muted);
+  font-size: 0.68rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.admin-page-form__content {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--admin-line);
+}
+
+.admin-page-form__section-heading h2,
+.admin-page-form__preview h2 {
+  margin: 0;
+  color: var(--admin-navy);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.admin-page-form__section-heading p,
+.admin-page-form__preview p {
+  margin: 0.45rem 0 0;
+  color: var(--admin-muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.admin-page-form__paragraphs {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.admin-page-form__paragraph {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--admin-line);
+  border-radius: 0.7rem;
+}
+
+.admin-page-form__paragraph legend {
+  padding: 0 0.35rem;
+  color: var(--admin-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+
+.admin-page-form__remove,
+.admin-page-form__add {
+  width: fit-content;
+  padding: 0.4rem 0.55rem;
+  border: 0;
+  color: var(--admin-navy);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.admin-page-form__remove {
+  color: #a53d3d;
+}
+
+.admin-page-form__remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.admin-page-form__add {
+  justify-self: start;
+  padding: 0.65rem 0.8rem;
+  border: 1px dashed var(--admin-line);
+  border-radius: 0.55rem;
+}
+
+.admin-page-form__preview p:first-of-type {
+  overflow-wrap: anywhere;
+  color: var(--admin-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.admin-page-form__actions {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.admin-page-form__actions .admin-login__submit,
+.admin-page-form__actions .admin-login__secondary {
+  width: 100%;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .admin-page-form__form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-page-form__sidebar {
+    grid-row: 1;
+  }
+
+  .admin-page-form__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-page-form__actions .admin-articles__error {
+    grid-column: 1 / -1;
+  }
+
+  .admin-page-form__actions .admin-login__submit {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import BotanicalCornerDecorations from '../../components/BotanicalCornerDecorations.jsx'
+import PageContent from '../../components/PageContent.jsx'
+import usePublishedPage from '../../hooks/usePublishedPage.js'
 import ImageWithSkeleton from '../../components/media/ImageWithSkeleton.jsx'
 import raftingTeamImage from '../../assets/division-heroes/arung-jeram-header.jpg'
 import raftingBriefingImage from '../../assets/documentation/arung-jeram/mabim-orad-riverside-briefing.webp'
@@ -83,6 +85,7 @@ function Reveal({ children, className = '', delay = 0, reduceMotion }) {
 }
 
 function RaftingPage() {
+  const { page: cmsPage } = usePublishedPage('arung-jeram')
   const reduceMotion = useReducedMotion()
 
   return (
@@ -124,11 +127,15 @@ function RaftingPage() {
             }}
           >
             <h1 id="rafting-hero-title">
-              <span>ARUNG</span>
-              <span>JERAM</span>
+              {cmsPage?.title || (
+                <>
+                  <span>ARUNG</span>
+                  <span>JERAM</span>
+                </>
+              )}
             </h1>
             <p className="rafting-hero__subtitle">
-              Kegiatan dan pembelajaran arung jeram di IPAMA.
+              {cmsPage?.description || 'Kegiatan dan pembelajaran arung jeram di IPAMA.'}
             </p>
             <div className="rafting-hero__actions">
               <a
@@ -161,18 +168,26 @@ function RaftingPage() {
             <h2 id="rafting-intro-title">
             Tentang Divisi Arung Jeram
             </h2>
-            <p>
-              Arung jeram merupakan kegiatan pengarungan sungai menggunakan
-              perahu karet dengan memanfaatkan aliran dan karakter arus sungai.
-              Kegiatan ini membutuhkan kerja sama tim, komunikasi, kesiapan
-              fisik, serta pemahaman terhadap keselamatan selama pengarungan.
-            </p>
-            <p>
-              Melalui divisi Arung Jeram, anggota dapat mengenal lingkungan
-              sungai, memahami karakter kegiatan pengarungan, dan
-              mengembangkan sikap disiplin, tanggung jawab, serta kepedulian
-              terhadap kelestarian alam.
-            </p>
+            <PageContent
+              page={cmsPage}
+              fallback={
+                <>
+                  <p>
+                    Arung jeram merupakan kegiatan pengarungan sungai
+                    menggunakan perahu karet dengan memanfaatkan aliran dan
+                    karakter arus sungai. Kegiatan ini membutuhkan kerja sama
+                    tim, komunikasi, kesiapan fisik, serta pemahaman terhadap
+                    keselamatan selama pengarungan.
+                  </p>
+                  <p>
+                    Melalui divisi Arung Jeram, anggota dapat mengenal
+                    lingkungan sungai, memahami karakter kegiatan pengarungan,
+                    dan mengembangkan sikap disiplin, tanggung jawab, serta
+                    kepedulian terhadap kelestarian alam.
+                  </p>
+                </>
+              }
+            />
           </Reveal>
 
           <Reveal

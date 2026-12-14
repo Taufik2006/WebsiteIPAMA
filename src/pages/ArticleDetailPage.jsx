@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom'
 import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
 import ArticleCard from '../components/articles/ArticleCard.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
-import { articles } from '../data/articlesData.js'
+import PageMetadata from '../components/seo/PageMetadata.jsx'
+import usePublishedArticles from '../hooks/usePublishedArticles.js'
 import './ArticleDetailPage.css'
 
 function ArticleContent({ blocks }) {
@@ -24,7 +25,7 @@ function ArticleContent({ blocks }) {
   })
 }
 
-function ArticleNotFound() {
+function ArticleNotFound({ error }) {
   return (
     <section aria-labelledby="article-not-found-title" className="article-not-found botanical-corner-surface">
       <BotanicalCornerDecorations />
@@ -34,6 +35,12 @@ function ArticleNotFound() {
         Tautan mungkin tidak tersedia atau artikelnya belum ada di arsip. Silakan
         kembali ke daftar artikel.
       </p>
+      {error && (
+        <p className="article-detail__notice" role="status">
+          Artikel CMS tidak dapat dimuat saat ini. Silakan coba beberapa saat
+          lagi.
+        </p>
+      )}
       <Link
         className="article-detail__back-link ui-button ui-button--glass-surface ui-button--compact"
         to="/artikel"
@@ -46,10 +53,24 @@ function ArticleNotFound() {
 
 function ArticleDetailPage() {
   const { slug } = useParams()
+  const { articles, loading, error } = usePublishedArticles()
   const article = articles.find((entry) => entry.slug === slug)
   const reduceMotion = useReducedMotion()
 
-  if (!article) return <ArticleNotFound />
+  if (loading) {
+    return (
+      <section
+        aria-live="polite"
+        className="article-not-found botanical-corner-surface"
+      >
+        <BotanicalCornerDecorations />
+        <p className="article-detail__eyebrow">ARSIP ARTIKEL</p>
+        <h1>Memuat artikel…</h1>
+      </section>
+    )
+  }
+
+  if (!article) return <ArticleNotFound error={error} />
 
   const relatedArticles = (article.relatedSlugs ?? [])
     .map((relatedSlug) => articles.find((entry) => entry.slug === relatedSlug))
@@ -58,6 +79,19 @@ function ArticleDetailPage() {
 
   return (
     <div className="article-detail">
+      {article.isCmsArticle && (
+        <PageMetadata
+          metadata={{
+            title: article.seoTitle || `${article.title} | IPAMA`,
+            description:
+              article.seoDescription ||
+              article.excerpt ||
+              'Artikel dan wawasan dari Ikatan Pecinta Alam Gema.',
+            type: 'article',
+          }}
+          pathname={`/artikel/${article.slug}`}
+        />
+      )}
       <div className="article-detail__container">
         <nav aria-label="Breadcrumb" className="article-detail__breadcrumb">
           <ol>
@@ -173,6 +207,12 @@ function ArticleDetailPage() {
             </div>
           </div>
         </section>
+      )}
+      {error && (
+        <p className="article-detail__notice" role="status">
+          Artikel CMS tidak dapat dimuat saat ini. Menampilkan arsip artikel
+          lokal yang tersedia.
+        </p>
       )}
     </div>
   )

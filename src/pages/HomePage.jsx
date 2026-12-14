@@ -6,8 +6,10 @@ import {
   useReducedMotion,
 } from 'motion/react'
 import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
+import PageContent from '../components/PageContent.jsx'
 import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
+import usePublishedPage from '../hooks/usePublishedPage.js'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import identityImage from '../assets/home/ipama-logo-documentation.png'
@@ -292,6 +294,7 @@ function DivisionLink({ division, prefersReducedMotion }) {
 }
 
 function HomePage() {
+  const { page: cmsPage } = usePublishedPage('home')
   const pageRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
   const [fallingLeaves] = useState(createFallingLeaves)
@@ -485,12 +488,12 @@ function HomePage() {
               UNIT KEGIATAN MAHASISWA
             </p>
             <h1 className="home-hero__title" id="home-hero-title">
-              <WordLine liquidGlass>IPAMA</WordLine>
+              <WordLine liquidGlass>{cmsPage?.title || 'IPAMA'}</WordLine>
             </h1>
             <p className="home-hero__subtitle">IKATAN PECINTA ALAM GEMA</p>
             <p className="home-hero__intro">
-              Penasaran dengan IPAMA? Yuk, kenali perjalanan, kegiatan, dan cerita
-              kami lebih dekat!
+              {cmsPage?.description ||
+                'Penasaran dengan IPAMA? Yuk, kenali perjalanan, kegiatan, dan cerita kami lebih dekat!'}
             </p>
             <div className="home-hero__actions">
               <Link
@@ -524,11 +527,17 @@ function HomePage() {
                 <WordLine>Yuk, Kenalan</WordLine>
                 <WordLine className="home-heading__serif">dengan IPAMA!</WordLine>
               </h2>
-              <p className="home-intro__description">
-                IPAMA adalah Ikatan Pecinta Alam Gema dari STIE Gema Widya Bangsa.
-                Sebuah ruang untuk mengenal alam, bertumbuh, dan menumbuhkan
-                kepedulian.
-              </p>
+              <PageContent
+                page={cmsPage}
+                paragraphClassName="home-intro__description"
+                fallback={
+                  <p className="home-intro__description">
+                    IPAMA adalah Ikatan Pecinta Alam Gema dari STIE Gema Widya
+                    Bangsa. Sebuah ruang untuk mengenal alam, bertumbuh, dan
+                    menumbuhkan kepedulian.
+                  </p>
+                }
+              />
               <Link
                 className="home-underlined-link ui-button ui-button--glass-surface ui-button--compact"
                 to="/tentang"

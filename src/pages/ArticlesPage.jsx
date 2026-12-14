@@ -6,11 +6,9 @@ import ArticleCard from '../components/articles/ArticleCard.jsx'
 import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import {
-  articleCategories,
   articleMatchesCategory,
-  articles,
-  featuredArticle,
 } from '../data/articlesData.js'
+import usePublishedArticles from '../hooks/usePublishedArticles.js'
 import heroImage from '../assets/documentation/pradiklat/pradiklat-classroom.webp'
 import './ArticlesPage.css'
 
@@ -18,7 +16,16 @@ function ArticlesPage() {
   const [activeCategory, setActiveCategory] = useState('all')
   const [searchQuery, setSearchQuery] = useState('')
   const reduceMotion = useReducedMotion()
+  const {
+    articles,
+    categories,
+    loading,
+    error: articlesError,
+  } = usePublishedArticles()
   const normalizedQuery = searchQuery.trim().toLocaleLowerCase('id')
+  const currentFeaturedArticle = loading
+    ? null
+    : articles.find((article) => article.isFeatured) ?? null
 
   const filteredArticles = useMemo(
     () =>
@@ -35,13 +42,17 @@ function ArticlesPage() {
 
         return matchesCategory && (!normalizedQuery || searchableText.includes(normalizedQuery))
       }),
-    [activeCategory, normalizedQuery],
+    [activeCategory, articles, normalizedQuery],
   )
 
   const showFeatured =
-    activeCategory === 'all' && normalizedQuery.length === 0 && featuredArticle
+    activeCategory === 'all' &&
+    normalizedQuery.length === 0 &&
+    currentFeaturedArticle
   const visibleArticles = showFeatured
-    ? filteredArticles.filter((article) => article.slug !== featuredArticle.slug)
+    ? filteredArticles.filter(
+        (article) => article.slug !== currentFeaturedArticle.slug,
+      )
     : filteredArticles
 
   return (
@@ -119,17 +130,17 @@ function ArticlesPage() {
           <BotanicalCornerDecorations />
           <div className="articles-container articles-featured__inner">
             <Link
-              aria-label={`Baca artikel pilihan: ${featuredArticle.title}`}
+              aria-label={`Baca artikel pilihan: ${currentFeaturedArticle.title}`}
               className="articles-featured__image-link"
-              to={`/artikel/${featuredArticle.slug}`}
+              to={`/artikel/${currentFeaturedArticle.slug}`}
             >
               <span className="articles-featured__image-wrap">
                 <ImageWithSkeleton
-                  alt={featuredArticle.imageAlt}
+                  alt={currentFeaturedArticle.imageAlt}
                   className="articles-featured__image"
                   decoding="async"
                   loading="lazy"
-                  src={featuredArticle.image}
+                  src={currentFeaturedArticle.image}
                   frameClassName="image-loading-frame--fill"
                 />
               </span>
@@ -141,35 +152,35 @@ function ArticlesPage() {
                 <span aria-hidden="true" className="articles-kicker__line" />
                 <span>ARTIKEL PILIHAN</span>
               </p>
-              <p className="articles-featured__category">{featuredArticle.category}</p>
-              <h2 id="articles-featured-title">{featuredArticle.title}</h2>
-              {featuredArticle.isIllustration && (
+              <p className="articles-featured__category">{currentFeaturedArticle.category}</p>
+              <h2 id="articles-featured-title">{currentFeaturedArticle.title}</h2>
+              {currentFeaturedArticle.isIllustration && (
                 <p className="articles-featured__illustration-note">
                   Foto ilustrasi
                 </p>
               )}
-              <p className="articles-featured__excerpt">{featuredArticle.excerpt}</p>
+              <p className="articles-featured__excerpt">{currentFeaturedArticle.excerpt}</p>
               <p className="articles-featured__notice">
-                Wawasan umum · Foto sampul: {featuredArticle.imageCredit}.
+                Wawasan umum · Foto sampul: {currentFeaturedArticle.imageCredit}.
               </p>
               <Link
                 className="articles-text-link ui-button ui-button--glass-surface ui-button--compact"
-                to={`/artikel/${featuredArticle.slug}`}
+                to={`/artikel/${currentFeaturedArticle.slug}`}
               >
                 Baca artikel <span aria-hidden="true">↗</span>
               </Link>
-              {featuredArticle.imageCreditUrl ? (
+              {currentFeaturedArticle.imageCreditUrl ? (
                 <a
                   className="articles-featured__credit"
-                  href={featuredArticle.imageCreditUrl}
+                  href={currentFeaturedArticle.imageCreditUrl}
                   rel="noreferrer"
                   target="_blank"
                 >
-                  {featuredArticle.imageCredit}
+                  {currentFeaturedArticle.imageCredit}
                 </a>
               ) : (
                 <span className="articles-featured__credit">
-                  {featuredArticle.imageCredit}
+                  {currentFeaturedArticle.imageCredit}
                 </span>
               )}
             </div>
@@ -201,94 +212,109 @@ function ArticlesPage() {
             </p>
           </div>
 
-          <div className="articles-toolbar">
-            <div
-              aria-label="Filter artikel berdasarkan kategori"
-              className="articles-filters"
-              role="group"
-            >
-              {articleCategories.map((category) => {
-                const count =
-                  category.id === 'all'
-                    ? articles.length
-                    : articles.filter((article) =>
-                        articleMatchesCategory(article, category.id),
-                      ).length
-
-                return (
-                  <button
-                    aria-pressed={activeCategory === category.id}
-                    className={`articles-filter ui-button ui-button--filter ui-button--glass-surface${activeCategory === category.id ? ' is-active' : ''}`}
-                    key={category.id}
-                    onClick={() => setActiveCategory(category.id)}
-                    type="button"
-                  >
-                    {category.label}
-                    <span>{String(count).padStart(2, '0')}</span>
-                  </button>
-                )
-              })}
-            </div>
-
-            <label className="articles-search">
-              <span aria-hidden="true" className="articles-search__icon">⌕</span>
-              <span className="visually-hidden">Cari artikel</span>
-              <input
-                onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Cari artikel..."
-                type="search"
-                value={searchQuery}
-              />
-              {searchQuery && (
-                <button
-                  aria-label="Hapus pencarian"
-                  className="articles-search__clear"
-                  onClick={() => setSearchQuery('')}
-                  type="button"
-                >
-                  ×
-                </button>
-              )}
-            </label>
-          </div>
-
-          <p aria-live="polite" className="articles-results">
-            Menampilkan <strong>{visibleArticles.length}</strong> artikel
-            {normalizedQuery && <> untuk “{searchQuery.trim()}”</>}
-          </p>
-
-          {visibleArticles.length > 0 ? (
-            <div className={`articles-grid articles-grid--${visibleArticles.length}`}>
-              {visibleArticles.map((article, index) => (
-                <ArticleCard article={article} index={index} key={article.id} />
-              ))}
-            </div>
+          {loading ? (
+            <p aria-live="polite" className="articles-results">
+              Memuat artikel…
+            </p>
           ) : (
-            <div className="articles-empty">
-              <span aria-hidden="true" className="articles-empty__number">00</span>
-              <div>
-                <p className="articles-kicker">
-                  <span>ARSIP</span>
-                  <span aria-hidden="true" className="articles-kicker__line" />
-                  <span>BELUM DITEMUKAN</span>
+            <>
+              {articlesError && (
+                <p className="articles-archive__intro" role="status">
+                  Artikel CMS tidak dapat dimuat saat ini. Menampilkan arsip
+                  artikel lokal yang tersedia.
                 </p>
-                <h3>Belum ada artikel yang cocok.</h3>
-                <p>
-                  Coba kata kunci lain atau tampilkan kembali seluruh artikel yang
-                  tersedia.
-                </p>
-                <button
-                  className="articles-empty__reset ui-button ui-button--glass-surface ui-button--compact"
-                  onClick={() => {
-                    setActiveCategory('all')
-                    setSearchQuery('')
-                  }}
-                  type="button"
+              )}
+
+              <div className="articles-toolbar">
+                <div
+                  aria-label="Filter artikel berdasarkan kategori"
+                  className="articles-filters"
+                  role="group"
                 >
-                  Tampilkan semua artikel <span aria-hidden="true">↗</span>
-                </button>
+                  {categories.map((category) => {
+                    const count =
+                      category.id === 'all'
+                        ? articles.length
+                        : articles.filter((article) =>
+                            articleMatchesCategory(article, category.id),
+                          ).length
+
+                    return (
+                      <button
+                        aria-pressed={activeCategory === category.id}
+                        className={`articles-filter ui-button ui-button--filter ui-button--glass-surface${activeCategory === category.id ? ' is-active' : ''}`}
+                        key={category.id}
+                        onClick={() => setActiveCategory(category.id)}
+                        type="button"
+                      >
+                        {category.label}
+                        <span>{String(count).padStart(2, '0')}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+
+                <label className="articles-search">
+                  <span aria-hidden="true" className="articles-search__icon">⌕</span>
+                  <span className="visually-hidden">Cari artikel</span>
+                  <input
+                    onChange={(event) => setSearchQuery(event.target.value)}
+                    placeholder="Cari artikel..."
+                    type="search"
+                    value={searchQuery}
+                  />
+                  {searchQuery && (
+                    <button
+                      aria-label="Hapus pencarian"
+                      className="articles-search__clear"
+                      onClick={() => setSearchQuery('')}
+                      type="button"
+                    >
+                      ×
+                    </button>
+                  )}
+                </label>
               </div>
-            </div>
+
+              <p aria-live="polite" className="articles-results">
+                Menampilkan <strong>{visibleArticles.length}</strong> artikel
+                {normalizedQuery && <> untuk “{searchQuery.trim()}”</>}
+              </p>
+
+              {visibleArticles.length > 0 ? (
+                <div className={`articles-grid articles-grid--${visibleArticles.length}`}>
+                  {visibleArticles.map((article, index) => (
+                    <ArticleCard article={article} index={index} key={article.id} />
+                  ))}
+                </div>
+              ) : (
+                <div className="articles-empty">
+                  <span aria-hidden="true" className="articles-empty__number">00</span>
+                  <div>
+                    <p className="articles-kicker">
+                      <span>ARSIP</span>
+                      <span aria-hidden="true" className="articles-kicker__line" />
+                      <span>BELUM DITEMUKAN</span>
+                    </p>
+                    <h3>Belum ada artikel yang cocok.</h3>
+                    <p>
+                      Coba kata kunci lain atau tampilkan kembali seluruh artikel
+                      yang tersedia.
+                    </p>
+                    <button
+                      className="articles-empty__reset ui-button ui-button--glass-surface ui-button--compact"
+                      onClick={() => {
+                        setActiveCategory('all')
+                        setSearchQuery('')
+                      }}
+                      type="button"
+                    >
+                      Tampilkan semua artikel <span aria-hidden="true">↗</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>

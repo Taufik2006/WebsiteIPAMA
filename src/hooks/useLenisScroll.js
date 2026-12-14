@@ -1,9 +1,4 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
-
-gsap.registerPlugin(ScrollTrigger)
 
 function useLenisScroll() {
   const lenisRef = useRef(null)
@@ -16,6 +11,11 @@ function useLenisScroll() {
     let updateLenis = null
     let updateScrollTrigger = null
     let scrollLocked = false
+    let disposed = false
+    let gsap = null
+    let ScrollTrigger = null
+    let Lenis = null
+    let dependenciesPromise = null
 
     const stopLenis = () => {
       if (!lenis) return
@@ -52,20 +52,46 @@ function useLenisScroll() {
       if (scrollLocked) lenis.stop()
     }
 
+    const loadDependencies = () => {
+      if (!dependenciesPromise) {
+        dependenciesPromise = Promise.all([
+          import('gsap'),
+          import('gsap/ScrollTrigger'),
+          import('lenis'),
+        ]).then(([gsapModule, scrollTriggerModule, lenisModule]) => {
+          if (disposed) return
+
+          gsap = gsapModule.default
+          ScrollTrigger = scrollTriggerModule.ScrollTrigger
+          Lenis = lenisModule.default
+          gsap.registerPlugin(ScrollTrigger)
+        })
+      }
+
+      return dependenciesPromise
+    }
+
     window.addEventListener('ipama:scroll-lock', handleScrollLock)
 
     const syncMotionPreference = () => {
       if (motionPreference.matches) {
         stopLenis()
       } else {
-        startLenis()
+        loadDependencies()
+          .then(() => {
+            if (!disposed && !motionPreference.matches) startLenis()
+          })
+          .catch((error) => {
+            console.error('Gagal memuat dependensi smooth scroll IPAMA.', error)
+          })
       }
     }
 
-    syncMotionPreference()
+    if (!motionPreference.matches) syncMotionPreference()
     motionPreference.addEventListener('change', syncMotionPreference)
 
     return () => {
+      disposed = true
       motionPreference.removeEventListener('change', syncMotionPreference)
       window.removeEventListener('ipama:scroll-lock', handleScrollLock)
       stopLenis()

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import BotanicalCornerDecorations from '../../components/BotanicalCornerDecorations.jsx'
+import PageContent from '../../components/PageContent.jsx'
+import usePublishedPage from '../../hooks/usePublishedPage.js'
 import RoughUnderline from '../../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../../components/media/ImageWithSkeleton.jsx'
 import climbingTeamImage from '../../assets/division-heroes/rock-climbing-header.jpg'
@@ -86,6 +88,7 @@ function Reveal({ children, className = '', delay = 0, reduceMotion }) {
 }
 
 function RockClimbingPage() {
+  const { page: cmsPage } = usePublishedPage('rock-climbing')
   const reduceMotion = useReducedMotion()
 
   return (
@@ -126,17 +129,19 @@ function RockClimbingPage() {
             }}
           >
             <h1 id="climb-hero-title">
-              <span>Rock</span>
-              <span>Climbing</span>
+              {cmsPage?.title || (
+                <>
+                  <span>Rock</span>
+                  <span>Climbing</span>
+                </>
+              )}
             </h1>
             <p className="climb-hero__subheading">
               Kegiatan panjat tebing IPAMA.
             </p>
             <p className="climb-hero__description">
-              Rock Climbing merupakan ruang bagi anggota IPAMA untuk mengenal
-              dan mengembangkan keterampilan panjat tebing melalui pembelajaran
-              teknik, penguasaan peralatan, kerja sama, serta kesadaran terhadap
-              keselamatan.
+              {cmsPage?.description ||
+                'Rock Climbing merupakan ruang bagi anggota IPAMA untuk mengenal dan mengembangkan keterampilan panjat tebing melalui pembelajaran teknik, penguasaan peralatan, kerja sama, serta kesadaran terhadap keselamatan.'}
             </p>
           </motion.div>
 
@@ -168,18 +173,28 @@ function RockClimbingPage() {
             <h2 id="climb-introduction-title">
               Tentang Divisi Rock Climbing
             </h2>
-            <p>
-              Panjat tebing merupakan aktivitas yang memadukan kekuatan fisik,
-              teknik, konsentrasi, dan pengambilan keputusan. Setiap gerakan
-              membutuhkan perencanaan serta pemahaman terhadap kondisi medan
-              dan keselamatan.
-            </p>
-            <p>
-              Melalui Divisi Rock Climbing, anggota IPAMA memiliki ruang untuk
-              mempelajari keterampilan panjat tebing, membangun kepercayaan
-              diri, dan mengembangkan <RoughUnderline duration={660} variant={1}>kerja sama</RoughUnderline>
-              {' '}dalam kegiatan di alam terbuka.
-            </p>
+            <PageContent
+              page={cmsPage}
+              fallback={
+                <>
+                  <p>
+                    Panjat tebing merupakan aktivitas yang memadukan kekuatan
+                    fisik, teknik, konsentrasi, dan pengambilan keputusan.
+                    Setiap gerakan membutuhkan perencanaan serta pemahaman
+                    terhadap kondisi medan dan keselamatan.
+                  </p>
+                  <p>
+                    Melalui Divisi Rock Climbing, anggota IPAMA memiliki ruang
+                    untuk mempelajari keterampilan panjat tebing, membangun
+                    kepercayaan diri, dan mengembangkan{' '}
+                    <RoughUnderline duration={660} variant={1}>
+                      kerja sama
+                    </RoughUnderline>{' '}
+                    dalam kegiatan di alam terbuka.
+                  </p>
+                </>
+              }
+            />
           </Reveal>
 
           <Reveal

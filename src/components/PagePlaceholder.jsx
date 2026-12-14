@@ -18,6 +18,7 @@ const pageLinks = [
 function PagePlaceholder({
   title,
   description = 'Konten halaman ini akan ditambahkan setelah informasi resmi IPAMA tersedia.',
+  children,
 }) {
   return (
     <section className="page-placeholder section-wrap botanical-corner-surface">
@@ -28,6 +29,7 @@ function PagePlaceholder({
       <div className="page-placeholder-copy">
         <h1 className="page-placeholder-title">{title}</h1>
         <p>{description}</p>
+        {children}
       </div>
       <nav className="placeholder-navigation" aria-label="Navigasi halaman">
         {pageLinks.map(([to, label]) => (

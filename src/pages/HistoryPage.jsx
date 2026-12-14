@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
+import PageContent from '../components/PageContent.jsx'
 import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
+import usePublishedPage from '../hooks/usePublishedPage.js'
 import heroImage from '../assets/history-heroes/ipama-history-header.jpg'
 import journeyImage from '../assets/documentation/diklatsar/diklatsar-field-teamwork.webp'
 import './HistoryPage.css'
@@ -276,6 +278,7 @@ function HistoryEvent({ phase, index, reduceMotion }) {
 }
 
 function HistoryPage() {
+  const { page: cmsPage } = usePublishedPage('sejarah')
   const reduceMotion = useReducedMotion()
 
   return (
@@ -302,13 +305,16 @@ function HistoryPage() {
             transition={{ duration: 0.8, ease: [0.2, 0.65, 0.25, 1] }}
           >
             <h1 className="ipama-hero-title" id="history-title">
-              Sejarah
-              <span className="ipama-hero-title__accent">
-                IPAMA
-              </span>
+              {cmsPage?.title || (
+                <>
+                  Sejarah
+                  <span className="ipama-hero-title__accent">IPAMA</span>
+                </>
+              )}
             </h1>
             <p className="history-hero__description">
-              Ringkasan awal pembentukan dan perkembangan organisasi IPAMA.
+              {cmsPage?.description ||
+                'Ringkasan awal pembentukan dan perkembangan organisasi IPAMA.'}
             </p>
           </motion.div>
         </div>
@@ -325,22 +331,32 @@ function HistoryPage() {
             <h2 id="history-intro-title">
               Bagaimana IPAMA Bermula?
             </h2>
-            <p>
-              IPAMA tidak terbentuk dalam satu malam. Organisasi ini lahir dari{' '}
-              <RoughUnderline duration={740}>gagasan dan semangat</RoughUnderline> untuk
-              membangun wadah bagi{' '}
-              mahasiswa yang memiliki ketertarikan terhadap alam dan kegiatan
-              kepecintaalaman.
-            </p>
-            <p>
-              Dalam perjalanannya, IPAMA mengalami berbagai proses, mulai dari
-              pembentukan awal, perubahan identitas, masa vakum, hingga akhirnya
-              kembali berkembang dan memperoleh pengakuan resmi dari kampus.
-            </p>
-            <p>
-              Setiap fase menjadi bagian penting yang membentuk IPAMA hingga
-              saat ini.
-            </p>
+            <PageContent
+              page={cmsPage}
+              fallback={
+                <>
+                  <p>
+                    IPAMA tidak terbentuk dalam satu malam. Organisasi ini lahir
+                    dari{' '}
+                    <RoughUnderline duration={740}>
+                      gagasan dan semangat
+                    </RoughUnderline>{' '}
+                    untuk membangun wadah bagi mahasiswa yang memiliki
+                    ketertarikan terhadap alam dan kegiatan kepecintaalaman.
+                  </p>
+                  <p>
+                    Dalam perjalanannya, IPAMA mengalami berbagai proses, mulai
+                    dari pembentukan awal, perubahan identitas, masa vakum,
+                    hingga akhirnya kembali berkembang dan memperoleh
+                    pengakuan resmi dari kampus.
+                  </p>
+                  <p>
+                    Setiap fase menjadi bagian penting yang membentuk IPAMA
+                    hingga saat ini.
+                  </p>
+                </>
+              }
+            />
           </Reveal>
 
           <Reveal

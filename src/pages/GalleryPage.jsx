@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
+import PageContent from '../components/PageContent.jsx'
+import usePublishedPage from '../hooks/usePublishedPage.js'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
 import RoughUnderline from '../components/RoughUnderline.jsx'
 import heroImage from '../assets/documentation/dies-natalis/dies-natalis-172744.webp'
@@ -60,6 +62,7 @@ function GalleryAlbumCard({ album, index, reduceMotion }) {
 }
 
 function GalleryPage() {
+  const { page: cmsPage } = usePublishedPage('galeri')
   const reduceMotion = useReducedMotion()
   const totalPhotos = galleryAlbums.reduce(
     (total, album) => total + album.photos.length,
@@ -103,11 +106,15 @@ function GalleryPage() {
             }}
           >
             <h1 id="gallery-hero-title">
-              Galeri Kegiatan
-              <span>IPAMA</span>
+              {cmsPage?.title || (
+                <>
+                  Galeri Kegiatan
+                  <span>IPAMA</span>
+                </>
+              )}
             </h1>
             <p className="gallery-hero__description">
-              Jelajahi dokumentasi kegiatan IPAMA.
+              {cmsPage?.description || 'Jelajahi dokumentasi kegiatan IPAMA.'}
             </p>
           </motion.div>
         </div>
@@ -125,10 +132,17 @@ function GalleryPage() {
               <h2 id="gallery-albums-title">Album Kegiatan</h2>
             </div>
             <div className="gallery-stories__summary">
-              <p>
-                Pilih album untuk melihat{' '}
-                <RoughUnderline duration={720} variant={1}>foto kegiatan</RoughUnderline>.
-              </p>
+              <PageContent
+                page={cmsPage}
+                fallback={
+                  <p>
+                    Pilih album untuk melihat{' '}
+                    <RoughUnderline duration={720} variant={1}>
+                      foto kegiatan
+                    </RoughUnderline>.
+                  </p>
+                }
+              />
               <span>
                 {galleryAlbums.length} album
                 <span aria-hidden="true"> / </span>

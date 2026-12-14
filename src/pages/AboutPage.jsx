@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
+import PageContent from '../components/PageContent.jsx'
 import RoughUnderline from '../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
+import usePublishedPage from '../hooks/usePublishedPage.js'
 import heroImage from '../assets/about-heroes/about-ipama-hero-dscf8880.jpg'
 import profileImage from '../assets/documentation/open-recruitment/open-recruitment-group.webp'
 import './AboutPage.css'
@@ -80,6 +82,7 @@ function Reveal({ children, className = '', delay = 0 }) {
 }
 
 function AboutPage() {
+  const { page: cmsPage } = usePublishedPage('tentang')
   const prefersReducedMotion = useReducedMotion()
 
   return (
@@ -118,10 +121,12 @@ function AboutPage() {
               id="about-title"
               variants={aboutHeroHeadlineVariants}
             >
-              Tentang
-              <span className="ipama-hero-title__accent">
-                IPAMA
-              </span>
+              {cmsPage?.title || (
+                <>
+                  Tentang
+                  <span className="ipama-hero-title__accent">IPAMA</span>
+                </>
+              )}
             </motion.h1>
             <motion.p
               className="about-hero__name"
@@ -133,8 +138,8 @@ function AboutPage() {
               className="about-hero__description"
               variants={aboutHeroItemVariants}
             >
-              Organisasi mahasiswa untuk belajar mencintai alam, bertumbuh
-              bersama, dan mengabdi dengan tanggung jawab.
+              {cmsPage?.description ||
+                'Organisasi mahasiswa untuk belajar mencintai alam, bertumbuh bersama, dan mengabdi dengan tanggung jawab.'}
             </motion.p>
             <motion.div
               className="about-hero__actions"
@@ -168,19 +173,26 @@ function AboutPage() {
             <SectionMarker index="01" label="PROFIL ORGANISASI" />
             <p className="about-kicker">Ikatan Pecinta Alam Gema</p>
             <h2 id="about-profile-title">Profil IPAMA</h2>
-            <p>
-              IPAMA adalah organisasi mahasiswa pecinta alam dari STIE Gema
-              Widya Bangsa. Organisasi ini berorientasi pada kecintaan terhadap
-              {' '}
-              <RoughUnderline variant={1}>alam dan lingkungan</RoughUnderline> serta
-              pendidikan dan pengembangan kemampuan
-              kepecintaalaman.
-            </p>
-            <p>
-              Petualangan yang bertanggung jawab, pengabdian kepada masyarakat,
-              dan pengembangan karakter serta kepemimpinan menjadi bagian dari
-              arah IPAMA.
-            </p>
+            <PageContent
+              page={cmsPage}
+              fallback={
+                <>
+                  <p>
+                    IPAMA adalah organisasi mahasiswa pecinta alam dari STIE
+                    Gema Widya Bangsa. Organisasi ini berorientasi pada
+                    kecintaan terhadap{' '}
+                    <RoughUnderline variant={1}>alam dan lingkungan</RoughUnderline>{' '}
+                    serta pendidikan dan pengembangan kemampuan
+                    kepecintaalaman.
+                  </p>
+                  <p>
+                    Petualangan yang bertanggung jawab, pengabdian kepada
+                    masyarakat, dan pengembangan karakter serta kepemimpinan
+                    menjadi bagian dari arah IPAMA.
+                  </p>
+                </>
+              }
+            />
           </Reveal>
 
           <Reveal className="about-profile__visual" delay={0.12}>

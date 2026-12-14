@@ -4,24 +4,37 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import BotanicalCornerDecorations from '../components/BotanicalCornerDecorations.jsx'
 import ImageWithSkeleton from '../components/media/ImageWithSkeleton.jsx'
+import PageContent from '../components/PageContent.jsx'
+import usePublishedPage from '../hooks/usePublishedPage.js'
 import heroImage from '../assets/organization-heroes/ipama-organization-header.jpg'
 import OrganizationMemberCard from '../components/organization/OrganizationMemberCard.jsx'
 import OrganizationProfileModal from '../components/organization/OrganizationProfileModal.jsx'
 import {
-  advisor,
-  executiveTeam,
-  organizationDivisions,
+  advisor as staticAdvisor,
+  executiveTeam as staticExecutiveTeam,
+  organizationDivisions as staticOrganizationDivisions,
 } from '../data/organizationStructure.js'
+import { mergeOrganizationByUnit } from '../lib/organizationContent.js'
+import usePublishedOrganization from '../hooks/usePublishedOrganization.js'
 import './OrganizationPage.css'
 
-const sectionLinks = [
-  { id: 'pembina', label: 'Pembina' },
-  { id: 'pengurus-inti', label: 'Pengurus Inti' },
-  ...organizationDivisions.map((division) => ({
-    id: `divisi-${division.id}`,
-    label: division.shortName,
-  })),
-]
+const staticOrganization = {
+  advisor: staticAdvisor,
+  executiveTeam: staticExecutiveTeam,
+  organizationDivisions: staticOrganizationDivisions,
+}
+
+function useCurrentOrganization() {
+  const { organization, error } = usePublishedOrganization()
+
+  useEffect(() => {
+    if (error) {
+      console.error('Gagal memuat struktur organisasi CMS; memakai data statis.', error)
+    }
+  }, [error])
+
+  return mergeOrganizationByUnit(organization, staticOrganization)
+}
 
 function SectionMarker({ index, label, light = false }) {
   return (
@@ -64,7 +77,20 @@ function Reveal({ children, className = '', delay = 0, reduceMotion }) {
 }
 
 function OrganizationPage() {
+  const { page: cmsPage } = usePublishedPage('struktur-organisasi')
+  const { advisor, executiveTeam, organizationDivisions } =
+    useCurrentOrganization()
   const reduceMotion = useReducedMotion()
+  const sectionLinks = [
+    ...(advisor ? [{ id: 'pembina', label: 'Pembina' }] : []),
+    ...(executiveTeam.length
+      ? [{ id: 'pengurus-inti', label: 'Pengurus Inti' }]
+      : []),
+    ...organizationDivisions.map((division) => ({
+      id: `divisi-${division.id}`,
+      label: division.shortName,
+    })),
+  ]
   const [selectedMember, setSelectedMember] = useState(null)
   const closeButtonRef = useRef(null)
   const dialogRef = useRef(null)
@@ -186,15 +212,22 @@ function OrganizationPage() {
             }}
           >
             <h1 className="ipama-hero-title" id="organization-title">
-              Struktur Kepengurusan
-              <span className="ipama-hero-title__accent">
-                IPAMA
-              </span>
+              {cmsPage?.title || (
+                <>
+                  Struktur Kepengurusan
+                  <span className="ipama-hero-title__accent">IPAMA</span>
+                </>
+              )}
             </h1>
             <p className="organization-hero__description">
-              Kepengurusan IPAMA adalah tim yang mengelola, mengembangkan, dan
-              menjaga keberlanjutan organisasi.
+              {cmsPage?.description ||
+                'Kepengurusan IPAMA adalah tim yang mengelola, mengembangkan, dan menjaga keberlanjutan organisasi.'}
             </p>
+            <PageContent
+              page={cmsPage}
+              paragraphClassName="organization-hero__description"
+              fallback={null}
+            />
           </motion.div>
 
           <div className="organization-hero__footer">
@@ -226,74 +259,78 @@ function OrganizationPage() {
         </div>
       </nav>
 
-      <section
-        aria-labelledby="advisor-title"
-        className="organization-advisor organization-section botanical-corner-surface"
-        id="pembina"
-      >
-        <BotanicalCornerDecorations />
-        <div className="organization-container">
-          <SectionHeading
-            id="advisor-title"
-            index="01"
-            label="Pembina"
-            title="Pembina IPAMA"
-          />
-          <Reveal className="organization-advisor__profile" reduceMotion={reduceMotion}>
-            <OrganizationMemberCard
-              member={advisor}
-              onOpen={openProfile}
-              reduceMotion={reduceMotion}
-              variant="advisor"
+      {advisor && (
+        <section
+          aria-labelledby="advisor-title"
+          className="organization-advisor organization-section botanical-corner-surface"
+          id="pembina"
+        >
+          <BotanicalCornerDecorations />
+          <div className="organization-container">
+            <SectionHeading
+              id="advisor-title"
+              index="01"
+              label="Pembina"
+              title="Pembina IPAMA"
             />
-            <div className="organization-advisor__note">
-              <span aria-hidden="true">01</span>
-              <p>Pembina IPAMA</p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="executive-title"
-        className="organization-executive organization-section botanical-corner-surface"
-        id="pengurus-inti"
-      >
-        <BotanicalCornerDecorations />
-        <div className="organization-container">
-          <SectionHeading
-            description="Susunan pengurus inti IPAMA."
-            id="executive-title"
-            index="02"
-            label="Pengurus Inti"
-            title="Kenali Pengurus Inti"
-          />
-
-          <div className="organization-executive__hierarchy">
-            <Reveal className="organization-executive__leader" reduceMotion={reduceMotion}>
+            <Reveal className="organization-advisor__profile" reduceMotion={reduceMotion}>
               <OrganizationMemberCard
-                index={0}
-                member={executiveTeam[0]}
+                member={advisor}
                 onOpen={openProfile}
                 reduceMotion={reduceMotion}
-                variant="leader"
+                variant="advisor"
               />
+              <div className="organization-advisor__note">
+                <span aria-hidden="true">01</span>
+                <p>Pembina IPAMA</p>
+              </div>
             </Reveal>
-            <div className="organization-executive__connector" aria-hidden="true" />
-            <div className="organization-executive__support">
-              {executiveTeam.slice(1).map((member, index) => (
+          </div>
+        </section>
+      )}
+
+      {executiveTeam.length > 0 && (
+        <section
+          aria-labelledby="executive-title"
+          className="organization-executive organization-section botanical-corner-surface"
+          id="pengurus-inti"
+        >
+          <BotanicalCornerDecorations />
+          <div className="organization-container">
+            <SectionHeading
+              description="Susunan pengurus inti IPAMA."
+              id="executive-title"
+              index="02"
+              label="Pengurus Inti"
+              title="Kenali Pengurus Inti"
+            />
+
+            <div className="organization-executive__hierarchy">
+              <Reveal className="organization-executive__leader" reduceMotion={reduceMotion}>
                 <OrganizationMemberCard
-                  index={index + 1}
-                  key={member.id}
-                  member={member}
+                  index={0}
+                  member={executiveTeam[0]}
                   onOpen={openProfile}
                   reduceMotion={reduceMotion}
+                  variant="leader"
                 />
-              ))}
+              </Reveal>
+              <div className="organization-executive__connector" aria-hidden="true" />
+              <div className="organization-executive__support">
+                {executiveTeam.slice(1).map((member, index) => (
+                  <OrganizationMemberCard
+                    index={index + 1}
+                    key={member.id}
+                    member={member}
+                    onOpen={openProfile}
+                    reduceMotion={reduceMotion}
+                  />
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <div className="organization-divisions">
         {organizationDivisions.map((division) => (

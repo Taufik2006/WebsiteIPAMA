@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import BotanicalCornerDecorations from '../../components/BotanicalCornerDecorations.jsx'
+import PageContent from '../../components/PageContent.jsx'
 import RoughUnderline from '../../components/RoughUnderline.jsx'
 import ImageWithSkeleton from '../../components/media/ImageWithSkeleton.jsx'
+import usePublishedPage from '../../hooks/usePublishedPage.js'
 import mountainForestTeamImage from '../../assets/division-heroes/gunung-hutan-header.jpg'
 import mountainForestTrailImage from '../../assets/documentation/gunung-hutan/mabim-gh-field-practice.webp'
 import mountainForestMapImage from '../../assets/documentation/gunung-hutan/mabim-gh-navigation.webp'
@@ -75,6 +77,7 @@ function Reveal({ children, className = '', delay = 0, reduceMotion }) {
 }
 
 function MountainForestPage() {
+  const { page: cmsPage } = usePublishedPage('gunung-hutan')
   const reduceMotion = useReducedMotion()
 
   return (
@@ -108,15 +111,18 @@ function MountainForestPage() {
             transition={{ duration: 0.8, ease: [0.2, 0.65, 0.25, 1] }}
           >
             <h1 id="mountain-hero-title">
-              Gunung <em>Hutan</em>
+              {cmsPage?.title || (
+                <>
+                  Gunung <em>Hutan</em>
+                </>
+              )}
             </h1>
             <p className="mountain-hero__subheading">
               Kegiatan dan pembelajaran Gunung Hutan IPAMA.
             </p>
             <p className="mountain-hero__description">
-              Divisi Gunung Hutan menjadi ruang bagi anggota IPAMA untuk
-              mengenal, menjelajahi, dan memahami alam melalui kegiatan
-              pendakian, eksplorasi hutan, serta pembelajaran kepecintaalaman.
+              {cmsPage?.description ||
+                'Divisi Gunung Hutan menjadi ruang bagi anggota IPAMA untuk mengenal, menjelajahi, dan memahami alam melalui kegiatan pendakian, eksplorasi hutan, serta pembelajaran kepecintaalaman.'}
             </p>
           </motion.div>
 
@@ -145,19 +151,27 @@ function MountainForestPage() {
             <h2 id="mountain-intro-title">
               Tentang Divisi Gunung Hutan
             </h2>
-            <p>
-              Gunung dan hutan merupakan ruang pembelajaran yang mempertemukan
-              manusia dengan alam secara langsung. Melalui divisi ini, anggota
-              IPAMA dapat mengembangkan pengetahuan, keterampilan, kedisiplinan,
-              dan kepedulian terhadap lingkungan.
-            </p>
-            <p>
-              Setiap perjalanan bukan hanya tentang mencapai tujuan, tetapi
-              juga tentang <RoughUnderline>memahami kondisi alam</RoughUnderline>,
-              {' '}menjaga keselamatan, bekerja sama, serta bertanggung jawab
-              terhadap lingkungan yang
-              dijelajahi.
-            </p>
+            <PageContent
+              page={cmsPage}
+              fallback={
+                <>
+                  <p>
+                    Gunung dan hutan merupakan ruang pembelajaran yang
+                    mempertemukan manusia dengan alam secara langsung. Melalui
+                    divisi ini, anggota IPAMA dapat mengembangkan pengetahuan,
+                    keterampilan, kedisiplinan, dan kepedulian terhadap
+                    lingkungan.
+                  </p>
+                  <p>
+                    Setiap perjalanan bukan hanya tentang mencapai tujuan,
+                    tetapi juga tentang{' '}
+                    <RoughUnderline>memahami kondisi alam</RoughUnderline>,
+                    menjaga keselamatan, bekerja sama, serta bertanggung jawab
+                    terhadap lingkungan yang dijelajahi.
+                  </p>
+                </>
+              }
+            />
           </Reveal>
 
           <Reveal
